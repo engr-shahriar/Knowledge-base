@@ -31,7 +31,7 @@ Folder: [`git-github/`](git-github/README.md) · ১৬টি module · Beginner
 
 ### Claude: Zero to Expert
 
-Folder: [`claude/`](claude/README.md) · ১৬টি module · Beginner → Expert
+Folder: [`claude/`](claude/README.md) · ১৮টি module · Beginner → Expert
 
 Claude-এর সবকিছু: token আর সাশ্রয়ের কৌশল, projects, skills, desktop ও mobile app, Cowork, Claude Code, MCP, API, আর Linux ও Windows-এ agent তৈরি।
 
@@ -53,3 +53,5 @@ Claude-এর সবকিছু: token আর সাশ্রয়ের ক�
 | Expert | 14 | [Claude API Advanced (tool, streaming, caching, batch)](claude/14-api-advanced.md) |
 | Expert | 15 | [Linux ও Windows-এ Agent তৈরি](claude/15-building-agents.md) |
 | Expert | 16 | [Expert Playbook আর Cheat Sheet](claude/16-expert-playbook.md) |
+| বাস্তব প্রয়োগ | 17 | [Claude-কে দৈনন্দিন কাজের Assistant বানানো](claude/17-daily-work-assistant.md) |
+| বাস্তব প্রয়োগ | 18 | [YouTube ও Social Media-র জন্য Content তৈরি](claude/18-content-creation-youtube.md) |

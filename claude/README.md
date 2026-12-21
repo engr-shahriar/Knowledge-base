@@ -68,6 +68,13 @@
 | 15 | [Linux ও Windows-এ agent তৈরি](15-building-agents.md) | Agent loop, Agent SDK, Managed Agents, agent-কে service হিসেবে চালানো |
 | 16 | [Expert playbook](16-expert-playbook.md) | Security, privacy, team rollout, capstone project, cheat sheet |
 
+### Level 5: বাস্তব প্রয়োগ (রোজকার কাজ আর content)
+
+| # | Module | যা শিখবেন |
+|---|---|---|
+| 17 | [Claude-কে দৈনন্দিন কাজের assistant বানানো](17-daily-work-assistant.md) | Profile, connector, project, skill আর Cowork মিলিয়ে নিজের work assistant; প্রতিদিনের রুটিন, তৈরি আর analysis |
+| 18 | [YouTube ও social media-র জন্য content তৈরি](18-content-creation-youtube.md) | আইডিয়া, research, script, title/thumbnail, SEO, Shorts/Reels-এ রূপান্তর, calendar, AI disclosure আর copyright |
+
 ---
 
 ## যা যা লাগবে

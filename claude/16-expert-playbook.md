@@ -157,3 +157,5 @@ Guard    least privilege · deny rules/hooks · budgets · human approval · log
 - [ ] অন্য কাউকে Module 01–05 শেখাতে।
 
 🎓 **অভিনন্দন।** যখনই ঝালিয়ে নেওয়া দরকার, [course index](README.md)-এ ফিরে যান।
+
+**পরবর্তী (বাস্তব প্রয়োগ):** [Module 17: Claude-কে দৈনন্দিন কাজের assistant বানানো](17-daily-work-assistant.md)
