@@ -1,51 +1,51 @@
-# Module 02: Getting Started (Accounts, Plans, Web, Desktop and Mobile)
+# Module 02: শুরু করা (Account, Plan, Web, Desktop আর Mobile)
 
-> **Why this matters:** Picking the right plan and knowing where every button lives saves you money and frustration. By the end of this module Claude will be installed everywhere you need it.
+> **কেন এটা জরুরি:** সঠিক plan বাছাই করা আর প্রতিটা button কোথায় তা জানলে টাকা আর বিরক্তি দুটোই বাঁচে। এই module শেষে আপনার দরকারি সব জায়গায় Claude install হয়ে যাবে।
 
-**Time:** 45 minutes · **Level:** Beginner · **Needs:** email address, phone (optional)
+**সময়:** ৪৫ মিনিট · **Level:** Beginner · **লাগবে:** email address, ফোন (ঐচ্ছিক)
 
 ---
 
-## 1. Create your account
+## ১. Account তৈরি করুন
 
-1. Open https://claude.ai in any browser.
-2. Click **Sign up**. Use Google sign-in or your email address (you'll get a one-time code by email; there is usually no password).
-3. Confirm your age and accept the terms.
-4. You may be asked to verify a phone number.
-5. You land on the chat screen. That's it: you have a free account.
+1. যেকোনো browser-এ https://claude.ai খুলুন।
+2. **Sign up**-এ click করুন। Google sign-in বা email address ব্যবহার করুন (email-এ একটা one-time code আসবে; সাধারণত কোনো password লাগে না)।
+3. বয়স নিশ্চিত করুন আর শর্তাবলি মেনে নিন।
+4. ফোন নম্বর যাচাই করতে বলা হতে পারে।
+5. আপনি chat screen-এ পৌঁছে যাবেন। ব্যস: আপনার একটা free account হয়ে গেল।
 
-💡 Use the same account everywhere (web, desktop, phone, Claude Code). Your chats and projects sync across all of them.
+💡 সব জায়গায় (web, desktop, ফোন, Claude Code) একই account ব্যবহার করুন। আপনার chat আর project সবগুলোতে sync হয়।
 
-## 2. Plans explained (prices as of December 2026, USD)
+## ২. Plan গুলোর ব্যাখ্যা (December 2026-এর দাম, USD)
 
-| Plan | Price | Best for | Main extras |
+| Plan | দাম | কার জন্য সেরা | মূল সুবিধা |
 |---|---|---|---|
-| **Free** | $0 | Trying Claude | Chat on web/desktop/mobile, web search, file uploads, artifacts, memory, connectors, a few projects. Limited usage per 5 hours and per week. |
-| **Pro** | $20/month (or $17/month billed yearly) | Individuals using Claude daily | More usage, **Claude Code**, unlimited Projects, more models, Claude in Chrome, Office add-ins |
-| **Max** | $100/month | Heavy users and developers | Everything in Pro with **5×** Pro usage, monthly API credits, priority at busy times |
-| **Ultra** | $200/month | Very heavy users | Everything in Max, **10×** Pro weekly usage, no 5-hour window for verified accounts, larger API credits |
-| **Team** | from $20–25/seat/month (Standard) or $100–125 (Premium) | Companies of 2–150 people | Shared projects, admin controls, central billing |
-| **Enterprise** | Contact sales | Large organizations | SSO, audit logs, compliance, custom limits |
+| **Free** | $0 | Claude চেখে দেখা | Web/desktop/mobile-এ chat, web search, file upload, artifact, memory, connector, কয়েকটা project। প্রতি ৫ ঘণ্টা আর প্রতি সপ্তাহে সীমিত usage। |
+| **Pro** | $20/মাস (বা বাৎসরিক নিলে $17/মাস) | প্রতিদিন Claude ব্যবহার করা ব্যক্তি | বেশি usage, **Claude Code**, সীমাহীন Projects, বেশি model, Claude in Chrome, Office add-in |
+| **Max** | $100/মাস | ভারী ব্যবহারকারী আর developer | Pro-র সবকিছু, সাথে Pro-র **5×** usage, মাসিক API credit, ব্যস্ত সময়ে অগ্রাধিকার |
+| **Ultra** | $200/মাস | খুব ভারী ব্যবহারকারী | Max-এর সবকিছু, Pro-র **10×** সাপ্তাহিক usage, verified account-এ ৫-ঘণ্টার window নেই, বেশি API credit |
+| **Team** | Standard: $20–25/seat/মাস, Premium: $100–125 | ২–১৫০ জনের কোম্পানি | Shared project, admin control, কেন্দ্রীয় billing |
+| **Enterprise** | Sales-এর সাথে যোগাযোগ | বড় প্রতিষ্ঠান | SSO, audit log, compliance, custom limit |
 
-Source and current numbers: https://claude.com/pricing
+উৎস আর বর্তমান সংখ্যা: https://claude.com/pricing
 
-**How to choose**
+**কীভাবে বাছবেন**
 
-- Just exploring? **Free.**
-- You use it every day or want Claude Code? **Pro.**
-- You keep hitting Pro limits, or you run Claude Code for hours? **Max.**
-- Several people at work? **Team.**
+- শুধু ঘুরে দেখছেন? **Free।**
+- প্রতিদিন ব্যবহার করেন বা Claude Code চান? **Pro।**
+- বারবার Pro-র limit-এ আটকে যান, বা ঘণ্টার পর ঘণ্টা Claude Code চালান? **Max।**
+- অফিসে কয়েকজন মিলে? **Team।**
 
-⚠️ Paid limits are still limits. They reset on a rolling 5-hour window and also per week. Module 04 teaches you how to make them last.
+⚠️ Paid plan-এরও limit আছে। এগুলো চলমান ৫-ঘণ্টার window আর প্রতি সপ্তাহে reset হয়। Module 04 শেখাবে কীভাবে limit বেশিদিন টেকানো যায়।
 
-💡 The **API** (for developers) is billed separately, pay-as-you-go per token, at https://platform.claude.com. A claude.ai subscription and the API are two different things (Max, Ultra and Team include some monthly API credits you can claim in Settings → Billing).
+💡 Developer-দের **API** আলাদাভাবে bill হয়, token অনুযায়ী pay-as-you-go, https://platform.claude.com-এ। claude.ai subscription আর API দুটো আলাদা জিনিস (Max, Ultra আর Team-এ কিছু মাসিক API credit থাকে, যা Settings → Billing থেকে claim করা যায়)।
 
-## 3. A tour of claude.ai (web)
+## ৩. claude.ai (web) ঘুরে দেখা
 
 ```
 ┌───────────────┬──────────────────────────────────────────────┐
 │ ☰ Sidebar     │                                              │
-│ + New chat    │        Main chat area                         │
+│ + New chat    │        মূল chat এলাকা                         │
 │ Chats         │                                              │
 │ Projects      │                                              │
 │ Artifacts     │                                              │
@@ -53,41 +53,41 @@ Source and current numbers: https://claude.com/pricing
 │  skills,      │  ┌────────────────────────────────────────┐  │
 │  connectors)  │  │ Message box                            │  │
 │               │  │ [+] attach  [tools]  [model ▾]  [send] │  │
-│ Your name ▸   │  └────────────────────────────────────────┘  │
+│ আপনার নাম ▸   │  └────────────────────────────────────────┘  │
 │  Settings     │                                              │
 └───────────────┴──────────────────────────────────────────────┘
 ```
 
-| Area | What it does |
+| এলাকা | কী করে |
 |---|---|
-| **New chat** | Starts a clean conversation (empty context = cheapest and freshest). |
-| **Chats** | History of all your conversations. Search them, rename, star, delete. |
-| **Projects** | Workspaces with their own files and instructions (Module 06). |
-| **Artifacts** | Things Claude built for you: documents, web pages, apps, diagrams. |
-| **+ button** in the message box | Upload files, photos, screenshots; connect Google Drive or GitHub. |
-| **Tools / search-and-tools menu** | Turn on web search, research, connectors, extended thinking style options. |
-| **Model picker** | Choose Haiku / Sonnet / Opus / Fable (what you see depends on plan). |
-| **Settings** | Profile, appearance, privacy, billing, memory, capabilities, connectors, skills. |
+| **New chat** | একটা পরিষ্কার নতুন কথোপকথন শুরু করে (খালি context = সবচেয়ে সস্তা আর সতেজ)। |
+| **Chats** | আপনার সব কথোপকথনের history। Search, rename, star, delete করা যায়। |
+| **Projects** | নিজস্ব file আর instruction সহ workspace (Module 06)। |
+| **Artifacts** | Claude আপনার জন্য যা বানিয়েছে: document, web page, app, diagram। |
+| Message box-এর **+ button** | File, ছবি, screenshot upload; Google Drive বা GitHub যুক্ত করা। |
+| **Tools / search-and-tools menu** | Web search, research, connector চালু করা। |
+| **Model picker** | Haiku / Sonnet / Opus / Fable বাছাই (plan অনুযায়ী যা দেখাবে)। |
+| **Settings** | Profile, appearance, privacy, billing, memory, capabilities, connectors, skills। |
 
-### Settings you should look at on day one
+### প্রথম দিনেই যে settings দেখা উচিত
 
-1. **Settings → Profile:** add your name and *what you'd like Claude to know about you* (job, expertise level, preferred language). This makes every answer better.
-2. **Settings → Capabilities / Features:** turn on code execution and file creation, artifacts, memory (if you want it) and web search.
-3. **Settings → Privacy:** decide whether your chats can be used to improve the models.
-4. **Settings → Appearance:** light/dark mode, chat font.
+1. **Settings → Profile:** আপনার নাম আর *Claude আপনার সম্পর্কে কী জানুক* (চাকরি, দক্ষতার স্তর, পছন্দের ভাষা) লিখুন। এতে প্রতিটা উত্তর ভালো হয়। উদাহরণ: *"আমাকে বাংলায় উত্তর দিও, কিন্তু technical term ইংরেজিতে রেখো।"*
+2. **Settings → Capabilities / Features:** code execution আর file creation, artifacts, memory (চাইলে) আর web search চালু করুন।
+3. **Settings → Privacy:** ঠিক করুন আপনার chat model উন্নত করতে ব্যবহার হতে পারবে কিনা।
+4. **Settings → Appearance:** light/dark mode, chat font।
 
-## 4. Install the desktop app
+## ৪. Desktop app install করুন
 
-The desktop app gives you Claude in its own window, a global shortcut to call it from anywhere, local extensions (Module 08 and 12), **Cowork** (Module 09) and a graphical **Claude Code**.
+Desktop app আপনাকে আলাদা window-এ Claude দেয়, যেকোনো জায়গা থেকে ডাকার জন্য global shortcut, local extension (Module 08 আর 12), **Cowork** (Module 09) আর graphical **Claude Code**।
 
 ### 🪟 Windows 10/11
 
-1. Go to https://claude.com/download
-2. Click **Download for Windows** and run the installer (`Claude Setup.exe`).
-3. Sign in with the same account.
-4. Optional: in the app settings, enable the quick-entry keyboard shortcut and "launch at startup".
+1. https://claude.com/download-এ যান।
+2. **Download for Windows**-এ click করে installer (`Claude Setup.exe`) চালান।
+3. একই account দিয়ে sign in করুন।
+4. ঐচ্ছিক: app settings-এ quick-entry keyboard shortcut আর "launch at startup" চালু করুন।
 
-Alternative with WinGet (PowerShell): search for the package first, then install the ID it shows.
+বিকল্প হিসেবে WinGet (PowerShell): আগে package খুঁজুন, তারপর যে ID দেখায় সেটা install করুন।
 
 ```powershell
 winget search Claude
@@ -96,34 +96,34 @@ winget install <ID shown for Claude by Anthropic>
 
 ### 🐧 Linux
 
-Anthropic publishes a Linux desktop build (check https://claude.com/download and https://code.claude.com/docs/en/desktop-linux for the current package for your distribution, usually `.deb` for Ubuntu/Debian and `.rpm` for Fedora).
+Anthropic একটা Linux desktop build প্রকাশ করে (আপনার distribution-এর জন্য বর্তমান package দেখতে https://claude.com/download আর https://code.claude.com/docs/en/desktop-linux দেখুন; সাধারণত Ubuntu/Debian-এর জন্য `.deb` আর Fedora-র জন্য `.rpm`)।
 
 ```bash
-# Ubuntu / Debian example (file name will differ)
+# Ubuntu / Debian উদাহরণ (file-এর নাম আলাদা হবে)
 sudo apt install ./claude-desktop_*.deb
 
-# Fedora example
+# Fedora উদাহরণ
 sudo dnf install ./claude-desktop-*.rpm
 ```
 
-Then launch **Claude** from your applications menu and sign in.
+তারপর application menu থেকে **Claude** চালু করে sign in করুন।
 
-💡 If your distribution isn't supported, use claude.ai in the browser (everything except local extensions and Cowork works there), and install **Claude Code** in the terminal (Module 10).
+💡 আপনার distribution support না পেলে browser-এ claude.ai ব্যবহার করুন (local extension আর Cowork ছাড়া সব সেখানে চলে), আর terminal-এ **Claude Code** install করুন (Module 10)।
 
 ### macOS
 
-Download from https://claude.com/download, open the `.dmg`, drag Claude into Applications.
+https://claude.com/download থেকে download করুন, `.dmg` খুলুন, Claude-কে Applications-এ টেনে নিন।
 
-## 5. Install the mobile app
+## ৫. Mobile app install করুন
 
-- **Android:** Google Play Store → search "Claude by Anthropic".
-- **iPhone/iPad:** App Store → "Claude by Anthropic".
+- **Android:** Google Play Store → "Claude by Anthropic" খুঁজুন।
+- **iPhone/iPad:** App Store → "Claude by Anthropic"।
 
-Sign in with the same account. On mobile you get voice conversations, camera (photograph a document, a whiteboard, a broken appliance), share-sheet ("Share to Claude" from any app) and your synced chats and projects. More in Module 08.
+একই account দিয়ে sign in করুন। Mobile-এ পাবেন voice conversation, camera (document, whiteboard, নষ্ট যন্ত্রের ছবি তুলুন), share-sheet (যেকোনো app থেকে "Share to Claude") আর sync হওয়া chat ও project। বিস্তারিত Module 08-এ।
 
-## 6. Your first real conversation
+## ৬. আপনার প্রথম আসল কথোপকথন
 
-Good first prompts that show what Claude can do:
+Claude কী পারে তা দেখানোর মতো ভালো কয়েকটা প্রথম prompt (ইংরেজি বা বাংলা, যেকোনোটায় লিখতে পারেন):
 
 ```text
 I'm completely new to AI assistants. Interview me with 5 questions about my job
@@ -132,8 +132,8 @@ I could use Claude every week.
 ```
 
 ```text
-[attach a PDF] Summarize this document in 5 bullet points, then list anything
-that looks like a deadline, a cost, or a risk.
+[একটা PDF attach করুন] এই document-টা ৫টা bullet point-এ summary করো, তারপর
+deadline, খরচ বা ঝুঁকির মতো দেখতে যা যা আছে তার list দাও।
 ```
 
 ```text
@@ -141,35 +141,35 @@ Make me a 4-week study plan to learn Excel formulas from zero, 30 minutes a day.
 Put it in a table.
 ```
 
-### Useful chat controls
+### কাজের chat control
 
-| Action | How |
+| কাজ | কীভাবে |
 |---|---|
-| **Edit** a message you sent | Hover your message → pencil icon. Claude answers again from that point (creates a branch). |
-| **Retry** an answer | Hover Claude's answer → retry icon. Get a different version. |
-| **Copy** | Copy icon under the answer (keeps formatting). |
-| **Stop** a long answer | Stop button while it writes. |
-| **Share** a chat | Share button (creates a read-only link). |
-| **Feedback** | Thumbs up/down helps Anthropic improve. |
+| পাঠানো message **Edit** | নিজের message-এর উপর hover → pencil icon। Claude ওই জায়গা থেকে আবার উত্তর দেয় (একটা branch তৈরি হয়)। |
+| উত্তর **Retry** | Claude-এর উত্তরের উপর hover → retry icon। আরেকটা version পাবেন। |
+| **Copy** | উত্তরের নিচে copy icon (formatting সহ)। |
+| লম্বা উত্তর **Stop** | লেখার সময় Stop button। |
+| Chat **Share** | Share button (একটা read-only link তৈরি হয়)। |
+| **Feedback** | Thumbs up/down দিলে Anthropic উন্নতি করতে পারে। |
 
-💡 **Edit instead of correcting.** If Claude misunderstood you, *edit your original message* rather than sending "no, I meant...". Editing replaces the bad branch, so the mistake doesn't stay in context and cost you tokens forever.
+💡 **শুধরে না দিয়ে Edit করুন।** Claude আপনাকে ভুল বুঝলে "না, আমি বোঝাতে চেয়েছিলাম..." পাঠানোর বদলে *মূল message-টা edit করুন*। Edit করলে খারাপ branch-টা বদলে যায়, ফলে ভুলটা context-এ থেকে যায় না আর চিরকাল token খরচ করায় না।
 
 ---
 
 ## 🛠 Hands-on
 
-1. Create your account and fill in **Settings → Profile** with 3–5 lines about you.
-2. Install the desktop app on your computer and the mobile app on your phone. Sign in on both.
-3. Start a chat on the web, then open the same chat on your phone. Confirm it synced.
-4. Send the "interview me" prompt above and save Claude's 5 suggestions in your Claude notebook.
-5. Practice: edit one of your messages, retry one answer, and copy one answer into a document.
+1. Account বানান আর **Settings → Profile**-এ নিজের সম্পর্কে ৩–৫ লাইন লিখুন।
+2. কম্পিউটারে desktop app আর ফোনে mobile app install করুন। দুটোতেই sign in করুন।
+3. Web-এ একটা chat শুরু করুন, তারপর ফোনে একই chat খুলুন। Sync হয়েছে কিনা দেখুন।
+4. উপরের "interview me" prompt-টা পাঠান আর Claude-এর ৫টা পরামর্শ আপনার Claude notebook-এ লিখে রাখুন।
+5. অনুশীলন: একটা message edit করুন, একটা উত্তর retry করুন, আর একটা উত্তর একটা document-এ copy করুন।
 
 ## ✅ Checkpoint
 
-- [ ] I have an account, and I know which plan fits me and why.
-- [ ] Claude is installed on my computer and phone.
-- [ ] I know where Chats, Projects, Artifacts and Settings are.
-- [ ] I filled in my profile preferences.
-- [ ] I know how to edit, retry, stop and share.
+- [ ] আমার একটা account আছে, আর কোন plan আমার জন্য উপযুক্ত ও কেন তা জানি।
+- [ ] আমার কম্পিউটার আর ফোনে Claude install করা আছে।
+- [ ] Chats, Projects, Artifacts আর Settings কোথায় তা জানি।
+- [ ] Profile preference পূরণ করেছি।
+- [ ] Edit, retry, stop আর share কীভাবে করতে হয় জানি।
 
-**Next:** [Module 03: Prompting fundamentals](03-prompting-fundamentals.md)
+**পরবর্তী:** [Module 03: Prompting-এর মূল কথা](03-prompting-fundamentals.md)

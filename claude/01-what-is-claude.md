@@ -1,94 +1,94 @@
-# Module 01: What is Claude?
+# Module 01: Claude কী?
 
-> **Why this matters:** If you understand *how* Claude works, you will understand *why* it sometimes makes mistakes, why it "forgets", why long chats get slow, and why some prompts work better than others. Everything later in this course builds on these ideas.
+> **কেন এটা জরুরি:** Claude *কীভাবে* কাজ করে তা বুঝলে আপনি বুঝবেন *কেন* এটা মাঝে মাঝে ভুল করে, কেন "ভুলে যায়", কেন লম্বা chat ধীর হয়ে যায়, আর কেন কিছু prompt অন্যগুলোর চেয়ে ভালো কাজ করে। এই course-এর বাকি সবকিছু এই ধারণাগুলোর উপর দাঁড়িয়ে।
 
-**Time:** 30 minutes · **Level:** Absolute beginner · **Needs:** nothing
+**সময়:** ৩০ মিনিট · **Level:** একদম নতুন · **লাগবে:** কিছুই না
 
 ---
 
-## 1. Claude in one sentence
+## ১. এক বাক্যে Claude
 
-Claude is an **AI assistant** made by the company **Anthropic**. You talk to it in normal language (typing or voice), and it reads, writes, explains, plans, codes, analyzes files and, with the right setup, can take actions on your computer and in your apps.
+Claude হলো **Anthropic** নামের কোম্পানির তৈরি একটি **AI assistant**। আপনি স্বাভাবিক ভাষায় (লিখে বা কথা বলে) এর সাথে কথা বলেন, আর এটা পড়ে, লেখে, ব্যাখ্যা করে, পরিকল্পনা করে, code লেখে, file বিশ্লেষণ করে, আর ঠিকভাবে সেটআপ করলে আপনার কম্পিউটার ও app-এ কাজও করে দিতে পারে।
 
-## 2. What is a "large language model"? (the simple version)
+## ২. "Large language model" কী? (সহজ ভাষায়)
 
-Imagine someone who has read a huge library: books, websites, code, manuals, in many languages. They never memorized the pages word for word, but they absorbed *patterns*: how sentences flow, how arguments are built, how code is structured, how problems are usually solved.
+কল্পনা করুন এমন একজন মানুষ, যিনি বিশাল একটা লাইব্রেরি পড়ে ফেলেছেন: বই, website, code, manual, নানা ভাষায়। তিনি প্রতিটা পাতা হুবহু মুখস্থ করেননি, কিন্তু *pattern* গুলো শিখে নিয়েছেন: বাক্য কীভাবে এগোয়, যুক্তি কীভাবে সাজানো হয়, code কীভাবে গঠিত হয়, সমস্যা সাধারণত কীভাবে সমাধান হয়।
 
-That is roughly what a **large language model (LLM)** is. It was trained on a very large amount of text, and it learned to predict "what text should come next" extremely well. When that ability is big enough, it turns into something that looks like understanding: it can follow instructions, reason step by step, and write new things it has never seen.
+একটা **large language model (LLM)** মোটামুটি এরকমই। এটাকে বিপুল পরিমাণ লেখা দিয়ে train করা হয়েছে, আর এটা খুব ভালোভাবে শিখেছে "এরপর কী লেখা আসা উচিত" তা অনুমান করতে। এই ক্ষমতা যথেষ্ট বড় হলে সেটা বোঝার মতো কিছুতে পরিণত হয়: এটা নির্দেশ মানতে পারে, ধাপে ধাপে যুক্তি করতে পারে, এবং আগে কখনো দেখেনি এমন নতুন জিনিসও লিখতে পারে।
 
-**Key ideas to remember**
+**মনে রাখার মূল ধারণা**
 
-| Idea | Plain meaning | Why you care |
+| ধারণা | সহজ অর্থ | কেন আপনার জানা দরকার |
 |---|---|---|
-| **Model** | The "brain" file that was trained. Claude has several models (fast/cheap ones and powerful/slower ones). | You pick a model per task. |
-| **Training cutoff** | The date its reading stopped. It doesn't know events after that unless it searches the web. | Turn on web search for recent facts. |
-| **Prompt** | What you send to Claude: your question plus any files and instructions. | Better prompt = better answer. |
-| **Response** | What Claude writes back. | |
-| **Context window** | Claude's short-term memory: everything in the current chat that it can "see" at once. | Long chats eventually fill it. |
-| **Token** | The small chunk of text Claude reads and writes (roughly ¾ of a word in English). | Limits and prices are counted in tokens. Module 04 covers this in depth. |
+| **Model** | Train করা "মস্তিষ্ক" file। Claude-এর কয়েকটা model আছে (দ্রুত/সস্তা আর শক্তিশালী/ধীর)। | কাজ অনুযায়ী model বেছে নেবেন। |
+| **Training cutoff** | যে তারিখে এর পড়া থেমে গেছে। এর পরের ঘটনা এটা জানে না, যদি না web search করে। | সাম্প্রতিক তথ্যের জন্য web search চালু করুন। |
+| **Prompt** | আপনি Claude-কে যা পাঠান: প্রশ্ন, সাথে file আর নির্দেশনা। | ভালো prompt = ভালো উত্তর। |
+| **Response** | Claude যা লিখে ফেরত দেয়। | |
+| **Context window** | Claude-এর short-term memory: বর্তমান chat-এর সবকিছু যা এটা একসাথে "দেখতে" পায়। | লম্বা chat একসময় এটা ভরে ফেলে। |
+| **Token** | Claude যে ছোট ছোট টুকরোয় লেখা পড়ে ও লেখে (ইংরেজিতে মোটামুটি একটা শব্দের ¾)। | Limit আর দাম token-এ গোনা হয়। Module 04-এ বিস্তারিত আছে। |
 
-## 3. How a chat actually works
+## ৩. একটা chat আসলে কীভাবে কাজ করে
 
 ```
- You type a message
+ আপনি একটা message লিখলেন
         │
         ▼
  ┌──────────────────────────────────────────┐
- │  Everything in the chat so far           │
- │  (your instructions + files + all        │  ← this whole bundle is the "context"
- │   previous messages + your new message)  │
+ │  এ পর্যন্ত chat-এর সবকিছু                 │
+ │  (আপনার instruction + file + আগের সব       │  ← পুরো এই বান্ডিলটাই "context"
+ │   message + আপনার নতুন message)           │
  └──────────────────────────────────────────┘
-        │  sent to the model every time
+        │  প্রতিবার পুরোটা model-এ পাঠানো হয়
         ▼
-   Claude reads it all, thinks, writes a reply
+   Claude সব পড়ে, ভাবে, উত্তর লেখে
         │
         ▼
-   The reply is added to the chat, and the cycle repeats
+   উত্তরটা chat-এ যোগ হয়, আর চক্রটা আবার চলে
 ```
 
-Important consequences:
+গুরুত্বপূর্ণ ফলাফল:
 
-1. **Claude re-reads the whole conversation every turn.** A chat that is 50 messages long costs much more to continue than a fresh one. (This is the #1 reason people hit usage limits. See Module 04.)
-2. **Claude has no memory between separate chats by default.** Each new chat starts empty, unless you use **Projects** (Module 06) or the **memory** feature (Module 05).
-3. **Claude "thinks" before answering.** Current models reason internally before they reply. Harder questions get more thinking. You can see a summary of the thinking in the apps.
+1. **Claude প্রতিবার পুরো কথোপকথন আবার পড়ে।** ৫০ message লম্বা একটা chat চালিয়ে যেতে নতুন chat-এর চেয়ে অনেক বেশি খরচ হয়। (Usage limit শেষ হওয়ার এটাই ১ নম্বর কারণ। Module 04 দেখুন।)
+2. **আলাদা chat-এর মধ্যে Claude-এর ডিফল্টভাবে কোনো memory নেই।** প্রতিটা নতুন chat খালি অবস্থায় শুরু হয়, যদি না আপনি **Projects** (Module 06) বা **memory** feature (Module 05) ব্যবহার করেন।
+3. **Claude উত্তর দেওয়ার আগে "ভাবে"।** বর্তমান model গুলো উত্তর দেওয়ার আগে ভেতরে ভেতরে যুক্তি করে। কঠিন প্রশ্নে বেশি ভাবে। App-এ এই চিন্তার একটা summary দেখতে পাবেন।
 
-## 4. What Claude is great at
+## ৪. Claude যেসব কাজে দারুণ
 
-- **Writing:** emails, reports, summaries, translations, rewriting in a different tone.
-- **Understanding documents:** PDFs, spreadsheets, images, screenshots, long contracts.
-- **Reasoning and analysis:** comparing options, finding flaws in a plan, math, data analysis.
-- **Coding:** writing, explaining, debugging and reviewing code in almost any language.
-- **Teaching:** explaining anything at your level, quizzing you, building study plans.
-- **Doing tasks (agents):** with Claude Code, Cowork or the API, Claude can run commands, edit files, browse, and use your apps.
+- **লেখা:** email, report, summary, অনুবাদ, ভিন্ন সুরে আবার লেখা।
+- **Document বোঝা:** PDF, spreadsheet, ছবি, screenshot, লম্বা চুক্তিপত্র।
+- **যুক্তি ও বিশ্লেষণ:** option তুলনা, পরিকল্পনার দুর্বলতা খোঁজা, গণিত, data analysis।
+- **Coding:** প্রায় যেকোনো ভাষায় code লেখা, ব্যাখ্যা, debug আর review।
+- **শেখানো:** আপনার level অনুযায়ী যেকোনো কিছু বোঝানো, quiz নেওয়া, study plan বানানো।
+- **কাজ করে দেওয়া (agent):** Claude Code, Cowork বা API দিয়ে Claude command চালাতে, file edit করতে, browse করতে আর আপনার app ব্যবহার করতে পারে।
 
-## 5. What Claude is *not* good at (or should not be trusted with blindly)
+## ৫. যেসব কাজে Claude ভালো *নয়* (বা চোখ বুজে বিশ্বাস করা ঠিক নয়)
 
-| Limitation | What it looks like | What you do |
+| সীমাবদ্ধতা | দেখতে কেমন | আপনি কী করবেন |
 |---|---|---|
-| **Hallucination** | Confident but wrong facts, fake citations, invented function names. | Ask for sources, turn on web search, verify important facts. |
-| **Recent events** | Doesn't know about yesterday's news. | Turn on web search. |
-| **Exact counting / long arithmetic in its head** | Miscounts letters or rows in a big table. | Ask it to use code (analysis tool) for math and data. |
-| **Your private context** | Doesn't know your company, your files, your preferences. | Give it the files, use Projects, use connectors. |
-| **Final responsibility** | It can't be accountable for legal, medical or financial decisions. | Use it to prepare and explain, then decide yourself or ask a professional. |
+| **Hallucination** | আত্মবিশ্বাসী কিন্তু ভুল তথ্য, বানানো citation, অস্তিত্বহীন function-এর নাম। | Source চান, web search চালু করুন, জরুরি তথ্য যাচাই করুন। |
+| **সাম্প্রতিক ঘটনা** | গতকালের খবর জানে না। | Web search চালু করুন। |
+| **মাথায় মাথায় হুবহু গোনা / লম্বা হিসাব** | বড় table-এ অক্ষর বা row ভুল গোনে। | গণিত আর data-র জন্য code (analysis tool) ব্যবহার করতে বলুন। |
+| **আপনার ব্যক্তিগত প্রেক্ষাপট** | আপনার কোম্পানি, file, পছন্দ জানে না। | File দিন, Projects ব্যবহার করুন, connector ব্যবহার করুন। |
+| **চূড়ান্ত দায়িত্ব** | আইনি, চিকিৎসা বা আর্থিক সিদ্ধান্তের দায় নিতে পারে না। | প্রস্তুতি আর ব্যাখ্যার জন্য ব্যবহার করুন, সিদ্ধান্ত নিজে নিন বা বিশেষজ্ঞকে জিজ্ঞেস করুন। |
 
-⚠️ **Rule of thumb:** Treat Claude like a brilliant, fast, very well-read colleague who sometimes misremembers. Trust, but verify anything important.
+⚠️ **সহজ নিয়ম:** Claude-কে ভাবুন একজন মেধাবী, দ্রুত, অনেক পড়াশোনা করা সহকর্মী হিসেবে, যিনি মাঝে মাঝে ভুল মনে রাখেন। বিশ্বাস করুন, কিন্তু জরুরি কিছু যাচাই করে নিন।
 
-## 6. The model family (December 2026)
+## ৬. Model family (December 2026)
 
-Anthropic names models by size, a bit like T-shirt sizes. Bigger = smarter but slower and costs more usage.
+Anthropic model-এর নাম রাখে আকার অনুযায়ী, অনেকটা T-shirt size-এর মতো। বড় = বেশি বুদ্ধিমান, কিন্তু ধীর আর বেশি usage খরচ করে।
 
-| Family | Think of it as | Use it for |
+| Family | ভাবুন এভাবে | কোন কাজে |
 |---|---|---|
-| **Haiku** | Small, very fast, very cheap | Quick answers, classification, simple chat, high-volume automation |
-| **Sonnet** | Medium, fast and capable | Everyday work, most coding, a great default for many tasks |
-| **Opus** | Large, very capable | Hard reasoning, complex coding, long agent tasks. The default in many Claude apps |
-| **Fable** | The most capable widely released model | The hardest, longest problems where quality matters more than cost |
+| **Haiku** | ছোট, খুব দ্রুত, খুব সস্তা | দ্রুত উত্তর, classification, সাধারণ chat, বিপুল পরিমাণ automation |
+| **Sonnet** | মাঝারি, দ্রুত ও দক্ষ | রোজকার কাজ, বেশিরভাগ coding, অনেক কাজের জন্য দারুণ default |
+| **Opus** | বড়, খুব দক্ষ | কঠিন যুক্তি, জটিল coding, লম্বা agent-এর কাজ। অনেক Claude app-এ এটাই default |
+| **Fable** | ব্যাপকভাবে উন্মুক্ত সবচেয়ে দক্ষ model | সবচেয়ে কঠিন, লম্বা সমস্যা, যেখানে খরচের চেয়ে মান বেশি জরুরি |
 
-Current versions at the time of writing: **Claude Haiku 5.5, Claude Sonnet 5.5, Claude Opus 5.5, Claude Fable 5.2**. New versions come out regularly, and the apps usually pick a good default for you.
+লেখার সময়কার version: **Claude Haiku 5.5, Claude Sonnet 5.5, Claude Opus 5.5, Claude Fable 5.2**। নিয়মিত নতুন version আসে, আর app গুলো সাধারণত আপনার জন্য একটা ভালো default বেছে দেয়।
 
-💡 **Beginner tip:** Use the default model. Switch to a smaller one when you want speed or to save usage, and to a bigger one only when the answer isn't good enough.
+💡 **নতুনদের জন্য tip:** default model-ই ব্যবহার করুন। গতি বা usage বাঁচাতে চাইলে ছোট model-এ যান, আর উত্তর যথেষ্ট ভালো না হলে তবেই বড় model-এ যান।
 
-## 7. The "Claude universe": all the ways to use Claude
+## ৭. "Claude জগৎ": Claude ব্যবহারের সব উপায়
 
 ```
                          ┌─────────────────────┐
@@ -99,42 +99,42 @@ Current versions at the time of writing: **Claude Haiku 5.5, Claude Sonnet 5.5, 
           ┌───────────────┬────────┴────────┬────────────────┬──────────────┐
           ▼               ▼                 ▼                ▼              ▼
    claude.ai (web)   Desktop app       Mobile app      Claude Code     Claude API
-   chat, projects,   (Win/Mac/Linux)   (iOS/Android)   (terminal, IDE, (for developers:
-   artifacts,        + Cowork agent    voice, camera,   desktop, web)   build your own
-   skills            + extensions      on the go        coding agent    apps & agents)
+   chat, projects,   (Win/Mac/Linux)   (iOS/Android)   (terminal, IDE, (developer-দের
+   artifacts,        + Cowork agent    voice, camera,   desktop, web)   জন্য: নিজের app
+   skills            + extensions      চলার পথে        coding agent    ও agent বানানো)
 ```
 
-| Product | Who it's for | Module |
+| Product | কার জন্য | Module |
 |---|---|---|
-| **claude.ai** (web) | Everyone | 02, 05, 06, 07 |
-| **Desktop app** | Everyone who wants Claude on their computer | 08 |
-| **Mobile app** | Using Claude on your phone | 08 |
-| **Cowork** | Hand off multi-step knowledge work (files, apps, reports) | 09 |
-| **Claude Code** | Developers, power users, anyone automating with the terminal | 10, 11 |
-| **Claude API** | Developers building products and agents | 13, 14, 15 |
+| **claude.ai** (web) | সবার জন্য | 02, 05, 06, 07 |
+| **Desktop app** | যারা কম্পিউটারে Claude চান | 08 |
+| **Mobile app** | ফোনে Claude ব্যবহার | 08 |
+| **Cowork** | বহু-ধাপের knowledge work হস্তান্তর (file, app, report) | 09 |
+| **Claude Code** | Developer, power user, terminal দিয়ে automate করতে চান এমন সবাই | 10, 11 |
+| **Claude API** | Product আর agent বানানো developer | 13, 14, 15 |
 
-## 8. Safety and privacy basics
+## ৮. নিরাপত্তা ও privacy-র মূল কথা
 
-- Anthropic trains Claude to be **helpful, honest and harmless**. It will decline some requests and may add caveats.
-- **Your data:** check *Settings → Privacy* in claude.ai to see whether your chats may be used to improve models, and change it to what you're comfortable with. Business plans (Team, Enterprise) and the API have different defaults. Read the current policy at https://www.anthropic.com/legal/privacy.
-- ⚠️ Never paste passwords, private keys, bank details or other people's personal data into any AI chat unless your organization explicitly allows it.
+- Anthropic Claude-কে **helpful, honest আর harmless** হতে train করে। এটা কিছু অনুরোধ প্রত্যাখ্যান করতে পারে বা সতর্কবাণী যোগ করতে পারে।
+- **আপনার data:** claude.ai-এর *Settings → Privacy*-তে দেখুন আপনার chat model উন্নত করতে ব্যবহার হতে পারে কিনা, আর আপনার পছন্দমতো বদলে নিন। Business plan (Team, Enterprise) আর API-এর default আলাদা। বর্তমান নীতি পড়ুন: https://www.anthropic.com/legal/privacy।
+- ⚠️ আপনার প্রতিষ্ঠান স্পষ্টভাবে অনুমতি না দিলে কোনো AI chat-এ password, private key, ব্যাংকের তথ্য বা অন্যের ব্যক্তিগত তথ্য paste করবেন না।
 
 ---
 
 ## 🛠 Hands-on
 
-1. Go to https://claude.ai (you'll create an account in Module 02; if you already have one, sign in).
-2. Ask: *"Explain what a large language model is to a 10-year-old, in 5 sentences."*
-3. Then ask: *"Now explain it to a software engineer, in 5 sentences."* Notice how the same knowledge is re-shaped for the audience.
-4. Ask: *"What is today's date and what happened in the news this week?"* Notice that without web search it may say it doesn't know, or guess. Turn on web search (Module 05) and ask again.
-5. Ask Claude a question about a topic you know well. Look for any mistake. This trains your "verify" muscle.
+1. https://claude.ai-তে যান (Module 02-এ account বানাবেন; আগে থেকে থাকলে sign in করুন)।
+2. জিজ্ঞেস করুন: *"Explain what a large language model is to a 10-year-old, in 5 sentences."* (চাইলে বাংলাতেও জিজ্ঞেস করতে পারেন: *"১০ বছরের একটা বাচ্চাকে ৫ বাক্যে বোঝাও large language model কী।"*)
+3. তারপর জিজ্ঞেস করুন: *"Now explain it to a software engineer, in 5 sentences."* খেয়াল করুন, একই জ্ঞান কীভাবে শ্রোতা অনুযায়ী নতুন রূপ নেয়।
+4. জিজ্ঞেস করুন: *"What is today's date and what happened in the news this week?"* খেয়াল করুন, web search ছাড়া এটা হয়তো বলবে জানে না, বা অনুমান করবে। Web search চালু করে (Module 05) আবার জিজ্ঞেস করুন।
+5. আপনি ভালো জানেন এমন কোনো বিষয়ে Claude-কে প্রশ্ন করুন। কোনো ভুল আছে কিনা খুঁজুন। এতে আপনার "যাচাই" করার অভ্যাস তৈরি হবে।
 
 ## ✅ Checkpoint
 
-- [ ] I can explain in my own words what an LLM, a prompt, a token and a context window are.
-- [ ] I know why a long chat costs more than a new one.
-- [ ] I know the four model families and when to use each.
-- [ ] I can name the products (web, desktop, mobile, Cowork, Claude Code, API) and who each is for.
-- [ ] I know at least three things I should always double-check.
+- [ ] আমি নিজের ভাষায় LLM, prompt, token আর context window কী তা বোঝাতে পারি।
+- [ ] লম্বা chat কেন নতুন chat-এর চেয়ে বেশি খরচ করে তা জানি।
+- [ ] চারটি model family আর কখন কোনটা ব্যবহার করতে হয় তা জানি।
+- [ ] Product গুলোর নাম (web, desktop, mobile, Cowork, Claude Code, API) আর কোনটা কার জন্য তা বলতে পারি।
+- [ ] অন্তত তিনটা জিনিস জানি যা সবসময় দ্বিতীয়বার যাচাই করা উচিত।
 
-**Next:** [Module 02: Getting started](02-getting-started.md)
+**পরবর্তী:** [Module 02: শুরু করা](02-getting-started.md)

@@ -1,86 +1,88 @@
 # Claude: Zero to Expert
 
-A step-by-step course that takes you from "I have never used Claude" to "I build agents and automate my work with Claude".
+একটি ধাপে ধাপে course, যা আপনাকে "আমি কখনো Claude ব্যবহার করিনি" থেকে "আমি Claude দিয়ে agent বানাই আর নিজের কাজ automate করি" পর্যন্ত নিয়ে যাবে।
 
-Every module explains the idea in plain language first (theory), then gives you something to do with your own hands (practice). Do the modules in order. Each one builds on the one before.
+প্রতিটি module প্রথমে বিষয়টা সহজ ভাষায় বোঝায় (theory), তারপর আপনাকে নিজের হাতে কিছু করতে দেয় (practice)। Module গুলো ক্রমানুসারে করুন। প্রতিটি module আগেরটার উপর ভিত্তি করে তৈরি।
 
-> **Facts change fast.** Claude gets new models, features and prices every few months. Everything here was checked in **December 2026**. When a module quotes a price, a limit or a model name, check the official link next to it before you rely on it.
+> **তথ্য দ্রুত বদলায়।** Claude-এর নতুন model, feature আর দাম কয়েক মাস পরপরই আসে। এখানে সবকিছু **December 2026**-এ যাচাই করা। কোনো module-এ দাম, limit বা model-এর নাম থাকলে, তার উপর নির্ভর করার আগে পাশের official link-এ একবার মিলিয়ে নিন।
+
+> **ভাষা নিয়ে একটি কথা:** এই course বাংলায় লেখা, কিন্তু technical term, product-এর নাম, command, code আর prompt-এর উদাহরণ ইংরেজিতেই রাখা হয়েছে। কারণ আপনি app, documentation আর terminal-এ এগুলো ইংরেজিতেই দেখবেন।
 
 ---
 
-## How to use this course
+## এই course কীভাবে ব্যবহার করবেন
 
-1. Read the "Why this matters" box at the top of a module.
-2. Read the theory parts slowly. Don't skip the analogies; they are there to make the ideas stick.
-3. Do every **🛠 Hands-on** exercise. Reading alone won't make you an expert.
-4. Tick the **✅ Checkpoint** list at the end. If you can't tick an item, re-read that part.
-5. Keep a "Claude notebook" (a plain text file is fine) of prompts that worked well for you.
+1. প্রতিটি module-এর শুরুতে "কেন এটা জরুরি" অংশটা পড়ুন।
+2. Theory অংশগুলো ধীরে পড়ুন। উপমাগুলো বাদ দেবেন না; ওগুলো বিষয়টা মনে রাখতে সাহায্য করে।
+3. প্রতিটি **🛠 Hands-on** exercise করুন। শুধু পড়লে expert হওয়া যায় না।
+4. শেষে **✅ Checkpoint** list-এ টিক দিন। কোনো item-এ টিক দিতে না পারলে ওই অংশটা আবার পড়ুন।
+5. একটা "Claude notebook" রাখুন (সাধারণ একটা text file-ই যথেষ্ট), যেখানে ভালো কাজ করা prompt গুলো লিখে রাখবেন।
 
-**Symbols used**
+**ব্যবহৃত চিহ্ন**
 
-| Symbol | Meaning |
+| চিহ্ন | অর্থ |
 |---|---|
-| 💡 | Tip or shortcut |
-| ⚠️ | Warning: a common mistake or a safety point |
+| 💡 | Tip বা shortcut |
+| ⚠️ | সতর্কতা: সাধারণ ভুল বা নিরাপত্তার বিষয় |
 | 🛠 | Hands-on exercise |
-| ✅ | Checkpoint: what you should now be able to do |
-| 🐧 / 🪟 | Linux steps / Windows steps |
+| ✅ | Checkpoint: এখন আপনি যা করতে পারা উচিত |
+| 🐧 / 🪟 | Linux-এর ধাপ / Windows-এর ধাপ |
 
 ---
 
-## The learning path
+## শেখার পথ
 
-### Level 1: Beginner (use Claude well)
+### Level 1: Beginner (Claude ভালোভাবে ব্যবহার করা)
 
-| # | Module | You will learn |
+| # | Module | যা শিখবেন |
 |---|---|---|
-| 01 | [What is Claude?](01-what-is-claude.md) | What an AI model is, what Claude can and can't do, the model family |
-| 02 | [Getting started: accounts, plans, web, desktop and mobile](02-getting-started.md) | Sign up, pick a plan, find your way around every app |
-| 03 | [Prompting fundamentals](03-prompting-fundamentals.md) | How to ask so you get great answers the first time |
-| 04 | [Tokens, usage limits and saving techniques](04-tokens-and-cost-saving.md) | What a token is, how you spend them, 20+ ways to save |
+| 01 | [Claude কী?](01-what-is-claude.md) | AI model কী, Claude কী পারে আর কী পারে না, model family |
+| 02 | [শুরু করা: account, plan, web, desktop আর mobile](02-getting-started.md) | Sign up, plan বাছাই, প্রতিটি app চেনা |
+| 03 | [Prompting-এর মূল কথা](03-prompting-fundamentals.md) | কীভাবে চাইলে প্রথমবারেই দারুণ উত্তর পাবেন |
+| 04 | [Token, usage limit আর সাশ্রয়ের কৌশল](04-tokens-and-cost-saving.md) | Token কী, কীভাবে খরচ হয়, সাশ্রয়ের ২০+ উপায় |
 
-### Level 2: Power user (organize and automate your work)
+### Level 2: Power user (কাজ গুছিয়ে নেওয়া ও automate করা)
 
-| # | Module | You will learn |
+| # | Module | যা শিখবেন |
 |---|---|---|
-| 05 | [Core features of claude.ai](05-claude-ai-features.md) | Files, artifacts, web search, research, memory, connectors, styles |
-| 06 | [Projects](06-projects.md) | Build a project with its own knowledge and instructions |
-| 07 | [Skills](07-skills.md) | Teach Claude a repeatable procedure, write and upload your own skill |
-| 08 | [Desktop and mobile apps in depth](08-desktop-and-mobile.md) | Windows and Linux desktop, extensions, Chrome, voice, phone |
-| 09 | [Cowork](09-cowork.md) | Hand Claude real multi-step tasks on your computer and apps |
+| 05 | [claude.ai-এর মূল feature](05-claude-ai-features.md) | File, artifact, web search, research, memory, connector, style |
+| 06 | [Projects](06-projects.md) | নিজস্ব knowledge আর instruction সহ project বানানো |
+| 07 | [Skills](07-skills.md) | Claude-কে একটা পুনরাবৃত্ত procedure শেখানো, নিজের skill লিখে upload করা |
+| 08 | [Desktop আর mobile app বিস্তারিত](08-desktop-and-mobile.md) | Windows ও Linux desktop, extension, Chrome, voice, phone |
+| 09 | [Cowork](09-cowork.md) | কম্পিউটার আর app-এ Claude-কে আসল বহু-ধাপের কাজ দেওয়া |
 
-### Level 3: Builder (Claude Code and developer tools)
+### Level 3: Builder (Claude Code আর developer tool)
 
-| # | Module | You will learn |
+| # | Module | যা শিখবেন |
 |---|---|---|
-| 10 | [Claude Code basics](10-claude-code-basics.md) | Install on Linux and Windows, first session, everyday commands |
-| 11 | [Claude Code advanced](11-claude-code-advanced.md) | CLAUDE.md, permissions, hooks, subagents, plugins, headless mode, CI |
-| 12 | [MCP: connecting Claude to anything](12-mcp.md) | Use and build Model Context Protocol servers |
+| 10 | [Claude Code basics](10-claude-code-basics.md) | Linux ও Windows-এ install, প্রথম session, রোজকার command |
+| 11 | [Claude Code advanced](11-claude-code-advanced.md) | CLAUDE.md, permission, hook, subagent, plugin, headless mode, CI |
+| 12 | [MCP: Claude-কে যেকোনো কিছুর সাথে যুক্ত করা](12-mcp.md) | Model Context Protocol server ব্যবহার ও তৈরি |
 
-### Level 4: Expert (API and agents)
+### Level 4: Expert (API আর agent)
 
-| # | Module | You will learn |
+| # | Module | যা শিখবেন |
 |---|---|---|
-| 13 | [Claude API fundamentals](13-api-fundamentals.md) | Keys, first call in curl, Python and JavaScript, parameters, errors |
-| 14 | [Claude API advanced](14-api-advanced.md) | Tools, streaming, caching, batches, structured output, vision, files |
-| 15 | [Building agents on Linux and Windows](15-building-agents.md) | Agent loop, Agent SDK, Managed Agents, running agents as services |
-| 16 | [Expert playbook](16-expert-playbook.md) | Security, privacy, team rollout, capstone projects, cheat sheet |
+| 13 | [Claude API fundamentals](13-api-fundamentals.md) | Key, curl-Python-JavaScript-এ প্রথম call, parameter, error |
+| 14 | [Claude API advanced](14-api-advanced.md) | Tool, streaming, caching, batch, structured output, vision, file |
+| 15 | [Linux ও Windows-এ agent তৈরি](15-building-agents.md) | Agent loop, Agent SDK, Managed Agents, agent-কে service হিসেবে চালানো |
+| 16 | [Expert playbook](16-expert-playbook.md) | Security, privacy, team rollout, capstone project, cheat sheet |
 
 ---
 
-## What you need
+## যা যা লাগবে
 
-- A computer with Windows 10/11, Linux (Ubuntu, Debian, Fedora...), or macOS.
-- An internet connection and an email address.
-- **Level 1 and 2:** a free claude.ai account is enough to start; some features need Pro or higher.
-- **Level 3:** a paid plan (Pro or higher) or an API account, because Claude Code is not on the free plan.
-- **Level 4:** an API account at [platform.claude.com](https://platform.claude.com) with a few dollars of credit, plus Python 3.10+ or Node.js 18+.
+- Windows 10/11, Linux (Ubuntu, Debian, Fedora...) বা macOS চালিত একটি কম্পিউটার।
+- Internet connection আর একটি email address।
+- **Level 1 ও 2:** শুরু করতে free claude.ai account-ই যথেষ্ট; কিছু feature-এর জন্য Pro বা তার উপরের plan লাগে।
+- **Level 3:** paid plan (Pro বা উপরে) অথবা API account, কারণ free plan-এ Claude Code নেই।
+- **Level 4:** [platform.claude.com](https://platform.claude.com)-এ API account আর কয়েক ডলার credit, সাথে Python 3.10+ বা Node.js 18+।
 
-## Official sources (bookmark these)
+## Official source (এগুলো bookmark করে রাখুন)
 
 - Help center: https://support.claude.com
-- Product pages and pricing: https://claude.com/pricing
+- Product page আর দাম: https://claude.com/pricing
 - Claude Code docs: https://code.claude.com/docs
 - API docs: https://platform.claude.com/docs
 - Model Context Protocol: https://modelcontextprotocol.io
-- Status page (is Claude down?): https://status.claude.com
+- Status page (Claude কি down?): https://status.claude.com

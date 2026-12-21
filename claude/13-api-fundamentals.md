@@ -1,73 +1,73 @@
 # Module 13: Claude API Fundamentals
 
-> **Why this matters:** The API lets *your own programs* use Claude: a support bot on your website, a script that sorts 10,000 documents, a Slack assistant, an agent that runs your ops checks. This module gets you from zero to your first working integration on Linux and Windows.
+> **কেন এটা জরুরি:** API দিয়ে *আপনার নিজের program* Claude ব্যবহার করতে পারে: আপনার website-এ একটা support bot, ১০,০০০ document সাজানো একটা script, একটা Slack assistant, আপনার ops check চালানো একটা agent। এই module আপনাকে Linux আর Windows-এ শূন্য থেকে প্রথম কাজের integration পর্যন্ত নিয়ে যাবে।
 
-**Time:** 2–3 hours · **Level:** Expert track · **Needs:** Python 3.10+ (or Node.js 18+), a card for API credit (a few dollars is plenty to learn)
+**সময়:** ২–৩ ঘণ্টা · **Level:** Expert track · **লাগবে:** Python 3.10+ (বা Node.js 18+), API credit-এর জন্য একটা card (শিখতে কয়েক ডলারই যথেষ্ট)
 
-> API details change. Code here matches the official SDKs as of December 2026. If something errors, check https://platform.claude.com/docs.
+> API-এর খুঁটিনাটি বদলায়। এখানকার code December 2026-এর official SDK-এর সাথে মেলে। কিছু error দিলে https://platform.claude.com/docs দেখুন।
 
 ---
 
-## 1. Subscription vs API: not the same thing
+## ১. Subscription বনাম API: এক জিনিস নয়
 
 | | claude.ai subscription | Claude API |
 |---|---|---|
-| Who uses it | You, through Claude's apps | Your programs |
-| Billing | Monthly plan with usage limits | Pay per token used |
-| Where | claude.ai | **platform.claude.com** (the Console) |
-| Credentials | Your login | API key (or `ant auth login` sign-in on your own machine) |
+| কে ব্যবহার করে | আপনি, Claude-এর app দিয়ে | আপনার program |
+| Billing | Usage limit সহ মাসিক plan | ব্যবহৃত token অনুযায়ী টাকা |
+| কোথায় | claude.ai | **platform.claude.com** (Console) |
+| Credential | আপনার login | API key (বা নিজের machine-এ `ant auth login` sign-in) |
 
-## 2. Set up your Console account
+## ২. Console account সেট করুন
 
-1. Go to https://platform.claude.com and sign up (separate from claude.ai, though you can use the same email).
-2. Create or pick an **organization** and **workspace**.
-3. **Billing:** add credit (prepaid). Set a **spend limit** to avoid surprises.
-4. **API keys:** https://platform.claude.com/keys/api-keys → *Create key* → name it (e.g. `laptop-dev`) → copy it once (it starts with `sk-ant-`).
+1. https://platform.claude.com-এ গিয়ে sign up করুন (claude.ai থেকে আলাদা, যদিও একই email ব্যবহার করা যায়)।
+2. একটা **organization** আর **workspace** বানান বা বাছুন।
+3. **Billing:** credit যোগ করুন (prepaid)। হঠাৎ বেশি খরচ এড়াতে একটা **spend limit** সেট করুন।
+4. **API keys:** https://platform.claude.com/keys/api-keys → *Create key* → নাম দিন (যেমন `laptop-dev`) → একবারই copy করা যায় (এটা `sk-ant-` দিয়ে শুরু হয়)।
 
-⚠️ **Treat the key like a password.** Never paste it into code you commit, chats, screenshots or public places. If it leaks, delete it in the Console and make a new one.
+⚠️ **Key-কে password-এর মতো রাখুন।** Commit করা code, chat, screenshot বা প্রকাশ্য কোনো জায়গায় কখনো paste করবেন না। ফাঁস হলে Console-এ মুছে নতুন একটা বানান।
 
-💡 Max, Ultra and Team plans include monthly API credits you can claim in claude.ai *Settings → Billing* by linking to a Console organization.
+💡 Max, Ultra আর Team plan-এ মাসিক API credit থাকে, যা claude.ai *Settings → Billing*-এ একটা Console organization-এর সাথে link করে claim করা যায়।
 
-### Store the key as an environment variable
+### Key-কে environment variable হিসেবে রাখুন
 
 🐧 Linux (bash):
 ```bash
 echo 'export ANTHROPIC_API_KEY="sk-ant-...your key..."' >> ~/.bashrc
 source ~/.bashrc
-echo ${ANTHROPIC_API_KEY:0:10}     # shows first 10 chars to confirm
+echo ${ANTHROPIC_API_KEY:0:10}     # নিশ্চিত হতে প্রথম ১০টা অক্ষর দেখায়
 ```
 
-🪟 Windows (PowerShell, permanent for your user):
+🪟 Windows (PowerShell, আপনার user-এর জন্য স্থায়ী):
 ```powershell
 [Environment]::SetEnvironmentVariable("ANTHROPIC_API_KEY", "sk-ant-...your key...", "User")
-# close and reopen PowerShell, then check:
+# PowerShell বন্ধ করে আবার খুলুন, তারপর যাচাই করুন:
 $env:ANTHROPIC_API_KEY.Substring(0,10)
 ```
 
-Alternative (no key to copy): install Anthropic's `ant` CLI and run `ant auth login` to sign in through the browser; the SDKs pick that sign-in up automatically on your machine.
+বিকল্প (কোনো key copy করতে হয় না): Anthropic-এর `ant` CLI install করে `ant auth login` চালান, browser দিয়ে sign in হবে; আপনার machine-এ SDK গুলো সেই sign-in স্বয়ংক্রিয়ভাবে ব্যবহার করে।
 
-## 3. Anatomy of a request
+## ৩. একটা request-এর গঠন
 
-Everything goes to one main endpoint: `POST https://api.anthropic.com/v1/messages`.
+সবকিছু যায় একটাই মূল endpoint-এ: `POST https://api.anthropic.com/v1/messages`।
 
 ```
 Request
-├── model         which Claude (e.g. "claude-sonnet-5-5")
-├── max_tokens    maximum length of the reply
-├── system        (optional) standing instructions: role, rules, format
-├── messages      the conversation: [{role: "user"|"assistant", content: ...}, ...]
-├── tools         (optional) functions Claude may call (Module 14)
-└── output_config (optional) effort level, structured output format
+├── model         কোন Claude (যেমন "claude-sonnet-5-5")
+├── max_tokens    উত্তরের সর্বোচ্চ দৈর্ঘ্য
+├── system        (ঐচ্ছিক) স্থায়ী নির্দেশনা: ভূমিকা, নিয়ম, format
+├── messages      কথোপকথন: [{role: "user"|"assistant", content: ...}, ...]
+├── tools         (ঐচ্ছিক) যে function Claude call করতে পারে (Module 14)
+└── output_config (ঐচ্ছিক) effort level, structured output format
 
 Response
-├── content       list of blocks: thinking, text, tool_use...
-├── stop_reason   why it stopped: end_turn | max_tokens | tool_use | refusal ...
-└── usage         input_tokens, output_tokens, cache tokens  → your bill
+├── content       block-এর list: thinking, text, tool_use...
+├── stop_reason   কেন থামল: end_turn | max_tokens | tool_use | refusal ...
+└── usage         input_tokens, output_tokens, cache tokens  → আপনার bill
 ```
 
-**The API is stateless:** it remembers nothing. To continue a conversation, *you* send the whole history every time (that's exactly why long chats cost more, as Module 04 explained).
+**API stateless:** এটা কিছুই মনে রাখে না। কথোপকথন চালিয়ে যেতে *আপনাকে* প্রতিবার পুরো history পাঠাতে হয় (ঠিক এজন্যই লম্বা chat বেশি খরচ করে, যেমন Module 04-এ বলা হয়েছে)।
 
-## 4. First call with curl
+## ৪. curl দিয়ে প্রথম call
 
 🐧 Linux / WSL / Git Bash:
 ```bash
@@ -82,7 +82,7 @@ curl https://api.anthropic.com/v1/messages \
   }'
 ```
 
-Print only the text (install `jq` with `sudo apt install jq`):
+শুধু লেখাটা print করতে (`sudo apt install jq` দিয়ে `jq` install করুন):
 ```bash
 ... | jq -r '.content[] | select(.type=="text") | .text'
 ```
@@ -97,12 +97,14 @@ $body = @{
 
 $r = Invoke-RestMethod -Uri "https://api.anthropic.com/v1/messages" -Method Post `
   -Headers @{ "x-api-key" = $env:ANTHROPIC_API_KEY; "anthropic-version" = "2026-10-21" } `
-  -ContentType "application/json" -Body $body
+  -ContentType "application/json; charset=utf-8" -Body ([System.Text.Encoding]::UTF8.GetBytes($body))
 
 ($r.content | Where-Object type -eq "text").text
 ```
 
-## 5. Python
+💡 বাংলা লেখা পাঠালে PowerShell-এ উপরের মতো UTF-8 encoding ব্যবহার করুন, নইলে বাংলা অক্ষর ভেঙে যেতে পারে।
+
+## ৫. Python
 
 ### Setup
 🐧
@@ -127,8 +129,8 @@ client = anthropic.Anthropic()   # reads ANTHROPIC_API_KEY automatically
 response = client.messages.create(
     model="claude-sonnet-5-5",
     max_tokens=1024,
-    system="You are a friendly Linux tutor. Answer in plain English.",
-    messages=[{"role": "user", "content": "What does chmod 755 mean?"}],
+    system="You are a friendly Linux tutor. Answer in Bengali, keep technical terms in English.",
+    messages=[{"role": "user", "content": "chmod 755 মানে কী?"}],
 )
 
 # content is a list of blocks (thinking, text, ...). Print only text blocks.
@@ -139,11 +141,13 @@ for block in response.content:
 print("\nTokens used:", response.usage.input_tokens, "in /", response.usage.output_tokens, "out")
 ```
 
-Run: `python hello.py`
+চালান: `python hello.py`
 
-⚠️ Don't use `response.content[0].text` blindly: on current models the first block may be a *thinking* block. Always filter by `type == "text"`.
+⚠️ চোখ বুজে `response.content[0].text` ব্যবহার করবেন না: বর্তমান model-এ প্রথম block একটা *thinking* block হতে পারে। সবসময় `type == "text"` দিয়ে filter করুন।
 
-### A command-line chatbot with memory (`chat.py`)
+🪟 Windows terminal-এ বাংলা ঠিকমতো না দেখালে, চালানোর আগে `$env:PYTHONIOENCODING="utf-8"` সেট করুন, আর Windows Terminal ব্যবহার করুন।
+
+### Memory সহ একটা command-line chatbot (`chat.py`)
 ```python
 import anthropic
 
@@ -171,9 +175,9 @@ while True:
     print(f"[{response.usage.input_tokens} in / {response.usage.output_tokens} out]")
 ```
 
-Watch the input-token count grow every turn. That's the "re-read everything" effect in real numbers.
+প্রতিটা turn-এ input-token সংখ্যা বাড়ছে দেখুন। "সব আবার পড়ো" প্রভাবটা বাস্তব সংখ্যায় এটাই।
 
-## 6. JavaScript / TypeScript (Node.js)
+## ৬. JavaScript / TypeScript (Node.js)
 
 ```bash
 mkdir claude-js && cd claude-js
@@ -198,54 +202,54 @@ for (const block of response.content) {
 }
 ```
 
-Run: `node hello.mjs`
+চালান: `node hello.mjs`
 
-Official SDKs also exist for **Java, Go, C#, Ruby, PHP and Rust**.
+**Java, Go, C#, Ruby, PHP আর Rust**-এর জন্যও official SDK আছে।
 
-## 7. Important parameters
+## ৭. গুরুত্বপূর্ণ parameter
 
-| Parameter | What it does | Tip |
+| Parameter | কী করে | Tip |
 |---|---|---|
-| `model` | Which model | Start with Sonnet; Haiku for high volume; Opus/Fable for hardest tasks |
-| `max_tokens` | Upper limit on reply length (including thinking) | Too low cuts answers mid-sentence (`stop_reason: "max_tokens"`). 1,000–16,000 is typical; use streaming for very large values |
-| `system` | Standing instructions | Put role, rules, format here |
-| `messages` | Conversation history | Must alternate user / assistant |
-| `output_config.effort` | `low` / `medium` / `high` / `xhigh` / `max`: how hard Claude thinks | Lower = faster and cheaper; higher = better on hard problems |
-| `stop_sequences` | Stop when this text appears | Rarely needed |
+| `model` | কোন model | Sonnet দিয়ে শুরু করুন; বিপুল পরিমাণ কাজে Haiku; সবচেয়ে কঠিন কাজে Opus/Fable |
+| `max_tokens` | উত্তরের দৈর্ঘ্যের ঊর্ধ্বসীমা (thinking সহ) | খুব কম দিলে উত্তর মাঝপথে কেটে যায় (`stop_reason: "max_tokens"`)। সাধারণত ১,০০০–১৬,০০০; খুব বড় মানের জন্য streaming ব্যবহার করুন |
+| `system` | স্থায়ী নির্দেশনা | ভূমিকা, নিয়ম, format এখানে রাখুন |
+| `messages` | কথোপকথনের history | user / assistant পালাক্রমে থাকতে হবে |
+| `output_config.effort` | `low` / `medium` / `high` / `xhigh` / `max`: Claude কতটা গভীরভাবে ভাববে | কম = দ্রুত আর সস্তা; বেশি = কঠিন সমস্যায় ভালো |
+| `stop_sequences` | এই লেখা এলে থামবে | কদাচিৎ দরকার হয় |
 
 ```python
 response = client.messages.create(
     model="claude-sonnet-5-5",
     max_tokens=4096,
-    output_config={"effort": "low"},     # quick, cheap answer
+    output_config={"effort": "low"},     # দ্রুত, সস্তা উত্তর
     messages=[{"role": "user", "content": "Classify: 'My card was charged twice' → billing / tech / other"}],
 )
 ```
 
-💡 Older tutorials use `temperature` and `top_p`. Current API versions don't accept those; steer style with instructions and `effort` instead.
+💡 পুরনো tutorial-এ `temperature` আর `top_p` ব্যবহার করা হয়। বর্তমান API version এগুলো গ্রহণ করে না; style নিয়ন্ত্রণ করুন instruction আর `effort` দিয়ে।
 
-## 8. Choosing a model (API)
+## ৮. Model বাছাই (API)
 
-| Need | Model |
+| প্রয়োজন | Model |
 |---|---|
-| Huge volume, simple tasks (classify, extract, route) | `claude-haiku-5-5` |
-| General apps, chatbots, most coding | `claude-sonnet-5-5` |
-| Complex reasoning, long agentic tasks | `claude-opus-5-5` |
-| The hardest problems, quality above all | `claude-fable-5-2` |
+| বিপুল পরিমাণ, সহজ কাজ (classify, extract, route) | `claude-haiku-5-5` |
+| সাধারণ app, chatbot, বেশিরভাগ coding | `claude-sonnet-5-5` |
+| জটিল যুক্তি, লম্বা agentic কাজ | `claude-opus-5-5` |
+| সবচেয়ে কঠিন সমস্যা, মান সবার আগে | `claude-fable-5-2` |
 
-List what your key can use: `client.models.list()`.
+আপনার key কোনগুলো ব্যবহার করতে পারে দেখুন: `client.models.list()`।
 
-## 9. Errors and how to handle them
+## ৯. Error আর সেগুলো সামলানো
 
-| HTTP | Meaning | Fix |
+| HTTP | মানে | সমাধান |
 |---|---|---|
-| 400 | Bad request (invalid parameter, wrong message order) | Read the error message; it says what's wrong |
-| 401 | Bad or missing API key | Check `ANTHROPIC_API_KEY` |
-| 403 | Key lacks permission | Check workspace/key permissions |
-| 404 | Wrong model name or URL | Check spelling of model ID |
-| 413 | Request too large | Send less content |
-| 429 | Rate limit | Slow down; the SDK retries automatically |
-| 500 / 529 | Server error / overloaded | Retry later; SDK retries automatically |
+| 400 | ভুল request (অবৈধ parameter, message-এর ভুল ক্রম) | Error message পড়ুন; কী ভুল তা বলে দেয় |
+| 401 | ভুল বা অনুপস্থিত API key | `ANTHROPIC_API_KEY` যাচাই করুন |
+| 403 | Key-এর অনুমতি নেই | Workspace/key permission যাচাই করুন |
+| 404 | ভুল model-এর নাম বা URL | Model ID-এর বানান যাচাই করুন |
+| 413 | Request খুব বড় | কম content পাঠান |
+| 429 | Rate limit | গতি কমান; SDK স্বয়ংক্রিয়ভাবে retry করে |
+| 500 / 529 | Server error / overloaded | পরে আবার চেষ্টা করুন; SDK স্বয়ংক্রিয়ভাবে retry করে |
 
 ```python
 import anthropic
@@ -263,45 +267,45 @@ except anthropic.APIConnectionError:
     print("Network problem")
 ```
 
-Also always check `stop_reason`:
-- `end_turn`: normal finish.
-- `max_tokens`: cut off; raise `max_tokens`.
-- `refusal`: Claude declined for safety reasons; don't read the content as an answer.
-- `tool_use`: Claude wants to call a tool (Module 14).
+সবসময় `stop_reason`-ও যাচাই করুন:
+- `end_turn`: স্বাভাবিকভাবে শেষ।
+- `max_tokens`: কেটে গেছে; `max_tokens` বাড়ান।
+- `refusal`: নিরাপত্তার কারণে Claude প্রত্যাখ্যান করেছে; content-কে উত্তর হিসেবে পড়বেন না।
+- `tool_use`: Claude একটা tool call করতে চায় (Module 14)।
 
-## 10. Rate limits, spend and monitoring
+## ১০. Rate limit, খরচ আর পর্যবেক্ষণ
 
-- Each organization has **rate limits** (requests and tokens per minute) that grow with usage tier. See them in the Console under *Limits*.
-- Set **spend limits** and email alerts in the Console.
-- Watch **Usage** and **Cost** pages, and log `response.usage` in your app.
-- Use separate **workspaces** and keys for dev / production.
+- প্রতিটা organization-এর **rate limit** (প্রতি মিনিটে request আর token) আছে, যা usage tier-এর সাথে বাড়ে। Console-এর *Limits*-এ দেখুন।
+- Console-এ **spend limit** আর email alert সেট করুন।
+- **Usage** আর **Cost** page দেখুন, আর আপনার app-এ `response.usage` log করুন।
+- dev / production-এর জন্য আলাদা **workspace** আর key ব্যবহার করুন।
 
-## 11. Security checklist for API apps
+## ১১. API app-এর নিরাপত্তা checklist
 
-- [ ] Key in environment variable or secret manager, **never in code or git**.
-- [ ] Add `.env` to `.gitignore` if you use a `.env` file.
-- [ ] Call the API from your **backend**, never from browser JavaScript (that would expose the key).
-- [ ] Limit `max_tokens` and request sizes to control cost.
-- [ ] Validate and sanitize anything Claude outputs before running it or showing it as HTML.
-- [ ] Log usage per user to detect abuse.
+- [ ] Key environment variable বা secret manager-এ, **কখনো code বা git-এ নয়**।
+- [ ] `.env` file ব্যবহার করলে `.env`-কে `.gitignore`-এ যোগ করুন।
+- [ ] API call করুন আপনার **backend** থেকে, কখনো browser JavaScript থেকে নয় (তাতে key ফাঁস হয়ে যাবে)।
+- [ ] খরচ নিয়ন্ত্রণে `max_tokens` আর request-এর আকার সীমিত রাখুন।
+- [ ] Claude-এর output চালানোর বা HTML হিসেবে দেখানোর আগে যাচাই ও পরিষ্কার করুন।
+- [ ] অপব্যবহার ধরতে প্রতি user-এর usage log করুন।
 
 ---
 
 ## 🛠 Hands-on
 
-1. Create a Console account, a key, and a spend limit.
-2. Set the key as an environment variable on your OS.
-3. Make the curl (or PowerShell) call.
-4. Run `hello.py` and `chat.py`. Watch token counts grow in the chat.
-5. Change `effort` between `low` and `high` on a hard question; compare answers and token usage.
-6. Break things on purpose (wrong key, wrong model name, tiny `max_tokens`) and read the errors.
+1. একটা Console account, একটা key আর একটা spend limit বানান।
+2. আপনার OS-এ key-কে environment variable হিসেবে সেট করুন।
+3. curl (বা PowerShell) call-টা করুন।
+4. `hello.py` আর `chat.py` চালান। Chat-এ token সংখ্যা বাড়ছে দেখুন।
+5. একটা কঠিন প্রশ্নে `effort` একবার `low` আর একবার `high` দিন; উত্তর আর token usage তুলনা করুন।
+6. ইচ্ছা করে ভাঙুন (ভুল key, ভুল model-এর নাম, খুব ছোট `max_tokens`) আর error গুলো পড়ুন।
 
 ## ✅ Checkpoint
 
-- [ ] I know the difference between a subscription and the API.
-- [ ] My key is stored safely as an environment variable.
-- [ ] I can call the API with curl/PowerShell, Python and Node.js.
-- [ ] I understand `messages`, `system`, `max_tokens`, `effort`, `stop_reason` and `usage`.
-- [ ] I handle errors properly.
+- [ ] Subscription আর API-এর পার্থক্য জানি।
+- [ ] আমার key নিরাপদে environment variable হিসেবে রাখা আছে।
+- [ ] curl/PowerShell, Python আর Node.js দিয়ে API call করতে পারি।
+- [ ] `messages`, `system`, `max_tokens`, `effort`, `stop_reason` আর `usage` বুঝি।
+- [ ] Error ঠিকভাবে সামলাই।
 
-**Next:** [Module 14: Claude API advanced](14-api-advanced.md)
+**পরবর্তী:** [Module 14: Claude API advanced](14-api-advanced.md)

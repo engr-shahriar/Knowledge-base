@@ -1,30 +1,30 @@
-# Module 08: Desktop and Mobile Apps in Depth
+# Module 08: Desktop আর Mobile App বিস্তারিত
 
-> **Why this matters:** The desktop app is where Claude becomes part of your computer: it can use local tools, your files (with permission), Cowork and Claude Code. The mobile app puts Claude in your pocket with voice and camera.
+> **কেন এটা জরুরি:** Desktop app-এই Claude আপনার কম্পিউটারের অংশ হয়ে ওঠে: এটা local tool, আপনার file (অনুমতি সাপেক্ষে), Cowork আর Claude Code ব্যবহার করতে পারে। Mobile app voice আর camera সহ Claude-কে আপনার পকেটে এনে দেয়।
 
-**Time:** 1 hour · **Level:** Power user
+**সময়:** ১ ঘণ্টা · **Level:** Power user
 
 ---
 
-## Part A: The desktop app (Windows, Linux, macOS)
+## Part A: Desktop app (Windows, Linux, macOS)
 
-### 1. Why use the desktop app instead of the browser?
+### ১. Browser-এর বদলে desktop app কেন?
 
 | Feature | Browser | Desktop app |
 |---|---|---|
-| Chats, projects, artifacts, skills, connectors | ✅ | ✅ |
-| Global keyboard shortcut / quick entry from anywhere | ❌ | ✅ |
-| **Local extensions** (MCP servers on your own computer: files, terminal, local apps) | ❌ | ✅ |
-| **Cowork** (agent that works on your files and apps) | ❌ | ✅ |
-| **Claude Code** with a graphical interface | Partial (web version) | ✅ |
-| Screenshot / window sharing into chat | Limited | ✅ |
+| Chat, project, artifact, skill, connector | ✅ | ✅ |
+| Global keyboard shortcut / যেকোনো জায়গা থেকে quick entry | ❌ | ✅ |
+| **Local extension** (আপনার কম্পিউটারে চলা MCP server: file, terminal, local app) | ❌ | ✅ |
+| **Cowork** (আপনার file আর app-এ কাজ করা agent) | ❌ | ✅ |
+| Graphical interface সহ **Claude Code** | আংশিক (web version) | ✅ |
+| Chat-এ screenshot / window share | সীমিত | ✅ |
 | Voice dictation | ✅ | ✅ |
 
-Installation was covered in [Module 02](02-getting-started.md#4-install-the-desktop-app).
+Installation [Module 02](02-getting-started.md)-এ দেখানো হয়েছে।
 
-### 2. The three modes inside the desktop app
+### ২. Desktop app-এর ভেতরের তিনটা mode
 
-Recent versions of the desktop app have a mode switcher (names may vary slightly):
+Desktop app-এর সাম্প্রতিক version-এ একটা mode switcher আছে (নাম কিছুটা ভিন্ন হতে পারে):
 
 ```
 ┌────────┬─────────┬────────┐
@@ -32,34 +32,34 @@ Recent versions of the desktop app have a mode switcher (names may vary slightly
 └────────┴─────────┴────────┘
 ```
 
-- **Chat:** the normal claude.ai experience.
-- **Cowork:** give Claude a task and a folder; it plans and does the work (Module 09).
-- **Code:** Claude Code with a visual interface: pick a folder/repo, review diffs, approve changes (Module 10).
+- **Chat:** স্বাভাবিক claude.ai অভিজ্ঞতা।
+- **Cowork:** Claude-কে একটা কাজ আর একটা folder দিন; এটা পরিকল্পনা করে কাজটা করে দেয় (Module 09)।
+- **Code:** visual interface সহ Claude Code: folder/repo বাছুন, diff review করুন, পরিবর্তন অনুমোদন করুন (Module 10)।
 
-### 3. Quick entry and shortcuts
+### ৩. Quick entry আর shortcut
 
-- Enable the **global shortcut** in the app's settings so you can summon Claude over any window (for example a double-tap of a modifier key or a key combination you choose).
-- Use it to ask quick questions, paste a screenshot, or send selected text without switching apps.
-- `Ctrl+N` / `Cmd+N` usually starts a new chat; `Ctrl+K` / `Cmd+K` opens search. Check *Help → Keyboard shortcuts* in your version.
+- App-এর settings-এ **global shortcut** চালু করুন, যাতে যেকোনো window-এর উপর Claude-কে ডাকতে পারেন (যেমন একটা modifier key দুবার চাপা বা আপনার বাছাই করা key combination)।
+- দ্রুত প্রশ্ন করতে, screenshot paste করতে, বা app না বদলেই selected text পাঠাতে এটা ব্যবহার করুন।
+- `Ctrl+N` / `Cmd+N` সাধারণত নতুন chat শুরু করে; `Ctrl+K` / `Cmd+K` search খোলে। আপনার version-এ *Help → Keyboard shortcuts* দেখুন।
 
-### 4. Desktop extensions (local MCP servers made easy)
+### ৪. Desktop extension (local MCP server সহজে)
 
-**What:** Extensions let Claude use tools that run **on your computer**: read/write a folder, query a local database, control an app, use a CLI. They are packaged **MCP servers** (Module 12) that install with one click.
+**কী:** Extension দিয়ে Claude **আপনার কম্পিউটারে চলা** tool ব্যবহার করতে পারে: একটা folder পড়া/লেখা, local database query, কোনো app নিয়ন্ত্রণ, কোনো CLI চালানো। এগুলো আসলে প্যাকেজ করা **MCP server** (Module 12), যা এক click-এ install হয়।
 
-**Install an extension**
+**Extension install করা**
 
-1. Open the desktop app → **Settings → Extensions** (or *Connectors → Browse extensions*).
-2. Browse the directory (for example *Filesystem*, *Windows/Mac control*, database tools).
-3. Click **Install**, then configure it (e.g. choose which folders Filesystem may access).
-4. In a chat, enable it from the tools menu and ask: *"List the PDFs in my Downloads folder and group them by topic."*
+1. Desktop app খুলুন → **Settings → Extensions** (বা *Connectors → Browse extensions*)।
+2. Directory ঘুরে দেখুন (যেমন *Filesystem*, *Windows/Mac control*, database tool)।
+3. **Install**-এ click করুন, তারপর configure করুন (যেমন Filesystem কোন folder দেখতে পারবে তা বাছুন)।
+4. Chat-এ tools menu থেকে চালু করে বলুন: *"আমার Downloads folder-এর PDF গুলোর list দাও আর বিষয় অনুযায়ী ভাগ করো।"*
 
-You can also install an extension file (`.mcpb`) someone gave you: *Settings → Extensions → Advanced → Install extension...*.
+কেউ আপনাকে একটা extension file (`.mcpb`) দিলে সেটাও install করা যায়: *Settings → Extensions → Advanced → Install extension...*।
 
-⚠️ **Safety:** an extension can do what it says on your computer. Only install from the official directory or people you trust, give the narrowest folder access, and read approval prompts before clicking *Allow*.
+⚠️ **নিরাপত্তা:** একটা extension আপনার কম্পিউটারে যা বলে তা-ই করতে পারে। শুধু official directory বা বিশ্বস্ত মানুষের কাছ থেকে install করুন, সবচেয়ে সীমিত folder access দিন, আর *Allow*-এ click করার আগে অনুমোদনের prompt পড়ুন।
 
-### 5. Manually adding a local MCP server (advanced)
+### ৫. Local MCP server হাতে যোগ করা (advanced)
 
-If a tool isn't packaged as an extension, you can add it to the desktop config file:
+কোনো tool extension হিসেবে প্যাকেজ করা না থাকলে desktop config file-এ যোগ করতে পারেন:
 
 | OS | Config file |
 |---|---|
@@ -67,7 +67,7 @@ If a tool isn't packaged as an extension, you can add it to the desktop config f
 | 🐧 Linux | `~/.config/Claude/claude_desktop_config.json` |
 | macOS | `~/Library/Application Support/Claude/claude_desktop_config.json` |
 
-Open it from **Settings → Developer → Edit Config**. Example (needs Node.js installed):
+**Settings → Developer → Edit Config** থেকে খুলুন। উদাহরণ (Node.js install থাকতে হবে):
 
 ```json
 {
@@ -80,63 +80,63 @@ Open it from **Settings → Developer → Edit Config**. Example (needs Node.js 
 }
 ```
 
-On Linux the path would look like `"/home/you/Documents/Notes"`. Fully quit and restart the app; the tools appear in the chat's tools menu. Full details in Module 12.
+Linux-এ path দেখতে হবে `"/home/you/Documents/Notes"`-এর মতো। App পুরোপুরি বন্ধ করে আবার চালু করুন; tool গুলো chat-এর tools menu-তে দেখা যাবে। বিস্তারিত Module 12-এ।
 
-### 6. Claude in Chrome
+### ৬. Claude in Chrome
 
-The **Claude in Chrome** extension (Pro and above) lets Claude see and act in your browser: navigate, click, fill forms, compare tabs. Install it from the Chrome Web Store, sign in, and give it site permissions. Combine it with Cowork or Claude Code for tasks that need a website.
+**Claude in Chrome** extension (Pro ও উপরে) দিয়ে Claude আপনার browser দেখতে ও কাজ করতে পারে: site-এ যাওয়া, click করা, form পূরণ, tab তুলনা। Chrome Web Store থেকে install করুন, sign in করুন, আর site permission দিন। যে কাজে website লাগে সেখানে Cowork বা Claude Code-এর সাথে মিলিয়ে ব্যবহার করুন।
 
-⚠️ Watch what it does on sensitive sites (banking, admin consoles). It asks before risky actions; keep it that way.
+⚠️ সংবেদনশীল site-এ (banking, admin console) এটা কী করছে খেয়াল রাখুন। ঝুঁকিপূর্ণ কাজের আগে এটা অনুমতি চায়; সেটা এভাবেই রাখুন।
 
-### 7. Linux tips
+### ৭. Linux tips
 
-- If your distribution has no official package, use the browser for chat and install **Claude Code** in the terminal: it gives you a powerful agent on any Linux box, including servers without a GUI (Module 10).
-- On Wayland, global shortcuts may need to be set up through your desktop environment's keyboard settings.
+- আপনার distribution-এর official package না থাকলে chat-এর জন্য browser ব্যবহার করুন আর terminal-এ **Claude Code** install করুন: এটা যেকোনো Linux machine-এ শক্তিশালী agent দেয়, GUI ছাড়া server-সহ (Module 10)।
+- Wayland-এ global shortcut আপনার desktop environment-এর keyboard settings দিয়ে সেট করতে হতে পারে।
 
 ---
 
-## Part B: The mobile app (Android and iPhone)
+## Part B: Mobile app (Android আর iPhone)
 
-### 8. What mobile is best at
+### ৮. Mobile যেসব কাজে সেরা
 
-| Feature | Use it for |
+| Feature | কীসের জন্য |
 |---|---|
-| **Voice mode** | Hands-free conversations: brainstorm on a walk, practice a language, rehearse an interview |
-| **Camera / photos** | Photograph a document, receipt, whiteboard, error screen, plant, broken part |
-| **Share sheet** | "Share → Claude" from any app: a web article, a PDF, a screenshot |
-| **Synced chats and projects** | Continue on your phone what you started on your laptop |
-| **Connectors** | Ask about your calendar, email, Drive on the go |
-| **Phone integrations** (where available) | Create reminders, calendar events, set alarms, find locations; widgets on your home screen |
+| **Voice mode** | হাত না লাগিয়ে কথোপকথন: হাঁটতে হাঁটতে brainstorm, ভাষা অনুশীলন, interview-এর মহড়া |
+| **Camera / ছবি** | Document, রসিদ, whiteboard, error screen, গাছ, নষ্ট যন্ত্রাংশের ছবি তুলুন |
+| **Share sheet** | যেকোনো app থেকে "Share → Claude": web article, PDF, screenshot |
+| **Sync হওয়া chat আর project** | Laptop-এ যা শুরু করেছিলেন ফোনে চালিয়ে যান |
+| **Connectors** | চলার পথে আপনার calendar, email, Drive নিয়ে প্রশ্ন |
+| **ফোনের integration** (যেখানে আছে) | Reminder, calendar event, alarm সেট, জায়গা খোঁজা; home screen-এ widget |
 
-### 9. Mobile workflows that work well
+### ৯. Mobile-এ ভালো কাজ করে এমন workflow
 
-- 📸 *"Here's a photo of a bill. Extract amount, due date and account number, and create a reminder 3 days before it's due."*
-- 🎙️ *"Let's do a 10-minute mock interview for a DevOps role. Ask one question at a time and give feedback."*
-- 📄 Share a long article → *"3-bullet summary and whether it's worth reading fully."*
-- 🛒 *"Look at this shelf photo: which of these products has the lowest sugar per 100 g?"*
-- 🧑‍💻 Check on a long-running Claude Code or Cowork task from your phone and approve the next step (where your setup supports remote access).
+- 📸 *"এটা একটা bill-এর ছবি। পরিমাণ, শেষ তারিখ আর account number বের করো, আর শেষ তারিখের ৩ দিন আগে একটা reminder বানাও।"*
+- 🎙️ *"DevOps role-এর জন্য ১০ মিনিটের একটা mock interview নাও। একবারে একটা প্রশ্ন করো আর feedback দাও।"*
+- 📄 একটা লম্বা article share করুন → *"৩ bullet-এ summary আর পুরোটা পড়ার মতো কিনা বলো।"*
+- 🛒 *"এই তাকের ছবিটা দেখো: কোন product-এ প্রতি ১০০ গ্রামে চিনি সবচেয়ে কম?"*
+- 🧑‍💻 ফোন থেকে লম্বা সময় চলা Claude Code বা Cowork কাজের খোঁজ নিন আর পরের ধাপ অনুমোদন দিন (আপনার setup remote access support করলে)।
 
-### 10. Mobile settings worth checking
+### ১০. Mobile-এর যে settings দেখা উচিত
 
-- Voice: choose the voice and language.
-- Notifications: get notified when a long task (research, Cowork) finishes.
-- Permissions: camera, microphone, calendar/reminders only if you use them.
+- Voice: কণ্ঠ আর ভাষা বাছুন।
+- Notification: লম্বা কাজ (research, Cowork) শেষ হলে notification পান।
+- Permission: camera, microphone, calendar/reminder শুধু ব্যবহার করলে তবেই দিন।
 
 ---
 
 ## 🛠 Hands-on
 
-1. In the desktop app, set up the global shortcut and use it 5 times today.
-2. Install one desktop extension (e.g. Filesystem for a single test folder) and ask Claude to organize the files in it.
-3. Open the config file (Settings → Developer → Edit Config) and just look at it, so you know where it lives.
-4. On your phone, take a photo of a document and extract information from it.
-5. Have a 5-minute voice conversation with Claude about something you want to learn.
+1. Desktop app-এ global shortcut সেট করে আজ ৫ বার ব্যবহার করুন।
+2. একটা desktop extension install করুন (যেমন শুধু একটা test folder-এর জন্য Filesystem) আর Claude-কে এর file গুছিয়ে দিতে বলুন।
+3. Config file খুলুন (Settings → Developer → Edit Config) আর শুধু দেখে নিন, যাতে জানেন এটা কোথায় থাকে।
+4. ফোনে একটা document-এর ছবি তুলে তথ্য বের করুন।
+5. শিখতে চান এমন কোনো বিষয়ে Claude-এর সাথে ৫ মিনিট voice-এ কথা বলুন।
 
 ## ✅ Checkpoint
 
-- [ ] I know what the desktop app can do that the browser can't.
-- [ ] I installed an extension and know how to limit its access.
-- [ ] I know where `claude_desktop_config.json` lives on my OS.
-- [ ] I've used voice and camera on mobile.
+- [ ] Desktop app এমন কী পারে যা browser পারে না তা জানি।
+- [ ] একটা extension install করেছি আর এর access কীভাবে সীমিত করতে হয় জানি।
+- [ ] আমার OS-এ `claude_desktop_config.json` কোথায় থাকে জানি।
+- [ ] Mobile-এ voice আর camera ব্যবহার করেছি।
 
-**Next:** [Module 09: Cowork](09-cowork.md)
+**পরবর্তী:** [Module 09: Cowork](09-cowork.md)

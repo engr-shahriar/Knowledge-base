@@ -31,25 +31,25 @@ Folder: [`git-github/`](git-github/README.md) · 16 modules · Beginner → Expe
 
 ### Claude: Zero to Expert
 
-Folder: [`claude/`](claude/README.md) · 16 modules · Beginner → Expert
+Folder: [`claude/`](claude/README.md) · ১৬টি module · Beginner → Expert
 
-Everything about Claude: tokens and saving techniques, projects, skills, desktop and mobile apps, Cowork, Claude Code, MCP, the API and building agents on Linux and Windows.
+Claude-এর সবকিছু: token আর সাশ্রয়ের কৌশল, projects, skills, desktop ও mobile app, Cowork, Claude Code, MCP, API, আর Linux ও Windows-এ agent তৈরি।
 
 | Level | # | Module |
 |---|---|---|
-| Beginner | 01 | [What Is Claude?](claude/01-what-is-claude.md) |
-| Beginner | 02 | [Getting Started: Accounts, Plans, Web, Desktop & Mobile](claude/02-getting-started.md) |
-| Beginner | 03 | [Prompting Fundamentals](claude/03-prompting-fundamentals.md) |
-| Beginner | 04 | [Tokens, Usage Limits & Saving Techniques](claude/04-tokens-and-cost-saving.md) |
-| Power user | 05 | [Core Features of claude.ai](claude/05-claude-ai-features.md) |
+| Beginner | 01 | [Claude কী?](claude/01-what-is-claude.md) |
+| Beginner | 02 | [শুরু করা: Account, Plan, Web, Desktop আর Mobile](claude/02-getting-started.md) |
+| Beginner | 03 | [Prompting-এর মূল কথা](claude/03-prompting-fundamentals.md) |
+| Beginner | 04 | [Token, Usage Limit আর সাশ্রয়ের কৌশল](claude/04-tokens-and-cost-saving.md) |
+| Power user | 05 | [claude.ai-এর মূল Feature](claude/05-claude-ai-features.md) |
 | Power user | 06 | [Projects](claude/06-projects.md) |
 | Power user | 07 | [Skills](claude/07-skills.md) |
-| Power user | 08 | [Desktop & Mobile Apps in Depth](claude/08-desktop-and-mobile.md) |
+| Power user | 08 | [Desktop আর Mobile App বিস্তারিত](claude/08-desktop-and-mobile.md) |
 | Power user | 09 | [Cowork](claude/09-cowork.md) |
-| Builder | 10 | [Claude Code Basics (install on Linux & Windows)](claude/10-claude-code-basics.md) |
-| Builder | 11 | [Claude Code Advanced (CLAUDE.md, hooks, subagents, plugins, CI)](claude/11-claude-code-advanced.md) |
-| Builder | 12 | [MCP: Connecting Claude to Anything](claude/12-mcp.md) |
+| Builder | 10 | [Claude Code Basics (Linux ও Windows-এ install)](claude/10-claude-code-basics.md) |
+| Builder | 11 | [Claude Code Advanced (CLAUDE.md, hook, subagent, plugin, CI)](claude/11-claude-code-advanced.md) |
+| Builder | 12 | [MCP: Claude-কে যেকোনো কিছুর সাথে যুক্ত করা](claude/12-mcp.md) |
 | Expert | 13 | [Claude API Fundamentals](claude/13-api-fundamentals.md) |
-| Expert | 14 | [Claude API Advanced (tools, streaming, caching, batches)](claude/14-api-advanced.md) |
-| Expert | 15 | [Building Agents on Linux & Windows](claude/15-building-agents.md) |
-| Expert | 16 | [Expert Playbook & Cheat Sheet](claude/16-expert-playbook.md) |
+| Expert | 14 | [Claude API Advanced (tool, streaming, caching, batch)](claude/14-api-advanced.md) |
+| Expert | 15 | [Linux ও Windows-এ Agent তৈরি](claude/15-building-agents.md) |
+| Expert | 16 | [Expert Playbook আর Cheat Sheet](claude/16-expert-playbook.md) |

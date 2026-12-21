@@ -1,71 +1,71 @@
-# Module 12: MCP (Model Context Protocol): Connecting Claude to Anything
+# Module 12: MCP (Model Context Protocol): Claude-কে যেকোনো কিছুর সাথে যুক্ত করা
 
-> **Why this matters:** MCP is the "USB-C port for AI". Once you understand it, you can connect Claude (chat, desktop, Cowork, Claude Code and your own agents) to any database, API, app or internal tool, and even build your own connectors.
+> **কেন এটা জরুরি:** MCP হলো "AI-এর USB-C port"। এটা বুঝলে Claude-কে (chat, desktop, Cowork, Claude Code আর আপনার নিজের agent) যেকোনো database, API, app বা internal tool-এর সাথে যুক্ত করতে পারবেন, এমনকি নিজের connector-ও বানাতে পারবেন।
 
-**Time:** 2–3 hours · **Level:** Builder → Expert · **Needs:** Python 3.10+ or Node.js 18+ for building
+**সময়:** ২–৩ ঘণ্টা · **Level:** Builder → Expert · **লাগবে:** বানানোর জন্য Python 3.10+ বা Node.js 18+
 
 ---
 
-## 1. The idea
+## ১. মূল ধারণা
 
-Without MCP, every AI app needs custom code for every tool. With MCP there is one standard:
+MCP ছাড়া প্রতিটা AI app-কে প্রতিটা tool-এর জন্য আলাদা code লিখতে হয়। MCP দিয়ে একটাই standard:
 
 ```
-   Claude apps (hosts/clients)              MCP servers (tools)
+   Claude app (host/client)                  MCP server (tool)
  ┌──────────────────────────┐          ┌───────────────────────┐
  │ claude.ai / Desktop      │──MCP────▶│ Google Drive          │
  │ Cowork                   │──MCP────▶│ GitHub                │
  │ Claude Code              │──MCP────▶│ Postgres database     │
- │ Your own agent (SDK/API) │──MCP────▶│ Your company's API    │
+ │ আপনার নিজের agent (SDK/API)│──MCP────▶│ আপনার কোম্পানির API    │
  └──────────────────────────┘          └───────────────────────┘
 ```
 
-An **MCP server** offers three kinds of things:
+একটা **MCP server** তিন ধরনের জিনিস দেয়:
 
-| Primitive | What | Example |
+| Primitive | কী | উদাহরণ |
 |---|---|---|
-| **Tools** | Actions Claude can call | `create_ticket`, `run_query`, `send_message` |
-| **Resources** | Data Claude can read | files, database rows, documents |
-| **Prompts** | Reusable prompt templates | "summarize-incident" |
+| **Tools** | যে কাজ Claude call করতে পারে | `create_ticket`, `run_query`, `send_message` |
+| **Resources** | যে data Claude পড়তে পারে | file, database row, document |
+| **Prompts** | পুনরায় ব্যবহারযোগ্য prompt template | "summarize-incident" |
 
-**Two ways servers run**
+**Server চলার দুটো উপায়**
 
-| Transport | Runs where | Typical use |
+| Transport | কোথায় চলে | সাধারণ ব্যবহার |
 |---|---|---|
-| **stdio (local)** | A program on your computer, started by the Claude app | Files, local databases, CLIs |
-| **Streamable HTTP (remote)** | A web service, often with OAuth login | SaaS connectors (Notion, Jira, Slack...) |
+| **stdio (local)** | আপনার কম্পিউটারের একটা program, Claude app এটা চালু করে | File, local database, CLI |
+| **Streamable HTTP (remote)** | একটা web service, প্রায়ই OAuth login সহ | SaaS connector (Notion, Jira, Slack...) |
 
-In claude.ai these appear as **connectors** (remote) and in the desktop app also as **extensions** (local).
+claude.ai-তে এগুলো **connector** (remote) হিসেবে দেখায়, আর desktop app-এ **extension** (local) হিসেবেও।
 
-## 2. Using MCP servers
+## ২. MCP server ব্যবহার করা
 
-### 2.1 claude.ai / desktop / mobile: connectors
-Settings → **Connectors** → browse → connect → sign in. You can also add a **custom connector** by pasting a remote MCP server URL (paid plans; Team/Enterprise admins may control this).
+### ২.১ claude.ai / desktop / mobile: connector
+Settings → **Connectors** → browse → connect → sign in। একটা remote MCP server-এর URL paste করে **custom connector**-ও যোগ করা যায় (paid plan; Team/Enterprise admin এটা নিয়ন্ত্রণ করতে পারেন)।
 
-### 2.2 Desktop app: extensions and config file
-See [Module 08, sections 4–5](08-desktop-and-mobile.md#4-desktop-extensions-local-mcp-servers-made-easy).
+### ২.২ Desktop app: extension আর config file
+[Module 08-এর অংশ ৪–৫](08-desktop-and-mobile.md) দেখুন।
 
-### 2.3 Claude Code
+### ২.৩ Claude Code
 
 ```bash
-# Local (stdio) server: everything after -- is the command to start it
+# Local (stdio) server: -- এর পরের সবকিছু হলো এটা চালু করার command
 claude mcp add notes -- npx -y @modelcontextprotocol/server-filesystem ~/notes
 
 # Remote HTTP server
 claude mcp add --transport http my-tracker https://mcp.example.com/mcp
 
-# With environment variables (e.g. an API token)
+# Environment variable সহ (যেমন একটা API token)
 claude mcp add weather -e WEATHER_API_KEY=xxxx -- python /path/to/weather_server.py
 
-claude mcp list            # see servers
-claude mcp remove notes    # remove
+claude mcp list            # server দেখা
+claude mcp remove notes    # সরানো
 ```
 
-Inside a session, `/mcp` shows status and lets you log in to servers that use OAuth.
+Session-এর ভেতরে `/mcp` status দেখায় আর OAuth ব্যবহার করা server-এ login করতে দেয়।
 
-**Scopes:** `--scope local` (default, just you in this project), `--scope project` (writes `.mcp.json` in the repo for the team), `--scope user` (all your projects).
+**Scope:** `--scope local` (default, এই project-এ শুধু আপনি), `--scope project` (team-এর জন্য repo-তে `.mcp.json` লেখে), `--scope user` (আপনার সব project)।
 
-`.mcp.json` (shareable):
+`.mcp.json` (share করা যায়):
 ```json
 {
   "mcpServers": {
@@ -77,11 +77,11 @@ Inside a session, `/mcp` shows status and lets you log in to servers that use OA
 }
 ```
 
-🪟 On native Windows, if a local server started with `npx` fails, wrap it: `claude mcp add notes -- cmd /c npx -y @modelcontextprotocol/server-filesystem C:\notes`.
+🪟 Native Windows-এ `npx` দিয়ে চালু করা local server ব্যর্থ হলে wrap করুন: `claude mcp add notes -- cmd /c npx -y @modelcontextprotocol/server-filesystem C:\notes`।
 
-## 3. Build your own MCP server (Python)
+## ৩. নিজের MCP server বানান (Python)
 
-We'll build a small "helpdesk" server with two tools.
+আমরা দুটো tool সহ ছোট একটা "helpdesk" server বানাব।
 
 ### 🐧 Linux setup
 ```bash
@@ -140,24 +140,24 @@ if __name__ == "__main__":
     mcp.run()          # stdio transport by default
 ```
 
-**Key ideas:** the function name becomes the tool name, the **docstring becomes the description** Claude reads, and **type hints become the input schema**. Write docstrings as clearly as skill descriptions.
+**মূল ধারণা:** function-এর নাম tool-এর নাম হয়, **docstring হয় description** যা Claude পড়ে, আর **type hint হয় input schema**। Docstring skill description-এর মতোই স্পষ্ট করে লিখুন।
 
-### Test it with the MCP Inspector
+### MCP Inspector দিয়ে পরীক্ষা
 ```bash
-mcp dev server.py        # opens a web UI to call your tools manually
+mcp dev server.py        # আপনার tool হাতে call করার জন্য একটা web UI খোলে
 ```
 
-### Connect it to Claude Code
+### Claude Code-এর সাথে যুক্ত করা
 ```bash
 # 🐧
 claude mcp add helpdesk -- /full/path/helpdesk-mcp/.venv/bin/python /full/path/helpdesk-mcp/server.py
 # 🪟
 claude mcp add helpdesk -- C:\full\path\helpdesk-mcp\.venv\Scripts\python.exe C:\full\path\helpdesk-mcp\server.py
 ```
-Then: *"Create a high-priority ticket: VPN down for the Dhaka office."* → *"List open tickets."*
+তারপর: *"একটা high-priority ticket বানাও: Dhaka অফিসের VPN বন্ধ।"* → *"খোলা ticket গুলোর list দাও।"*
 
-### Connect it to the desktop app
-Add to `claude_desktop_config.json` (Module 08):
+### Desktop app-এর সাথে যুক্ত করা
+`claude_desktop_config.json`-এ যোগ করুন (Module 08):
 ```json
 {
   "mcpServers": {
@@ -168,9 +168,9 @@ Add to `claude_desktop_config.json` (Module 08):
   }
 }
 ```
-Restart the app.
+App আবার চালু করুন।
 
-## 4. Build one in TypeScript (sketch)
+## ৪. TypeScript-এ একটা বানানো (খসড়া)
 
 ```bash
 mkdir weather-mcp && cd weather-mcp && npm init -y
@@ -197,38 +197,38 @@ server.tool(
 await server.connect(new StdioServerTransport());
 ```
 
-Run with `npx tsx index.ts`. Check the SDK README for the latest API (method names evolve): https://github.com/modelcontextprotocol/typescript-sdk
+`npx tsx index.ts` দিয়ে চালান। সর্বশেষ API-এর জন্য SDK README দেখুন (method-এর নাম বদলায়): https://github.com/modelcontextprotocol/typescript-sdk
 
-## 5. Going remote (for teams)
+## ৫. Remote-এ নেওয়া (team-এর জন্য)
 
-To share a server with your team or use it from claude.ai, run it over **Streamable HTTP** on a server, put it behind HTTPS and add authentication (OAuth). In the Python SDK, `mcp.run(transport="streamable-http")` starts an HTTP server; then deploy it like any web app (Docker, a VM, a cloud service). Add it in claude.ai as a **custom connector** with its URL.
+Team-এর সাথে server share করতে বা claude.ai থেকে ব্যবহার করতে, এটা একটা server-এ **Streamable HTTP**-তে চালান, HTTPS-এর পেছনে রাখুন আর authentication (OAuth) যোগ করুন। Python SDK-তে `mcp.run(transport="streamable-http")` একটা HTTP server চালু করে; তারপর অন্য যেকোনো web app-এর মতো deploy করুন (Docker, একটা VM, একটা cloud service)। claude.ai-তে এর URL দিয়ে **custom connector** হিসেবে যোগ করুন।
 
-## 6. Design and security rules
+## ৬. Design আর নিরাপত্তার নিয়ম
 
-1. **Few, well-named tools** beat many overlapping ones. Clear descriptions are everything.
-2. **Return concise results.** Huge tool outputs eat context (tokens). Paginate and filter.
-3. **Validate inputs**, return helpful error messages Claude can act on.
-4. **Least privilege:** read-only database user unless writes are needed; scope API tokens tightly.
-5. **Never hardcode secrets**; use environment variables.
-6. **Treat tool output as untrusted.** Data from the web, emails or tickets can contain prompt-injection text.
-7. **Confirm destructive actions** (delete, pay, send) with the user.
-8. **Only install servers you trust**, and read what they do. A local server runs with your user's permissions.
+1. **কম কিন্তু ভালো নামের tool** অনেক overlapping tool-এর চেয়ে ভালো। স্পষ্ট description-ই সব।
+2. **সংক্ষিপ্ত ফলাফল ফেরত দিন।** বিশাল tool output context (token) খেয়ে ফেলে। Paginate আর filter করুন।
+3. **Input যাচাই করুন**, এমন error message দিন যা দেখে Claude পদক্ষেপ নিতে পারে।
+4. **Least privilege:** লেখা দরকার না হলে read-only database user; API token-এর পরিধি সংকীর্ণ রাখুন।
+5. **কখনো secret hardcode করবেন না**; environment variable ব্যবহার করুন।
+6. **Tool output-কে অবিশ্বস্ত ধরুন।** Web, email বা ticket-এর data-তে prompt-injection লেখা থাকতে পারে।
+7. **ধ্বংসাত্মক কাজ** (মোছা, পেমেন্ট, পাঠানো) ব্যবহারকারীর কাছে নিশ্চিত করুন।
+8. **শুধু বিশ্বস্ত server install করুন**, আর এগুলো কী করে পড়ে নিন। একটা local server আপনার user-এর permission নিয়ে চলে।
 
 ---
 
 ## 🛠 Hands-on
 
-1. Connect one remote connector in claude.ai and one local server in Claude Code (`server-filesystem` on a test folder).
-2. Build the helpdesk server, test it with `mcp dev`, connect it to Claude Code and the desktop app.
-3. Add a third tool, `close_ticket(id)`, and a resource listing ticket statistics.
-4. Replace the in-memory list with an SQLite database.
-5. (Expert) Run it over HTTP and add it as a custom connector.
+1. claude.ai-তে একটা remote connector আর Claude Code-এ একটা local server (একটা test folder-এ `server-filesystem`) যুক্ত করুন।
+2. Helpdesk server বানান, `mcp dev` দিয়ে পরীক্ষা করুন, Claude Code আর desktop app-এর সাথে যুক্ত করুন।
+3. তৃতীয় একটা tool `close_ticket(id)` আর ticket-এর পরিসংখ্যান দেখানো একটা resource যোগ করুন।
+4. In-memory list-এর বদলে একটা SQLite database ব্যবহার করুন।
+5. (Expert) HTTP-তে চালিয়ে custom connector হিসেবে যোগ করুন।
 
 ## ✅ Checkpoint
 
-- [ ] I can explain MCP, tools vs resources vs prompts, and stdio vs HTTP.
-- [ ] I can add, list and remove MCP servers in Claude Code with the right scope.
-- [ ] I built and connected my own MCP server.
-- [ ] I know the security rules for MCP.
+- [ ] MCP, tool বনাম resource বনাম prompt, আর stdio বনাম HTTP ব্যাখ্যা করতে পারি।
+- [ ] সঠিক scope সহ Claude Code-এ MCP server যোগ, list আর remove করতে পারি।
+- [ ] নিজের একটা MCP server বানিয়ে যুক্ত করেছি।
+- [ ] MCP-এর নিরাপত্তার নিয়ম জানি।
 
-**Next:** [Module 13: Claude API fundamentals](13-api-fundamentals.md)
+**পরবর্তী:** [Module 13: Claude API fundamentals](13-api-fundamentals.md)

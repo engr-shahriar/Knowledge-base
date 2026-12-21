@@ -1,56 +1,56 @@
 # Module 06: Projects
 
-> **Why this matters:** A Project turns Claude from a "stranger every chat" into a "teammate who already knows your stuff". It's the most important organizing tool in claude.ai.
+> **কেন এটা জরুরি:** একটা Project Claude-কে "প্রতি chat-এ অপরিচিত" থেকে "আপনার সব জানা সহকর্মী"-তে পরিণত করে। claude.ai-তে কাজ গোছানোর এটাই সবচেয়ে গুরুত্বপূর্ণ tool।
 
-**Time:** 1 hour · **Level:** Power user · **Plan:** Free has a small number of projects; Pro and above are unlimited.
+**সময়:** ১ ঘণ্টা · **Level:** Power user · **Plan:** Free-তে অল্প কয়েকটা project; Pro আর তার উপরে সীমাহীন।
 
 ---
 
-## 1. What is a Project?
+## ১. Project কী?
 
-A **Project** is a workspace that bundles three things:
+একটা **Project** হলো এমন workspace, যেখানে তিনটা জিনিস একসাথে থাকে:
 
 ```
 ┌───────────────────────── Project: "Website Redesign" ──────────────────────────┐
 │                                                                                 │
-│  1. Instructions   → "You're helping me redesign our company site. Audience:    │
-│                       small business owners. Always use our brand voice..."     │
+│  1. Instructions   → "তুমি আমাকে কোম্পানির site redesign করতে সাহায্য করছ।        │
+│                       শ্রোতা: ছোট ব্যবসার মালিক। সবসময় আমাদের brand voice..."    │
 │                                                                                 │
 │  2. Knowledge      → brand-guide.pdf, sitemap.xlsx, competitor-notes.md,        │
 │                       Google Drive folder, GitHub repo                          │
 │                                                                                 │
 │  3. Chats          → "Homepage copy", "SEO plan", "Navigation ideas", ...       │
-│                       every chat here automatically knows 1 + 2                 │
+│                       এখানকার প্রতিটা chat স্বয়ংক্রিয়ভাবে 1 + 2 জানে              │
 │                                                                                 │
-│  (+ project memory, + optional sharing with teammates)                          │
+│  (+ project memory, + teammate-দের সাথে share করার সুবিধা)                       │
 └─────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-Every new chat in a project **automatically** gets the instructions and can use the knowledge. No more re-uploading or re-explaining.
+Project-এর প্রতিটা নতুন chat **স্বয়ংক্রিয়ভাবে** instruction পায় আর knowledge ব্যবহার করতে পারে। আর বারবার upload বা ব্যাখ্যা করতে হয় না।
 
-## 2. When to create a project
+## ২. কখন project বানাবেন
 
-Create a project when you will have **more than 2–3 chats about the same subject**, or you have **reference material you'll use repeatedly**.
+একই বিষয়ে **২–৩টার বেশি chat** হবে, বা **বারবার ব্যবহার করবেন এমন reference material** থাকলে project বানান।
 
-Good examples:
-- A job or client ("Client: ACME Corp")
-- A learning goal ("Learn DevOps from zero")
-- A recurring task ("Weekly newsletter")
-- A codebase ("Inventory app")
-- A personal area ("House renovation", "Job search")
+ভালো উদাহরণ:
+- একটা চাকরি বা client ("Client: ACME Corp")
+- একটা শেখার লক্ষ্য ("শূন্য থেকে DevOps শেখা")
+- একটা পুনরাবৃত্ত কাজ ("সাপ্তাহিক newsletter")
+- একটা codebase ("Inventory app")
+- ব্যক্তিগত কোনো বিষয় ("বাড়ি মেরামত", "চাকরি খোঁজা")
 
-## 3. Create a project step by step
+## ৩. ধাপে ধাপে project তৈরি
 
-1. In the sidebar click **Projects → + New project** (or *Create project*).
-2. Give it a **name** and a short **description** (what it's for).
-3. Open the project. On the right you'll see **Instructions** and **Files/Knowledge**.
-4. Click **Set project instructions** (or edit instructions) and write them (template below).
-5. Click **+** next to knowledge to **upload files**, add text content, or connect **Google Drive** / **GitHub**.
-6. Start a chat *from inside the project*.
+1. Sidebar-এ **Projects → + New project** (বা *Create project*)-এ click করুন।
+2. একটা **নাম** আর ছোট **description** দিন (এটা কীসের জন্য)।
+3. Project খুলুন। ডানদিকে **Instructions** আর **Files/Knowledge** দেখবেন।
+4. **Set project instructions** (বা edit instructions)-এ click করে লিখুন (নিচে template আছে)।
+5. Knowledge-এর পাশের **+**-এ click করে **file upload** করুন, text content যোগ করুন, বা **Google Drive** / **GitHub** connect করুন।
+6. *Project-এর ভেতর থেকে* একটা chat শুরু করুন।
 
-## 4. Writing great project instructions
+## ৪. দারুণ project instruction লেখা
 
-Treat instructions as the permanent briefing for your expert colleague.
+Instruction-কে আপনার বিশেষজ্ঞ সহকর্মীর স্থায়ী briefing হিসেবে ভাবুন। Instruction বাংলায় লিখতে পারেন; Claude তা মানবে।
 
 **Template**
 
@@ -75,73 +75,74 @@ Outputs are for <audience>. Tone: <tone>. Language: <language>.
 - When you make an assumption, state it.
 ```
 
-**Real example: "Learn Linux administration" project**
+**বাস্তব উদাহরণ: "Linux administration শেখা" project (বাংলায়)**
 
 ```text
-## Purpose
-You are my patient Linux tutor. I'm a Windows user with zero Linux experience,
-learning to become a junior sysadmin in 3 months.
+## উদ্দেশ্য
+তুমি আমার ধৈর্যশীল Linux শিক্ষক। আমি একজন Windows ব্যবহারকারী, Linux-এর
+কোনো অভিজ্ঞতা নেই, ৩ মাসে junior sysadmin হতে শিখছি।
 
-## Teaching style
-- Explain each concept with a Windows comparison first.
-- Give every command with a one-line explanation of each flag.
-- After each lesson give 3 practice tasks and wait for my answers.
-- Track my progress using the file progress.md in this project.
+## শেখানোর ধরন
+- বাংলায় ব্যাখ্যা করো, কিন্তু technical term আর command ইংরেজিতে রাখো।
+- প্রতিটা ধারণা আগে Windows-এর সাথে তুলনা করে বোঝাও।
+- প্রতিটা command-এর প্রতিটা flag এক লাইনে ব্যাখ্যা করো।
+- প্রতিটা lesson-এর পর ৩টা অনুশীলনী দাও আর আমার উত্তরের অপেক্ষা করো।
+- এই project-এর progress.md file দিয়ে আমার অগ্রগতি ট্র্যাক করো।
 
-## Safety
-Warn me clearly before any command that deletes data or needs sudo.
+## নিরাপত্তা
+Data মুছে ফেলে বা sudo লাগে এমন যেকোনো command-এর আগে স্পষ্টভাবে সতর্ক করো।
 ```
 
-## 5. Project knowledge: tips
+## ৫. Project knowledge: পরামর্শ
 
-- **Quality over quantity:** a focused 10-page guide beats a 500-page dump.
-- **Name files clearly** (`pricing-2026-Q4.pdf`, not `final_v3_NEW.pdf`). You can then say "use the pricing file".
-- **Markdown and text** are most efficient; spreadsheets work; scanned images cost more.
-- **Keep it fresh:** delete outdated files, or Claude may quote old info.
-- **Large knowledge:** when a project's knowledge gets large, Claude automatically switches to *searching* it (retrieval) instead of reading everything every time, so you can store much more.
-- **Synced sources:** link a Google Drive folder/doc or a GitHub repo so the project stays up to date.
+- **পরিমাণের চেয়ে মান:** ৫০০ পাতার স্তূপের চেয়ে কেন্দ্রীভূত ১০ পাতার guide ভালো।
+- **File-এর নাম পরিষ্কার রাখুন** (`pricing-2026-Q4.pdf`, `final_v3_NEW.pdf` নয়)। তাহলে বলতে পারবেন "pricing file-টা ব্যবহার করো"।
+- **Markdown আর text** সবচেয়ে কার্যকর; spreadsheet চলে; scan করা ছবিতে খরচ বেশি।
+- **সতেজ রাখুন:** পুরনো file মুছে দিন, নইলে Claude পুরনো তথ্য উল্লেখ করতে পারে।
+- **বড় knowledge:** project-এর knowledge বড় হয়ে গেলে Claude স্বয়ংক্রিয়ভাবে প্রতিবার সব না পড়ে সেটা *search* করে (retrieval), তাই অনেক বেশি জিনিস রাখা যায়।
+- **Sync হওয়া source:** একটা Google Drive folder/doc বা GitHub repo যুক্ত করুন, যাতে project হালনাগাদ থাকে।
 
-## 6. Project memory and sharing
+## ৬. Project memory আর sharing
 
-- With memory on, each project builds its **own memory** of decisions and context from your chats in that project, separate from your other projects.
-- **Team/Enterprise plans:** share a project with colleagues as *view* or *edit*. Everyone's chats benefit from the same instructions and knowledge; each person's chats stay private unless shared.
+- Memory চালু থাকলে প্রতিটা project ওই project-এর chat থেকে সিদ্ধান্ত আর প্রেক্ষাপটের **নিজস্ব memory** তৈরি করে, যা আপনার অন্য project থেকে আলাদা।
+- **Team/Enterprise plan:** সহকর্মীদের সাথে project *view* বা *edit* হিসেবে share করুন। সবার chat একই instruction আর knowledge-এর সুবিধা পায়; share না করলে প্রত্যেকের chat ব্যক্তিগত থাকে।
 
-## 7. Projects vs Skills vs Profile preferences
+## ৭. Projects বনাম Skills বনাম Profile preferences
 
-| Feature | Scope | Use for |
+| Feature | পরিধি | কীসের জন্য |
 |---|---|---|
-| **Profile preferences** | All chats | Facts about you that are always true (language, role) |
-| **Project** | One workspace | A subject with its own files and instructions |
-| **Skill** (Module 07) | Any chat, loaded only when relevant | A reusable *procedure* (how to do X), possibly with scripts/templates |
+| **Profile preferences** | সব chat | আপনার সম্পর্কে সবসময় সত্য তথ্য (ভাষা, ভূমিকা) |
+| **Project** | একটা workspace | নিজস্ব file আর instruction সহ একটা বিষয় |
+| **Skill** (Module 07) | যেকোনো chat, শুধু প্রাসঙ্গিক হলে load হয় | একটা পুনরাবৃত্ত *procedure* (X কীভাবে করতে হয়), script/template সহ হতে পারে |
 
-Rule of thumb: **Project = "what we're working on"**, **Skill = "how to do a type of task"**.
+সহজ নিয়ম: **Project = "আমরা কী নিয়ে কাজ করছি"**, **Skill = "এক ধরনের কাজ কীভাবে করতে হয়"**।
 
-## 8. Example project setups you can copy
+## ৮. Copy করার মতো কিছু project setup
 
-| Project | Instructions focus | Knowledge |
+| Project | Instruction-এর মূল বিষয় | Knowledge |
 |---|---|---|
-| **Job search** | Tailor CVs and cover letters to each job, track applications | Your master CV, past cover letters, target-company list |
-| **Small business support desk** | Draft polite replies using our policies | FAQ, refund policy, product catalog |
-| **Codebase helper** | Follow our coding standards, explain before changing | GitHub repo link, architecture.md, style guide |
-| **Exam prep** | Quiz me, track weak topics, spaced repetition | Syllabus, lecture notes, past papers |
-| **Content calendar** | Brand voice, platform-specific formats | Brand guide, past top posts, calendar sheet |
+| **চাকরি খোঁজা** | প্রতিটা চাকরির জন্য CV আর cover letter মানানসই করা, আবেদন ট্র্যাক করা | আপনার master CV, আগের cover letter, লক্ষ্য কোম্পানির list |
+| **ছোট ব্যবসার support desk** | আমাদের নীতি মেনে ভদ্র উত্তরের খসড়া | FAQ, refund policy, product catalog |
+| **Codebase সহকারী** | আমাদের coding standard মানা, পরিবর্তনের আগে ব্যাখ্যা | GitHub repo link, architecture.md, style guide |
+| **পরীক্ষার প্রস্তুতি** | Quiz নেওয়া, দুর্বল বিষয় ট্র্যাক, spaced repetition | Syllabus, lecture note, আগের প্রশ্নপত্র |
+| **Content calendar** | Brand voice, platform অনুযায়ী format | Brand guide, আগের সেরা post, calendar sheet |
 
 ---
 
 ## 🛠 Hands-on
 
-1. Create a project for something real in your life with at least 3 knowledge files.
-2. Write instructions using the template. Keep them under one page.
-3. Start 3 different chats in it. Confirm Claude follows the instructions without you repeating them.
-4. Ask a question the files *don't* answer: check Claude says so (as instructed).
-5. Improve the instructions once based on what you noticed.
-6. (Optional) Link a Google Drive folder or GitHub repo as knowledge.
+1. আপনার জীবনের আসল কোনো বিষয়ে অন্তত ৩টা knowledge file সহ একটা project বানান।
+2. Template ব্যবহার করে instruction লিখুন। এক পাতার মধ্যে রাখুন।
+3. এর ভেতরে ৩টা আলাদা chat শুরু করুন। আপনি না বলে দিলেও Claude instruction মানছে কিনা নিশ্চিত হন।
+4. File-এ নেই এমন একটা প্রশ্ন করুন: Claude সেটা বলে কিনা দেখুন (instruction অনুযায়ী)।
+5. যা লক্ষ্য করলেন তার ভিত্তিতে instruction একবার উন্নত করুন।
+6. (ঐচ্ছিক) Knowledge হিসেবে একটা Google Drive folder বা GitHub repo যুক্ত করুন।
 
 ## ✅ Checkpoint
 
-- [ ] I know the three parts of a project.
-- [ ] I created a project with instructions and knowledge.
-- [ ] I can write instructions that change Claude's behavior reliably.
-- [ ] I know when to use a project vs a skill vs profile preferences.
+- [ ] Project-এর তিনটা অংশ জানি।
+- [ ] Instruction আর knowledge সহ একটা project বানিয়েছি।
+- [ ] এমন instruction লিখতে পারি যা নির্ভরযোগ্যভাবে Claude-এর আচরণ বদলায়।
+- [ ] কখন project, কখন skill, কখন profile preference তা জানি।
 
-**Next:** [Module 07: Skills](07-skills.md)
+**পরবর্তী:** [Module 07: Skills](07-skills.md)

@@ -1,52 +1,52 @@
-# Module 15: Building Agents on Linux and Windows
+# Module 15: Linux ও Windows-এ Agent তৈরি
 
-> **Why this matters:** An agent doesn't just answer; it *works*: plans, uses tools, checks results and keeps going until the job is done. This module shows you every way to build one with Claude, and how to run it on a Linux server or a Windows desktop, safely.
+> **কেন এটা জরুরি:** একটা agent শুধু উত্তর দেয় না; এটা *কাজ করে*: পরিকল্পনা করে, tool ব্যবহার করে, ফলাফল যাচাই করে, আর কাজ শেষ না হওয়া পর্যন্ত চালিয়ে যায়। এই module Claude দিয়ে agent বানানোর সব উপায় দেখাবে, আর কীভাবে Linux server বা Windows desktop-এ নিরাপদে চালাবেন।
 
-**Time:** 4–6 hours · **Level:** Expert · **Prereq:** Modules 10–14
+**সময়:** ৪–৬ ঘণ্টা · **Level:** Expert · **পূর্বশর্ত:** Module 10–14
 
 ---
 
-## 1. What makes something an "agent"?
+## ১. কোন জিনিস একটা "agent"?
 
 ```
             ┌──────────────────────────────────────┐
-            │                GOAL                  │
+            │              লক্ষ্য (GOAL)            │
             └──────────────────┬───────────────────┘
                                ▼
-        ┌──────────► THINK: what should I do next? ──────────┐
+        ┌──────────► THINK: এরপর কী করা উচিত? ───────────────┐
         │                      │                             │
         │                      ▼                             │
-        │          ACT: call a tool (read file, run          │
-        │          command, search web, call API)            │
+        │          ACT: একটা tool call (file পড়া,            │
+        │          command চালানো, web search, API call)     │
         │                      │                             │
         │                      ▼                             │
-        └────────── OBSERVE: look at the result              │
+        └────────── OBSERVE: ফলাফল দেখা                      │
                                │                             │
-                     goal met? ├── no ───────────────────────┘
-                               ▼ yes
-                         REPORT the outcome
+                   লক্ষ্য পূরণ? ├── না ─────────────────────────┘
+                               ▼ হ্যাঁ
+                         ফলাফল REPORT করা
 ```
 
-An agent = **model + tools + a loop + guardrails**. You saw the smallest version in Module 14 (the tool-use loop).
+Agent = **model + tool + একটা loop + guardrail**। এর সবচেয়ে ছোট রূপ আপনি Module 14-এ দেখেছেন (tool-use loop)।
 
-**Should you build an agent?** Only if the task is multi-step and hard to script in advance, the value justifies the extra cost, and mistakes can be caught (tests, review, undo). For "extract the title from this PDF", a single API call is better.
+**Agent বানানো কি উচিত?** শুধু তখনই, যখন কাজটা বহু-ধাপের আর আগে থেকে script করা কঠিন, বাড়তি খরচের যোগ্য, আর ভুল ধরা যায় (test, review, undo)। "এই PDF থেকে শিরোনাম বের করো"-র জন্য একটা API call-ই ভালো।
 
-## 2. Four ways to build a Claude agent
+## ২. Claude agent বানানোর চারটা উপায়
 
-| # | Approach | You write | Who runs it | Best for |
+| # | পদ্ধতি | আপনি লেখেন | কে চালায় | কীসের জন্য সেরা |
 |---|---|---|---|---|
-| 1 | **Claude Code (headless)** | A prompt + settings | Your machine | Automating tasks on your machine/server with zero code |
-| 2 | **Claude Agent SDK** (Python/TypeScript) | A small program | Your machine/server | Custom agents with Claude Code's built-in tools (files, bash, web, MCP) |
-| 3 | **Claude API + tool loop** | The loop and every tool | Your machine/server | Full control, your own tools only |
-| 4 | **Claude Managed Agents** | Agent config + your tools | Anthropic hosts the loop and a sandbox | Long-running or scheduled agents without running infrastructure |
+| 1 | **Claude Code (headless)** | একটা prompt + settings | আপনার machine | কোনো code ছাড়াই আপনার machine/server-এ কাজ automate করা |
+| 2 | **Claude Agent SDK** (Python/TypeScript) | ছোট একটা program | আপনার machine/server | Claude Code-এর built-in tool (file, bash, web, MCP) সহ custom agent |
+| 3 | **Claude API + tool loop** | Loop আর প্রতিটা tool | আপনার machine/server | পূর্ণ নিয়ন্ত্রণ, শুধু আপনার নিজের tool |
+| 4 | **Claude Managed Agents** | Agent config + আপনার tool | Anthropic loop আর একটা sandbox host করে | Infrastructure না চালিয়ে লম্বা বা scheduled agent |
 
-Rule of thumb: start with **1**; move to **2** when you need custom logic or an app; use **3** for tight control in a product; use **4** when you don't want to host anything.
+সহজ নিয়ম: **1** দিয়ে শুরু করুন; custom logic বা একটা app লাগলে **2**-তে যান; product-এ কড়া নিয়ন্ত্রণের জন্য **3**; কিছু host করতে না চাইলে **4**।
 
-## 3. Approach 1: Claude Code as an agent (no code)
+## ৩. উপায় ১: agent হিসেবে Claude Code (কোনো code নয়)
 
-You already know `claude -p` (Module 11). Combine it with a skill, permissions and a schedule and you have an agent.
+আপনি `claude -p` আগেই জানেন (Module 11)। এর সাথে একটা skill, permission আর schedule মিলিয়ে দিলেই একটা agent।
 
-**Example: daily server health agent (Linux)**
+**উদাহরণ: প্রতিদিনের server health agent (Linux)**
 
 `~/agents/health/CLAUDE.md`
 ```markdown
@@ -54,6 +54,7 @@ You are a Linux server health agent. Each run:
 1. Check disk (df -h), memory (free -m), load (uptime), failed services (systemctl --failed),
    and the last 200 lines of /var/log/syslog for errors.
 2. Write report-YYYY-MM-DD.md in this folder: status (OK/WARN/CRIT), findings, suggested fixes.
+   Write the report in Bengali, keep technical terms and commands in English.
 3. Never change system state. Read-only commands only.
 ```
 
@@ -68,23 +69,23 @@ You are a Linux server health agent. Each run:
 }
 ```
 
-Run it daily with cron:
+cron দিয়ে প্রতিদিন চালান:
 ```bash
 crontab -e
-# add:
+# যোগ করুন:
 30 6 * * * cd $HOME/agents/health && $HOME/.local/bin/claude -p "Run today's health check" >> run.log 2>&1
 ```
 
-🪟 **Windows equivalent:** same folder idea, with PowerShell commands (`Get-PSDrive`, `Get-Counter`, `Get-EventLog -LogName System -Newest 200 -EntryType Error`) in `CLAUDE.md`, and a Task Scheduler job:
+🪟 **Windows-এর সমতুল্য:** একই folder-এর ধারণা, `CLAUDE.md`-এ PowerShell command (`Get-PSDrive`, `Get-Counter`, `Get-EventLog -LogName System -Newest 200 -EntryType Error`), আর একটা Task Scheduler job।
 
-First save a small script, `%USERPROFILE%\agents\health\run.ps1`:
+প্রথমে ছোট একটা script save করুন, `%USERPROFILE%\agents\health\run.ps1`:
 
 ```powershell
 Set-Location "$env:USERPROFILE\agents\health"
 claude -p "Run the daily health check" *>> run.log
 ```
 
-Then register it once (PowerShell):
+তারপর একবার register করুন (PowerShell):
 
 ```powershell
 $script  = "$env:USERPROFILE\agents\health\run.ps1"
@@ -93,41 +94,41 @@ $trigger = New-ScheduledTaskTrigger -Daily -At 6:30am
 Register-ScheduledTask -TaskName "ClaudeHealthAgent" -Action $action -Trigger $trigger
 ```
 
-## 4. Approach 2: the Claude Agent SDK
+## ৪. উপায় ২: Claude Agent SDK
 
-The Agent SDK is Claude Code packaged as a library: built-in tools (Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch), subagents, hooks, MCP, sessions and permissions, controlled from your Python or TypeScript code.
+Agent SDK হলো library হিসেবে প্যাকেজ করা Claude Code: built-in tool (Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch), subagent, hook, MCP, session আর permission, সব আপনার Python বা TypeScript code থেকে নিয়ন্ত্রিত।
 
-⚠️ Agents you build with the SDK authenticate with an **API key** (or Bedrock / Vertex / Foundry credentials), not your claude.ai subscription.
+⚠️ SDK দিয়ে বানানো agent **API key** (বা Bedrock / Vertex / Foundry credential) দিয়ে authenticate করে, আপনার claude.ai subscription দিয়ে নয়।
 
-### 4.1 Install
+### ৪.১ Install
 
 🐧 Linux:
 ```bash
 mkdir my-agent && cd my-agent
 python3 -m venv .venv && source .venv/bin/activate
 pip install claude-agent-sdk
-export ANTHROPIC_API_KEY=sk-ant-...      # or set it permanently (Module 13)
+export ANTHROPIC_API_KEY=sk-ant-...      # বা স্থায়ীভাবে সেট করুন (Module 13)
 ```
 
 🪟 Windows (PowerShell):
 ```powershell
 mkdir my-agent; cd my-agent
-py -m venv .venv; .venv\Scripts\Activate.ps1     # if blocked: Set-ExecutionPolicy -Scope Process RemoteSigned
+py -m venv .venv; .venv\Scripts\Activate.ps1     # আটকালে: Set-ExecutionPolicy -Scope Process RemoteSigned
 pip install claude-agent-sdk
 $env:ANTHROPIC_API_KEY = "sk-ant-..."
 ```
 
-TypeScript instead:
+এর বদলে TypeScript:
 ```bash
 npm init -y && npm pkg set type=module
 npm install @anthropic-ai/claude-agent-sdk && npm install --save-dev tsx
 ```
 
-The SDK bundles the Claude Code engine, so you usually don't need a separate install.
+SDK-এর সাথে Claude Code engine bundle করা থাকে, তাই সাধারণত আলাদা install লাগে না।
 
-### 4.2 Your first SDK agent: a bug fixer
+### ৪.২ আপনার প্রথম SDK agent: একটা bug fixer
 
-Create `utils.py` with bugs:
+Bug সহ `utils.py` বানান:
 ```python
 def calculate_average(numbers):
     total = 0
@@ -166,9 +167,9 @@ async def main():
 asyncio.run(main())
 ```
 
-Run `python agent.py` and then look at `utils.py`: the agent read it, found the bugs and fixed them.
+`python agent.py` চালিয়ে তারপর `utils.py` দেখুন: agent এটা পড়েছে, bug খুঁজে পেয়েছে আর ঠিক করেছে।
 
-TypeScript version (`agent.ts`, run with `npx tsx agent.ts`):
+TypeScript version (`agent.ts`, `npx tsx agent.ts` দিয়ে চালান):
 ```typescript
 import { query } from "@anthropic-ai/claude-agent-sdk";
 
@@ -187,20 +188,20 @@ for await (const message of query({
 }
 ```
 
-### 4.3 Tool sets = what your agent may do
+### ৪.৩ Tool set = আপনার agent কী করতে পারবে
 
-| Tools | Agent can |
+| Tools | Agent পারে |
 |---|---|
-| `Read`, `Glob`, `Grep` | Read-only analysis (safest) |
-| `Read`, `Edit`, `Glob` | Analyze and modify files |
-| `Read`, `Edit`, `Bash`, `Glob`, `Grep` | Full automation (run commands) |
-| + `WebSearch`, `WebFetch` | Research online |
+| `Read`, `Glob`, `Grep` | শুধু পড়ে বিশ্লেষণ (সবচেয়ে নিরাপদ) |
+| `Read`, `Edit`, `Glob` | File বিশ্লেষণ আর পরিবর্তন |
+| `Read`, `Edit`, `Bash`, `Glob`, `Grep` | পূর্ণ automation (command চালানো) |
+| + `WebSearch`, `WebFetch` | Online research |
 
-`allowed_tools` *pre-approves* tools. To strictly limit which built-in tools exist at all, use the `tools` option. `permission_mode` controls approval (`default`, `acceptEdits`, `plan`, `bypassPermissions` ⚠️ only in a throwaway sandbox).
+`allowed_tools` tool গুলো *আগে থেকে অনুমোদন* করে। কোন built-in tool আদৌ থাকবে তা কঠোরভাবে সীমিত করতে `tools` option ব্যবহার করুন। `permission_mode` অনুমোদন নিয়ন্ত্রণ করে (`default`, `acceptEdits`, `plan`, `bypassPermissions` ⚠️ শুধু ফেলে দেওয়া যায় এমন sandbox-এ)।
 
-### 4.4 Give the agent your own tools
+### ৪.৪ Agent-কে আপনার নিজের tool দিন
 
-Custom tools are exposed as an in-process MCP server:
+Custom tool একটা in-process MCP server হিসেবে দেওয়া হয়:
 
 ```python
 import asyncio, shutil
@@ -232,11 +233,11 @@ async def main():
 asyncio.run(main())
 ```
 
-You can also connect any external MCP server (Module 12) through `mcp_servers`, add **hooks** (e.g. block dangerous Bash commands), define **subagents**, and keep **sessions** for multi-turn agents. See https://code.claude.com/docs/en/agent-sdk for the full reference (option names evolve, so check the Python/TypeScript reference pages).
+`mcp_servers` দিয়ে যেকোনো বাইরের MCP server (Module 12)-ও যুক্ত করা যায়, **hook** যোগ করা যায় (যেমন বিপজ্জনক Bash command আটকানো), **subagent** সংজ্ঞায়িত করা যায়, আর বহু-turn agent-এর জন্য **session** রাখা যায়। সম্পূর্ণ reference-এর জন্য https://code.claude.com/docs/en/agent-sdk দেখুন (option-এর নাম বদলায়, তাই Python/TypeScript reference page মিলিয়ে নিন)।
 
-### 4.5 A practical project: "Inbox folder" document agent
+### ৪.৫ একটা বাস্তব project: "Inbox folder" document agent
 
-Goal: every file dropped into `inbox/` gets summarized into `summaries/` and moved to `processed/`.
+লক্ষ্য: `inbox/`-এ রাখা প্রতিটা file-এর summary `summaries/`-এ যাবে আর file-টা `processed/`-এ সরে যাবে।
 
 ```python
 import asyncio, pathlib, shutil
@@ -248,7 +249,7 @@ for d in (INBOX, OUT, DONE):
     d.mkdir(exist_ok=True)
 
 async def process(file: pathlib.Path):
-    prompt = (f"Read {file.name} in the inbox folder and write a summary to "
+    prompt = (f"Read {file.name} in the inbox folder and write a summary in Bengali to "
               f"summaries/{file.stem}.md with: 5-bullet summary, action items, deadlines.")
     async for msg in query(prompt=prompt, options=ClaudeAgentOptions(
             cwd=str(BASE), allowed_tools=["Read", "Write"], permission_mode="acceptEdits")):
@@ -266,25 +267,25 @@ async def main():
 asyncio.run(main())
 ```
 
-## 5. Approach 3: your own loop on the Messages API
+## ৫. উপায় ৩: Messages API-তে নিজের loop
 
-Use the tool-use loop from [Module 14](14-api-advanced.md#2-tool-use-function-calling-let-claude-call-your-code) and add:
+[Module 14](14-api-advanced.md)-এর tool-use loop ব্যবহার করে এগুলো যোগ করুন:
 
-- A **max-iterations** guard (e.g. stop after 25 tool calls).
-- A **budget** (sum `usage` tokens; stop at a limit).
-- **Logging** of every tool call and result.
-- **Human approval** for dangerous tools (ask on the console or via Slack before executing).
-- **Context management** (summarize or clear old tool results when the history grows).
+- একটা **সর্বোচ্চ-iteration** সীমা (যেমন ২৫টা tool call-এর পর থামা)।
+- একটা **budget** (`usage` token যোগ করে সীমায় পৌঁছালে থামা)।
+- প্রতিটা tool call আর ফলাফলের **log**।
+- বিপজ্জনক tool-এর জন্য **মানুষের অনুমোদন** (চালানোর আগে console-এ বা Slack-এ জিজ্ঞেস করা)।
+- **Context management** (history বড় হলে পুরনো tool result summary বা clear করা)।
 
-This is the most work but gives total control: good for embedding an agent inside your product.
+এতে কাজ সবচেয়ে বেশি, কিন্তু পূর্ণ নিয়ন্ত্রণ দেয়: আপনার product-এর ভেতরে agent বসানোর জন্য ভালো।
 
-## 6. Approach 4: Claude Managed Agents (hosted)
+## ৬. উপায় ৪: Claude Managed Agents (hosted)
 
-Anthropic runs the agent loop **and** a per-session sandbox (bash, files, code) for you. You create a versioned **agent** (model, system prompt, tools, skills, MCP servers) once, then start **sessions** for each job; you can stream events, approve tool calls, run agents on a **schedule**, and give secrets via vaults. It's in beta and bills session runtime on top of tokens. Start at https://platform.claude.com/docs (Managed Agents) or with the `ant` CLI.
+Anthropic আপনার জন্য agent loop **আর** প্রতিটা session-এর একটা sandbox (bash, file, code) চালায়। একবার একটা versioned **agent** বানান (model, system prompt, tool, skill, MCP server), তারপর প্রতিটা কাজের জন্য **session** শুরু করুন; event stream করতে, tool call অনুমোদন করতে, agent-কে **schedule**-এ চালাতে আর vault দিয়ে secret দিতে পারবেন। এটা beta-তে আছে আর token-এর উপর বাড়তি session runtime bill করে। শুরু করুন https://platform.claude.com/docs (Managed Agents) বা `ant` CLI দিয়ে।
 
-Use it when you want long-running or scheduled agents without maintaining servers.
+Server রক্ষণাবেক্ষণ না করে লম্বা সময় চলা বা scheduled agent চাইলে এটা ব্যবহার করুন।
 
-## 7. Running your agent as a service
+## ৭. আপনার agent-কে service হিসেবে চালানো
 
 ### 🐧 Linux: systemd
 
@@ -316,10 +317,10 @@ sudo useradd --system --create-home agent
 sudo chmod 600 /etc/doc-agent.env
 sudo systemctl daemon-reload
 sudo systemctl enable --now doc-agent
-journalctl -u doc-agent -f          # watch logs
+journalctl -u doc-agent -f          # log দেখা
 ```
 
-### 🐧 Linux: Docker (good isolation)
+### 🐧 Linux: Docker (ভালো isolation)
 
 ```dockerfile
 FROM python:3.12-slim
@@ -340,44 +341,44 @@ docker run -d --name doc-agent --restart unless-stopped \
 
 ### 🪟 Windows desktop/server
 
-- **Task Scheduler** (runs at log-on or on a schedule):
+- **Task Scheduler** (log-on-এ বা schedule অনুযায়ী চলে):
 ```powershell
 $py = "$env:USERPROFILE\my-agent\.venv\Scripts\python.exe"
 $action  = New-ScheduledTaskAction -Execute $py -Argument "agent.py" -WorkingDirectory "$env:USERPROFILE\my-agent"
 $trigger = New-ScheduledTaskTrigger -AtLogOn
 Register-ScheduledTask -TaskName "ClaudeDocAgent" -Action $action -Trigger $trigger
 ```
-- **As a Windows service:** use a service wrapper such as NSSM (`nssm install ClaudeDocAgent <python.exe> agent.py`), and set `ANTHROPIC_API_KEY` as a system environment variable or in the service's environment.
-- **WSL 2:** run the Linux version inside WSL for Linux tooling and sandboxing.
+- **Windows service হিসেবে:** NSSM-এর মতো একটা service wrapper ব্যবহার করুন (`nssm install ClaudeDocAgent <python.exe> agent.py`), আর `ANTHROPIC_API_KEY` system environment variable হিসেবে বা service-এর environment-এ সেট করুন।
+- **WSL 2:** Linux tooling আর sandboxing-এর জন্য WSL-এর ভেতরে Linux version চালান।
 
-## 8. Guardrails: the expert checklist
+## ৮. Guardrail: expert-এর checklist
 
-| Risk | Guardrail |
+| ঝুঁকি | Guardrail |
 |---|---|
-| Destructive commands | Narrow tool list, deny rules, `PreToolUse` hooks, no root/Administrator |
-| Runaway cost | Max turns/iterations, token budgets, spend limits in the Console, cheaper model for sub-tasks |
-| Prompt injection (malicious text in web pages, emails, files) | Treat external content as data, keep sensitive actions behind human approval, least-privilege tools |
-| Secrets leakage | Keys in env/secret manager, deny reading `.env`/keys, scrub logs |
-| Silent failure | Log every tool call, alert on errors, write a final report each run |
-| Wrong results | Give the agent a way to verify (tests, checks), and review samples regularly |
-| Blast radius | Run in a container/VM/separate user, limit writable paths, use git for anything it edits |
+| ধ্বংসাত্মক command | সংকীর্ণ tool list, deny rule, `PreToolUse` hook, root/Administrator নয় |
+| লাগামছাড়া খরচ | সর্বোচ্চ turn/iteration, token budget, Console-এ spend limit, উপ-কাজে সস্তা model |
+| Prompt injection (web page, email, file-এ ক্ষতিকর লেখা) | বাইরের content-কে data হিসেবে ধরুন, সংবেদনশীল কাজ মানুষের অনুমোদনের পেছনে রাখুন, least-privilege tool |
+| Secret ফাঁস | Key env/secret manager-এ, `.env`/key পড়া deny, log পরিষ্কার |
+| নিঃশব্দ ব্যর্থতা | প্রতিটা tool call log, error-এ alert, প্রতিবার চালানোর শেষে report |
+| ভুল ফলাফল | Agent-কে যাচাইয়ের উপায় দিন (test, check), আর নিয়মিত নমুনা review করুন |
+| ক্ষতির পরিধি | Container/VM/আলাদা user-এ চালান, লেখার path সীমিত করুন, edit করা যেকোনো কিছুর জন্য git |
 
 ---
 
 ## 🛠 Hands-on
 
-1. Build the **health-check agent** with Claude Code headless on your OS and schedule it.
-2. Install the Agent SDK and run the **bug-fixer** agent in Python (and optionally TypeScript).
-3. Add a **custom tool** (`disk_free` or one for your job) and confirm the agent uses it.
-4. Build the **inbox document agent** and run it as a **systemd service** (Linux) or **Task Scheduler** job (Windows).
-5. Add two guardrails: a deny rule or hook, and a max-iterations/budget limit.
+1. আপনার OS-এ Claude Code headless দিয়ে **health-check agent** বানিয়ে schedule করুন।
+2. Agent SDK install করে Python-এ (আর চাইলে TypeScript-এ) **bug-fixer** agent চালান।
+3. একটা **custom tool** যোগ করুন (`disk_free` বা আপনার কাজের জন্য একটা) আর agent সেটা ব্যবহার করছে কিনা নিশ্চিত হন।
+4. **Inbox document agent** বানিয়ে **systemd service** (Linux) বা **Task Scheduler** job (Windows) হিসেবে চালান।
+5. দুটো guardrail যোগ করুন: একটা deny rule বা hook, আর একটা সর্বোচ্চ-iteration/budget সীমা।
 
 ## ✅ Checkpoint
 
-- [ ] I can explain the think → act → observe loop and when *not* to build an agent.
-- [ ] I can choose between Claude Code headless, the Agent SDK, a raw API loop and Managed Agents.
-- [ ] I built and ran an Agent SDK agent with a custom tool.
-- [ ] I can run an agent as a service on Linux and on Windows.
-- [ ] I apply the guardrail checklist to every agent I build.
+- [ ] think → act → observe loop আর কখন agent বানানো *উচিত নয়* তা ব্যাখ্যা করতে পারি।
+- [ ] Claude Code headless, Agent SDK, raw API loop আর Managed Agents-এর মধ্যে বাছাই করতে পারি।
+- [ ] Custom tool সহ একটা Agent SDK agent বানিয়ে চালিয়েছি।
+- [ ] Linux আর Windows-এ agent-কে service হিসেবে চালাতে পারি।
+- [ ] বানানো প্রতিটা agent-এ guardrail checklist প্রয়োগ করি।
 
-**Next:** [Module 16: Expert playbook](16-expert-playbook.md)
+**পরবর্তী:** [Module 16: Expert playbook](16-expert-playbook.md)

@@ -1,14 +1,14 @@
 # Module 14: Claude API Advanced
 
-> **Why this matters:** These are the features professionals use to build fast, cheap, reliable Claude apps: tool use (Claude calls your functions), streaming, guaranteed JSON, vision and PDFs, prompt caching (up to ~90% cheaper input) and batches (50% cheaper).
+> **কেন এটা জরুরি:** পেশাদাররা দ্রুত, সস্তা আর নির্ভরযোগ্য Claude app বানাতে এই feature গুলোই ব্যবহার করেন: tool use (Claude আপনার function call করে), streaming, নিশ্চিত JSON, vision আর PDF, prompt caching (input প্রায় ~৯০% পর্যন্ত সস্তা) আর batch (৫০% সস্তা)।
 
-**Time:** 4 hours · **Level:** Expert · **Prereq:** Module 13 (Python examples; the same features exist in every SDK)
+**সময়:** ৪ ঘণ্টা · **Level:** Expert · **পূর্বশর্ত:** Module 13 (উদাহরণ Python-এ; একই feature প্রতিটা SDK-তে আছে)
 
 ---
 
-## 1. Streaming: show the answer as it's written
+## ১. Streaming: লেখার সাথে সাথে উত্তর দেখানো
 
-Without streaming, the user waits for the whole answer. With streaming, words appear immediately. Also required for very long outputs (to avoid HTTP timeouts).
+Streaming ছাড়া ব্যবহারকারী পুরো উত্তরের জন্য অপেক্ষা করে। Streaming-এ শব্দ সাথে সাথে দেখা যায়। খুব লম্বা output-এর জন্যও এটা দরকার (HTTP timeout এড়াতে)।
 
 ```python
 import anthropic
@@ -21,20 +21,20 @@ with client.messages.stream(
 ) as stream:
     for text in stream.text_stream:
         print(text, end="", flush=True)
-    final = stream.get_final_message()     # full message with usage at the end
+    final = stream.get_final_message()     # শেষে usage সহ পুরো message
 
 print("\n\nTokens:", final.usage.output_tokens)
 ```
 
-## 2. Tool use (function calling): let Claude call *your* code
+## ২. Tool use (function calling): Claude-কে *আপনার* code call করতে দিন
 
-This is the foundation of every agent. You describe functions; Claude decides when to call them and with what arguments; **your code runs them** and sends back the result.
+প্রতিটা agent-এর ভিত্তি এটাই। আপনি function বর্ণনা করেন; Claude ঠিক করে কখন আর কোন argument দিয়ে call করবে; **আপনার code সেগুলো চালায়** আর ফলাফল ফেরত পাঠায়।
 
 ```
-You ──"What's the weather in Dhaka?"──▶ Claude
-Claude ──tool_use: get_weather(city="Dhaka")──▶ Your code
-Your code runs the function ──tool_result: "31°C, humid"──▶ Claude
-Claude ──"It's 31°C and humid in Dhaka."──▶ You
+আপনি ──"Dhaka-র আবহাওয়া কেমন?"──▶ Claude
+Claude ──tool_use: get_weather(city="Dhaka")──▶ আপনার code
+আপনার code function চালায় ──tool_result: "31°C, humid"──▶ Claude
+Claude ──"Dhaka-য় এখন ৩১°C, আর্দ্র।"──▶ আপনি
 ```
 
 `tools_demo.py`
@@ -110,14 +110,14 @@ while True:
 print("".join(b.text for b in response.content if b.type == "text"))
 ```
 
-**Rules that save you hours**
-- Return **all** tool results in a single user message.
-- On failure, return `is_error: True` with a helpful message; don't drop the result.
-- Descriptions matter as much as in skills/MCP.
-- Add `"strict": True` on a tool definition (and `"additionalProperties": False` in its schema) to guarantee arguments match your schema exactly.
-- The SDKs also include a **tool runner** helper that writes this loop for you (`client.beta.messages.tool_runner` in Python).
+**যে নিয়মগুলো ঘণ্টার পর ঘণ্টা বাঁচায়**
+- **সব** tool result একটাই user message-এ ফেরত দিন।
+- ব্যর্থ হলে সহায়ক message সহ `is_error: True` ফেরত দিন; ফলাফল বাদ দেবেন না।
+- Description এখানেও skill/MCP-এর মতোই গুরুত্বপূর্ণ।
+- Argument যেন আপনার schema-র সাথে হুবহু মেলে তা নিশ্চিত করতে tool definition-এ `"strict": True` (আর schema-তে `"additionalProperties": False`) যোগ করুন।
+- SDK-তে একটা **tool runner** helper-ও আছে যা এই loop আপনার জন্য লিখে দেয় (Python-এ `client.beta.messages.tool_runner`)।
 
-### Server tools (run by Anthropic, no code on your side)
+### Server tool (Anthropic চালায়, আপনার দিকে কোনো code লাগে না)
 
 ```python
 response = client.messages.create(
@@ -128,11 +128,11 @@ response = client.messages.create(
 )
 ```
 
-Others include **web fetch** (`web_fetch_20260318`) and **code execution** (`code_execution_20260521`). Check the docs for current versions and pricing.
+অন্যগুলোর মধ্যে আছে **web fetch** (`web_fetch_20260318`) আর **code execution** (`code_execution_20260521`)। বর্তমান version আর দামের জন্য docs দেখুন।
 
-## 3. Structured output: guaranteed JSON
+## ৩. Structured output: নিশ্চিত JSON
 
-When your program needs data, not prose:
+আপনার program-এর গদ্য নয়, data দরকার হলে:
 
 ```python
 import json
@@ -164,9 +164,9 @@ data = json.loads(text)
 print(data["vendor"], data["total"])
 ```
 
-💡 The Python SDK also has `client.messages.parse(...)` that validates against a Pydantic model.
+💡 Python SDK-তে `client.messages.parse(...)`-ও আছে, যা একটা Pydantic model-এর সাথে মিলিয়ে যাচাই করে।
 
-## 4. Vision: images
+## ৪. Vision: ছবি
 
 ```python
 import base64
@@ -186,9 +186,9 @@ response = client.messages.create(
 )
 ```
 
-Put images **before** the text question. Images cost tokens based on size; resize huge images.
+প্রশ্নের লেখার **আগে** ছবি রাখুন। ছবির token খরচ আকারের উপর নির্ভর করে; বিশাল ছবি resize করুন।
 
-## 5. PDFs and documents
+## ৫. PDF আর document
 
 ```python
 with open("contract.pdf", "rb") as f:
@@ -209,16 +209,16 @@ response = client.messages.create(
 )
 ```
 
-With `citations` enabled, answers include exact quoted passages and page numbers. Ideal for legal, compliance and research.
+`citations` চালু থাকলে উত্তরে হুবহু উদ্ধৃত অংশ আর page number থাকে। Legal, compliance আর research-এর জন্য আদর্শ।
 
-**Files API:** upload a file once (`client.files.upload(...)`), get a `file_id`, and reference it in many requests instead of re-sending bytes.
+**Files API:** একটা file একবার upload করুন (`client.files.upload(...)`), একটা `file_id` পান, আর byte বারবার না পাঠিয়ে অনেক request-এ সেটা উল্লেখ করুন।
 
-## 6. Prompt caching: pay ~10% for repeated input
+## ৬. Prompt caching: বারবারের input-এ ~১০% খরচ
 
-If many requests start with the same big content (a long system prompt, a manual, a codebase, tool definitions), cache it.
+অনেক request যদি একই বড় content দিয়ে শুরু হয় (লম্বা system prompt, একটা manual, একটা codebase, tool definition), সেটা cache করুন।
 
 ```python
-MANUAL = open("product-manual.txt").read()     # e.g. 50,000 tokens
+MANUAL = open("product-manual.txt", encoding="utf-8").read()     # e.g. 50,000 tokens
 
 def ask(question: str):
     return client.messages.create(
@@ -236,12 +236,12 @@ r2 = ask("What does error E42 mean?")
 print(r1.usage.cache_creation_input_tokens, r2.usage.cache_read_input_tokens)
 ```
 
-- First call **writes** the cache (slightly more than normal price); later calls within the cache lifetime (5 minutes by default, refreshed on each use; a 1-hour option exists) **read** it at ~10% of the input price and respond faster.
-- The cache matches an **exact prefix**: order is `tools` → `system` → `messages`. Keep stable content first; put changing things (dates, user question) after the cached part.
-- Simplest option: `cache_control={"type": "ephemeral"}` at the top level of the request caches automatically.
-- Verify: `usage.cache_read_input_tokens` should be > 0 on repeat calls.
+- প্রথম call cache **লেখে** (স্বাভাবিক দামের চেয়ে সামান্য বেশি); cache-এর মেয়াদের ভেতরে (default ৫ মিনিট, প্রতি ব্যবহারে নবায়ন হয়; ১ ঘণ্টার option-ও আছে) পরের call গুলো এটা input দামের ~১০%-এ **পড়ে** আর দ্রুত উত্তর দেয়।
+- Cache একটা **হুবহু prefix** মেলায়: ক্রম হলো `tools` → `system` → `messages`। স্থির content আগে রাখুন; বদলায় এমন জিনিস (তারিখ, ব্যবহারকারীর প্রশ্ন) cache করা অংশের পরে রাখুন।
+- সবচেয়ে সহজ option: request-এর top level-এ `cache_control={"type": "ephemeral"}` দিলে স্বয়ংক্রিয়ভাবে cache হয়।
+- যাচাই: বারবারের call-এ `usage.cache_read_input_tokens` > 0 হওয়া উচিত।
 
-## 7. Message Batches: 50% off for non-urgent work
+## ৭. Message Batches: জরুরি নয় এমন কাজে ৫০% ছাড়
 
 ```python
 from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
@@ -267,17 +267,17 @@ for result in client.messages.batches.results(batch.id):
         print(result.custom_id, "→", text)
 ```
 
-Most batches finish within an hour (max 24h). Results can come back **in any order**: match by `custom_id`.
+বেশিরভাগ batch এক ঘণ্টার মধ্যে শেষ হয় (সর্বোচ্চ ২৪ ঘণ্টা)। ফলাফল **যেকোনো ক্রমে** আসতে পারে: `custom_id` দিয়ে মেলান।
 
-## 8. Thinking and effort
+## ৮. Thinking আর effort
 
-Current models think before answering. You control *how much* with `effort`, and whether you see a summary of the thinking:
+বর্তমান model উত্তর দেওয়ার আগে ভাবে। `effort` দিয়ে আপনি নিয়ন্ত্রণ করেন *কতটা* ভাববে, আর চিন্তার summary দেখবেন কিনা:
 
 ```python
 response = client.messages.create(
     model="claude-opus-5-5",
     max_tokens=16000,
-    thinking={"type": "adaptive", "display": "summarized"},   # show a summary of the reasoning
+    thinking={"type": "adaptive", "display": "summarized"},   # চিন্তার একটা summary দেখাও
     output_config={"effort": "high"},
     messages=[{"role": "user", "content": "Design a backup strategy for 3 PostgreSQL servers with RPO 15 min."}],
 )
@@ -288,42 +288,42 @@ for block in response.content:
         print(block.text)
 ```
 
-Thinking tokens are billed as output tokens. Use `low` effort for simple tasks, `high` or above for hard ones.
+Thinking token output token হিসেবে bill হয়। সহজ কাজে `low` effort, কঠিন কাজে `high` বা তার উপরে ব্যবহার করুন।
 
-## 9. Long conversations
+## ৯. লম্বা কথোপকথন
 
-- **Compaction (beta):** the API can automatically summarize old context in very long conversations.
-- **Context editing (beta):** automatically clear old tool results.
-- Or do it yourself: summarize the history every N turns and start a new message list with the summary.
+- **Compaction (beta):** খুব লম্বা কথোপকথনে API পুরনো context স্বয়ংক্রিয়ভাবে summary করতে পারে।
+- **Context editing (beta):** পুরনো tool result স্বয়ংক্রিয়ভাবে সরিয়ে দেয়।
+- অথবা নিজে করুন: প্রতি N turn পরপর history summary করে summary দিয়ে নতুন message list শুরু করুন।
 
-## 10. Production checklist
+## ১০. Production checklist
 
-| Area | Do this |
+| ক্ষেত্র | যা করবেন |
 |---|---|
-| Reliability | Use SDK retries (on by default), set timeouts, handle `refusal` and `max_tokens` stop reasons |
-| Cost | Caching, batches, right model, `effort`, concise output instructions, log `usage` |
-| Quality | Build a small **evaluation set** (20–100 real examples with expected answers) and re-run it whenever you change prompts or models |
-| Safety | Validate tool inputs, confirm destructive actions, treat external content as untrusted (prompt injection) |
-| Security | Keys in a secret manager, backend-only calls, per-user rate limiting |
-| Observability | Log request IDs, latency, tokens, stop reasons; alert on error spikes |
+| নির্ভরযোগ্যতা | SDK-এর retry (default চালু) ব্যবহার করুন, timeout সেট করুন, `refusal` আর `max_tokens` stop reason সামলান |
+| খরচ | Caching, batch, সঠিক model, `effort`, সংক্ষিপ্ত output-এর নির্দেশনা, `usage` log |
+| মান | একটা ছোট **evaluation set** বানান (প্রত্যাশিত উত্তর সহ ২০–১০০টা আসল উদাহরণ), আর prompt বা model বদলালেই আবার চালান |
+| নিরাপত্তা | Tool input যাচাই করুন, ধ্বংসাত্মক কাজ নিশ্চিত করুন, বাইরের content-কে অবিশ্বস্ত ধরুন (prompt injection) |
+| Security | Key secret manager-এ, শুধু backend থেকে call, প্রতি user-এ rate limiting |
+| Observability | Request ID, latency, token, stop reason log করুন; error হঠাৎ বাড়লে alert |
 
 ---
 
 ## 🛠 Hands-on
 
-1. Make the chat bot from Module 13 stream its answers.
-2. Run `tools_demo.py`, then add a tool of your own (e.g. `get_disk_usage` that runs `df -h` / `Get-PSDrive`).
-3. Build an invoice extractor with structured output that processes a folder of text invoices into a CSV.
-4. Ask questions about a PDF with citations enabled.
-5. Add prompt caching to a "chat with the manual" script and confirm `cache_read_input_tokens > 0`.
-6. Run a batch of 20 classification requests with Haiku and compare the cost to normal calls.
+1. Module 13-এর chat bot-কে streaming-এ উত্তর দেওয়ান।
+2. `tools_demo.py` চালান, তারপর নিজের একটা tool যোগ করুন (যেমন `get_disk_usage`, যা `df -h` / `Get-PSDrive` চালায়)।
+3. Structured output দিয়ে একটা invoice extractor বানান, যা text invoice-এর একটা folder process করে একটা CSV বানায়।
+4. Citations চালু রেখে একটা PDF নিয়ে প্রশ্ন করুন।
+5. "Manual-এর সাথে chat" script-এ prompt caching যোগ করে নিশ্চিত হন `cache_read_input_tokens > 0`।
+6. Haiku দিয়ে ২০টা classification request-এর একটা batch চালিয়ে সাধারণ call-এর সাথে খরচ তুলনা করুন।
 
 ## ✅ Checkpoint
 
-- [ ] I can stream responses.
-- [ ] I can write a tool-use loop and handle tool errors.
-- [ ] I can get guaranteed JSON with a schema.
-- [ ] I can send images and PDFs, with citations.
-- [ ] I can use caching and batches and verify the savings.
+- [ ] Response stream করতে পারি।
+- [ ] একটা tool-use loop লিখতে আর tool error সামলাতে পারি।
+- [ ] Schema দিয়ে নিশ্চিত JSON পেতে পারি।
+- [ ] Citation সহ ছবি আর PDF পাঠাতে পারি।
+- [ ] Caching আর batch ব্যবহার করে সাশ্রয় যাচাই করতে পারি।
 
-**Next:** [Module 15: Building agents on Linux and Windows](15-building-agents.md)
+**পরবর্তী:** [Module 15: Linux ও Windows-এ agent তৈরি](15-building-agents.md)

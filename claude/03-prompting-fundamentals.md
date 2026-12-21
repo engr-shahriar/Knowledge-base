@@ -1,32 +1,34 @@
-# Module 03: Prompting Fundamentals
+# Module 03: Prompting-এর মূল কথা
 
-> **Why this matters:** The difference between a mediocre answer and an excellent one is almost always the prompt. Good prompts also save tokens, because you get it right the first time instead of going back and forth.
+> **কেন এটা জরুরি:** সাধারণ মানের উত্তর আর চমৎকার উত্তরের পার্থক্য প্রায় সবসময়ই prompt-এ। ভালো prompt token-ও বাঁচায়, কারণ বারবার আগে-পিছে না করে প্রথমবারেই ঠিক উত্তর পান।
 
-**Time:** 1–2 hours (with practice) · **Level:** Beginner → Intermediate
+**সময়:** ১–২ ঘণ্টা (অনুশীলনসহ) · **Level:** Beginner → Intermediate
+
+> 💡 Claude বাংলা খুব ভালো বোঝে। Prompt বাংলা বা ইংরেজি যেকোনো ভাষায় লিখতে পারেন। এই module-এর উদাহরণগুলো বেশিরভাগ ইংরেজিতে, যাতে আপনি হুবহু copy করে ব্যবহার করতে পারেন; চাইলে বাংলায় অনুবাদ করে নিন।
 
 ---
 
-## 1. The mental model: brief a brilliant new colleague
+## ১. মানসিক মডেল: একজন মেধাবী নতুন সহকর্মীকে brief করা
 
-Imagine you hired a brilliant expert who joined *today*. They know a lot about the world but **nothing about you, your company, your audience or what "good" looks like for you.** Whatever you'd tell that person in a good briefing is what you should tell Claude.
+কল্পনা করুন আপনি একজন মেধাবী বিশেষজ্ঞকে নিয়োগ দিয়েছেন, যিনি *আজই* যোগ দিয়েছেন। তিনি পৃথিবী সম্পর্কে অনেক জানেন, কিন্তু **আপনার সম্পর্কে, আপনার কোম্পানি, আপনার শ্রোতা বা আপনার কাছে "ভালো" মানে কী, তা কিছুই জানেন না।** ভালো একটা briefing-এ আপনি ওই মানুষটাকে যা বলতেন, Claude-কেও ঠিক তা-ই বলুন।
 
-A bad briefing: *"Write an email about the meeting."*
-A good briefing: *"Write a short, friendly email to my team (6 engineers) moving Thursday's sprint review to Friday 3 PM because the client demo moved. Keep it under 80 words, no apology tone, end with a question asking if anyone has a conflict."*
+খারাপ briefing: *"মিটিং নিয়ে একটা email লেখো।"*
+ভালো briefing: *"আমার team-কে (৬ জন engineer) একটা ছোট, বন্ধুত্বপূর্ণ email লেখো যে বৃহস্পতিবারের sprint review শুক্রবার বিকেল ৩টায় সরানো হলো, কারণ client demo সরে গেছে। ৮০ শব্দের কম, ক্ষমা চাওয়ার সুর নয়, শেষে জিজ্ঞেস করো কারও সমস্যা আছে কিনা।"*
 
-## 2. The 6 ingredients of a great prompt
+## ২. দারুণ prompt-এর ৬টি উপাদান
 
-Use as many as the task needs. Simple questions need only the first one.
+কাজ যতটা দরকার, ততগুলো ব্যবহার করুন। সহজ প্রশ্নে শুধু প্রথমটাই যথেষ্ট।
 
-| # | Ingredient | Question it answers | Example |
+| # | উপাদান | যে প্রশ্নের উত্তর দেয় | উদাহরণ |
 |---|---|---|---|
-| 1 | **Task** | What exactly do you want? | "Summarize this contract." |
-| 2 | **Context** | Why? Who is it for? What's the background? | "I'm a small business owner signing with a new supplier; I'm not a lawyer." |
-| 3 | **Input / material** | What should Claude work from? | Attach the PDF, paste the data. |
-| 4 | **Format** | What should the output look like? | "A table with columns Clause, What it means, Risk (Low/Med/High)." |
-| 5 | **Constraints / quality bar** | Length, tone, what to avoid, what "done" means | "Plain English, max 1 page, flag anything unusual." |
-| 6 | **Examples** | Show, don't just tell | "Here's a summary I liked from last time: ..." |
+| 1 | **Task (কাজ)** | ঠিক কী চান? | "এই চুক্তিপত্রটা summary করো।" |
+| 2 | **Context (প্রেক্ষাপট)** | কেন? কার জন্য? পটভূমি কী? | "আমি ছোট ব্যবসার মালিক, নতুন supplier-এর সাথে চুক্তি করছি; আমি আইনজীবী নই।" |
+| 3 | **Input / material** | Claude কী থেকে কাজ করবে? | PDF attach করুন, data paste করুন। |
+| 4 | **Format** | Output দেখতে কেমন হবে? | "Clause, এর মানে কী, ঝুঁকি (Low/Med/High) column সহ একটা table।" |
+| 5 | **Constraints / মানদণ্ড** | দৈর্ঘ্য, সুর, কী এড়াতে হবে, "শেষ" মানে কী | "সহজ ভাষায়, সর্বোচ্চ ১ পাতা, অস্বাভাবিক কিছু থাকলে চিহ্নিত করো।" |
+| 6 | **Examples (উদাহরণ)** | শুধু বলবেন না, দেখান | "গতবার যে summary আমার পছন্দ হয়েছিল সেটা এই: ..." |
 
-**Template you can copy**
+**Copy করার মতো template**
 
 ```text
 Task: <what you want>
@@ -37,22 +39,22 @@ Constraints: <must / must not>
 Example of what good looks like (optional): <...>
 ```
 
-## 3. Ten techniques that work (with before/after)
+## ৩. দশটি কার্যকর কৌশল (আগে/পরে উদাহরণসহ)
 
-### 3.1 Be specific about the audience and the goal
+### ৩.১ শ্রোতা আর লক্ষ্য নির্দিষ্ট করে বলুন
 - ❌ "Explain Kubernetes."
 - ✅ "Explain Kubernetes to a Windows sysadmin who has never used containers. Use an analogy to things they know (VMs, services). 300 words."
 
-### 3.2 Say what you *want*, not only what you don't want
-- ❌ "Don't be too technical."
-- ✅ "Write for a non-technical manager: no jargon, short sentences, one concrete example."
+### ৩.২ শুধু কী চান না তা নয়, কী *চান* তা বলুন
+- ❌ "খুব technical হয়ো না।"
+- ✅ "একজন non-technical manager-এর জন্য লেখো: কোনো jargon নয়, ছোট বাক্য, একটা বাস্তব উদাহরণ।"
 
-### 3.3 Give the reason behind a rule
-Claude follows rules better when it understands *why*.
-- ✅ "Keep it under 160 characters, because it will be sent as an SMS."
+### ৩.৩ নিয়মের পেছনের কারণ বলুন
+কারণ বুঝলে Claude নিয়ম আরও ভালো মানে।
+- ✅ "১৬০ অক্ষরের মধ্যে রাখো, কারণ এটা SMS হিসেবে যাবে।"
 
-### 3.4 Use structure (headings or XML-style tags) for long prompts
-When you paste several things, label them so Claude doesn't mix them up:
+### ৩.৪ লম্বা prompt-এ structure ব্যবহার করুন (heading বা XML-ধাঁচের tag)
+কয়েকটা জিনিস একসাথে paste করলে label দিন, যাতে Claude মিশিয়ে না ফেলে:
 
 ```text
 Compare the two proposals below for cost, timeline and risk.
@@ -68,11 +70,11 @@ Compare the two proposals below for cost, timeline and risk.
 Answer in a table, then give your recommendation in 3 sentences.
 ```
 
-### 3.5 Put long documents first, question last
-For long material, paste/attach the document first and ask the question at the end. Answers get noticeably better.
+### ৩.৫ লম্বা document আগে, প্রশ্ন শেষে
+লম্বা material হলে আগে document paste/attach করুন, প্রশ্নটা একদম শেষে করুন। উত্তর লক্ষণীয়ভাবে ভালো হয়।
 
-### 3.6 Show examples (few-shot)
-If you want a specific style, show 1–3 examples. Claude copies patterns very well.
+### ৩.৬ উদাহরণ দেখান (few-shot)
+নির্দিষ্ট একটা style চাইলে ১–৩টা উদাহরণ দেখান। Claude pattern খুব ভালো নকল করে।
 
 ```text
 Turn customer comments into tags. Examples:
@@ -83,79 +85,79 @@ Now tag these:
 2. "Can you add export to Excel?"
 ```
 
-### 3.7 Ask Claude to think it through or to plan first
-For hard problems: *"Before answering, list the assumptions you are making and the steps you'll follow."* Current models already think internally, but asking for a visible plan lets *you* catch a wrong assumption early.
+### ৩.৭ Claude-কে ভেবে দেখতে বা আগে পরিকল্পনা করতে বলুন
+কঠিন সমস্যায়: *"উত্তর দেওয়ার আগে তুমি কী কী ধরে নিচ্ছ আর কোন ধাপগুলো অনুসরণ করবে তার list দাও।"* বর্তমান model গুলো ভেতরে ভেতরে এমনিতেই ভাবে, কিন্তু দৃশ্যমান পরিকল্পনা চাইলে *আপনি* ভুল ধারণা আগেভাগে ধরতে পারবেন।
 
-### 3.8 Give Claude a role (sparingly)
-*"You are an experienced tax accountant in Bangladesh reviewing a freelancer's expenses."* A role sets vocabulary and depth. Context about the task matters more than the title, though.
+### ৩.৮ Claude-কে একটা ভূমিকা দিন (পরিমিতভাবে)
+*"You are an experienced tax accountant in Bangladesh reviewing a freelancer's expenses."* ভূমিকা শব্দভাণ্ডার আর গভীরতা ঠিক করে দেয়। তবে পদবির চেয়ে কাজের প্রেক্ষাপট বেশি গুরুত্বপূর্ণ।
 
-### 3.9 Ask for honesty about uncertainty
-*"If you're not sure about a fact, say so and tell me how I could verify it. Don't invent sources."* This reduces hallucinations a lot.
+### ৩.৯ অনিশ্চয়তা নিয়ে সৎ থাকতে বলুন
+*"কোনো তথ্যে নিশ্চিত না হলে সেটা বলো, আর কীভাবে যাচাই করতে পারি তা জানাও। কোনো source বানিয়ো না।"* এতে hallucination অনেক কমে।
 
-### 3.10 Iterate with targeted feedback
-Instead of "make it better", say exactly what to change:
-*"Good. Now: make the intro 2 sentences, replace the 3rd bullet with a cost estimate, and keep everything else unchanged."*
+### ৩.১০ নির্দিষ্ট feedback দিয়ে ধাপে ধাপে উন্নত করুন
+"আরও ভালো করো" না বলে ঠিক কী বদলাতে হবে বলুন:
+*"ভালো হয়েছে। এখন: ভূমিকা ২ বাক্যে আনো, ৩ নম্বর bullet-এর জায়গায় একটা খরচের হিসাব দাও, বাকি সব অপরিবর্তিত রাখো।"*
 
-## 4. Prompt patterns for everyday jobs
+## ৪. রোজকার কাজের prompt pattern
 
-| Job | Pattern |
+| কাজ | Pattern |
 |---|---|
-| **Learn something** | "Teach me X step by step. Start by asking what I already know. After each step, give me a tiny exercise and wait for my answer." |
-| **Decide** | "I'm choosing between A and B for <goal>. Ask me up to 5 questions first, then compare them on <criteria> and recommend one." |
-| **Write** | "Draft a <type> for <audience> about <topic>. Tone: <tone>. Length: <n>. Include <must-haves>." |
+| **কিছু শেখা** | "Teach me X step by step. Start by asking what I already know. After each step, give me a tiny exercise and wait for my answer." |
+| **সিদ্ধান্ত নেওয়া** | "I'm choosing between A and B for <goal>. Ask me up to 5 questions first, then compare them on <criteria> and recommend one." |
+| **লেখা** | "Draft a <type> for <audience> about <topic>. Tone: <tone>. Length: <n>. Include <must-haves>." |
 | **Review** | "Review this <document/code> as a strict <expert>. List problems by severity, quote the exact part, and suggest a fix for each." |
-| **Summarize** | "Summarize for <audience> in <n> bullets. Then list decisions, deadlines, owners and open questions." |
+| **Summary** | "Summarize for <audience> in <n> bullets. Then list decisions, deadlines, owners and open questions." |
 | **Brainstorm** | "Give me 20 ideas for <X>. Make 5 of them unusual. Then pick your top 3 and explain why." |
-| **Extract data** | "From the attached invoices, extract date, vendor, total, currency into a CSV table. If a field is missing, write N/A." |
-| **Role-play / rehearse** | "Play a tough hiring manager for a DevOps role. Interview me one question at a time, then score my answers." |
+| **Data বের করা** | "From the attached invoices, extract date, vendor, total, currency into a CSV table. If a field is missing, write N/A." |
+| **Role-play / মহড়া** | "Play a tough hiring manager for a DevOps role. Interview me one question at a time, then score my answers." |
 
-## 5. The interview trick (Claude asks *you*)
+## ৫. Interview কৌশল (Claude *আপনাকে* প্রশ্ন করে)
 
-When you don't know what to specify, flip it:
+কী কী নির্দিষ্ট করে বলতে হবে বুঝতে না পারলে, উল্টে দিন:
 
 ```text
 I want to <goal>. Before you do anything, ask me the questions you need
 answered to do this really well. Ask them all at once, numbered.
 ```
 
-Answer the questions in one message, and the result is usually excellent.
+এক message-এ প্রশ্নগুলোর উত্তর দিন; ফলাফল সাধারণত চমৎকার হয়।
 
-## 6. Meta-prompting: let Claude write the prompt
+## ৬. Meta-prompting: prompt-টাই Claude-কে দিয়ে লেখান
 
 ```text
 I want to use you every week to turn my raw meeting notes into a clean summary
 for my manager. Write me the best reusable prompt for that, with placeholders.
 ```
 
-Save the prompt it gives you. Later you'll turn prompts like this into **Project instructions** (Module 06) or a **Skill** (Module 07).
+যে prompt দেবে সেটা সংরক্ষণ করুন। পরে এ ধরনের prompt-কে **Project instruction** (Module 06) বা **Skill** (Module 07)-এ রূপান্তর করবেন।
 
-## 7. Common mistakes
+## ৭. সাধারণ ভুল
 
-| Mistake | Fix |
+| ভুল | সমাধান |
 |---|---|
-| One giant vague question | Break it into steps, or give the 6 ingredients |
-| Correcting with "no, wrong" again and again | Edit the original prompt with the missing info |
-| Pasting the same long document in every chat | Put it in a Project (Module 06) |
-| Accepting the first answer for important work | Ask "What could be wrong with this answer?" or verify |
-| Very long, ALL-CAPS, "YOU MUST" rules | Calm, clear instructions with reasons work better |
-| Never starting a new chat | New topic = new chat (cheaper, sharper answers) |
+| একটা বিশাল অস্পষ্ট প্রশ্ন | ধাপে ভাগ করুন, বা ৬টি উপাদান দিন |
+| বারবার "না, ভুল" বলে শোধরানো | হারানো তথ্যসহ মূল prompt edit করুন |
+| প্রতিটা chat-এ একই লম্বা document paste করা | Project-এ রাখুন (Module 06) |
+| জরুরি কাজে প্রথম উত্তরই মেনে নেওয়া | জিজ্ঞেস করুন "এই উত্তরে কী ভুল থাকতে পারে?" বা যাচাই করুন |
+| খুব লম্বা, ALL-CAPS, "YOU MUST" ধরনের নিয়ম | কারণসহ শান্ত, স্পষ্ট নির্দেশনা বেশি কাজ করে |
+| কখনো নতুন chat শুরু না করা | নতুন বিষয় = নতুন chat (সস্তা, ধারালো উত্তর) |
 
 ---
 
 ## 🛠 Hands-on
 
-1. Take a real task from your week. Write the "bad" one-line prompt and send it. Then write a version with all 6 ingredients in a **new chat**. Compare the answers.
-2. Use the **interview trick** for something you want to plan (a trip, a learning goal, a project).
-3. Do a **few-shot** exercise: give Claude 3 examples of how you like your to-do items written, then give it 10 messy notes to convert.
-4. Use **meta-prompting** to create one reusable prompt you'll use weekly. Save it in your notebook.
-5. Ask Claude about a topic you know, adding *"If unsure, say so."* Check if it flags uncertainty correctly.
+1. এই সপ্তাহের একটা আসল কাজ নিন। "খারাপ" এক লাইনের prompt লিখে পাঠান। তারপর **নতুন chat-এ** ৬টি উপাদানসহ একটা version লিখুন। উত্তর দুটো তুলনা করুন।
+2. পরিকল্পনা করতে চান এমন কিছুতে (ভ্রমণ, শেখার লক্ষ্য, project) **interview কৌশল** ব্যবহার করুন।
+3. একটা **few-shot** অনুশীলন করুন: আপনি to-do item কীভাবে লেখা পছন্দ করেন তার ৩টা উদাহরণ দিন, তারপর ১০টা এলোমেলো note রূপান্তর করতে দিন।
+4. **Meta-prompting** দিয়ে প্রতি সপ্তাহে ব্যবহার করবেন এমন একটা reusable prompt বানান। Notebook-এ লিখে রাখুন।
+5. আপনি জানেন এমন বিষয়ে প্রশ্ন করুন, সাথে যোগ করুন *"নিশ্চিত না হলে বলো।"* Claude অনিশ্চয়তা ঠিকভাবে জানায় কিনা দেখুন।
 
 ## ✅ Checkpoint
 
-- [ ] I can list the 6 ingredients from memory.
-- [ ] I know how to use tags/headings to separate pasted materials.
-- [ ] I've used the interview trick and meta-prompting at least once.
-- [ ] I edit my prompt instead of arguing with the answer.
-- [ ] I have at least 3 saved prompts that work well for me.
+- [ ] মুখস্থ থেকে ৬টি উপাদান বলতে পারি।
+- [ ] Paste করা material আলাদা করতে tag/heading কীভাবে ব্যবহার করতে হয় জানি।
+- [ ] অন্তত একবার interview কৌশল আর meta-prompting ব্যবহার করেছি।
+- [ ] উত্তরের সাথে তর্ক না করে prompt edit করি।
+- [ ] আমার কাছে অন্তত ৩টা সংরক্ষিত prompt আছে যেগুলো ভালো কাজ করে।
 
-**Next:** [Module 04: Tokens, usage limits and saving techniques](04-tokens-and-cost-saving.md)
+**পরবর্তী:** [Module 04: Token, usage limit আর সাশ্রয়ের কৌশল](04-tokens-and-cost-saving.md)

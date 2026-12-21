@@ -1,47 +1,47 @@
 # Module 07: Skills
 
-> **Why this matters:** A Skill lets you teach Claude a procedure *once* (how you write reports, how your team reviews code, how to build your brand's slides) and have it applied automatically, in claude.ai, the desktop app, Cowork, Claude Code and the API.
+> **কেন এটা জরুরি:** একটা Skill দিয়ে আপনি Claude-কে একটা procedure *একবার* শেখান (আপনি কীভাবে report লেখেন, আপনার team কীভাবে code review করে, আপনার brand-এর slide কীভাবে বানায়), আর সেটা স্বয়ংক্রিয়ভাবে প্রয়োগ হয়: claude.ai, desktop app, Cowork, Claude Code আর API-তে।
 
-**Time:** 1.5 hours · **Level:** Power user → Builder · **Plans:** available on all plans (code execution must be enabled)
+**সময়:** ১.৫ ঘণ্টা · **Level:** Power user → Builder · **Plan:** সব plan-এ পাওয়া যায় (code execution চালু থাকতে হবে)
 
 ---
 
-## 1. What is a Skill? (the simple version)
+## ১. Skill কী? (সহজ ভাষায়)
 
-A **Skill** is a folder containing an instruction file (`SKILL.md`) and, optionally, helper files: templates, reference docs, examples and scripts.
+একটা **Skill** হলো এমন একটা folder, যাতে একটা instruction file (`SKILL.md`) থাকে, আর ঐচ্ছিকভাবে সহায়ক file: template, reference doc, উদাহরণ আর script।
 
-Think of it like a **recipe card** in a kitchen drawer:
+এটাকে রান্নাঘরের ড্রয়ারে রাখা **রেসিপি কার্ডের** মতো ভাবুন:
 
-- Claude sees only the **card titles and one-line descriptions** of all skills (very cheap in tokens).
-- When your request matches a description, Claude **opens that card** and follows it.
-- If the recipe mentions "see sauces.md" or "run scale.py", Claude opens those files **only when needed**.
+- Claude সব skill-এর শুধু **কার্ডের শিরোনাম আর এক লাইনের বর্ণনা** দেখে (token-এ খুবই সস্তা)।
+- আপনার অনুরোধ কোনো বর্ণনার সাথে মিলে গেলে Claude **ওই কার্ডটা খোলে** আর অনুসরণ করে।
+- রেসিপিতে যদি লেখা থাকে "sauces.md দেখো" বা "scale.py চালাও", Claude সেই file গুলো **শুধু দরকার হলেই** খোলে।
 
-This "load only what's needed" design (called *progressive disclosure*) means you can install many skills without filling Claude's context.
+"শুধু দরকারিটা load করা"র এই design-কে বলে *progressive disclosure*। এর মানে, Claude-এর context না ভরিয়েই অনেক skill install করে রাখতে পারেন।
 
 ```
 my-skill/
-├── SKILL.md          ← required: name + description + instructions
-├── reference.md      ← optional: details loaded only when needed
+├── SKILL.md          ← বাধ্যতামূলক: name + description + instructions
+├── reference.md      ← ঐচ্ছিক: বিস্তারিত, শুধু দরকার হলে load হয়
 ├── templates/
-│   └── report.docx   ← optional: files Claude can use
+│   └── report.docx   ← ঐচ্ছিক: Claude ব্যবহার করতে পারে এমন file
 └── scripts/
-    └── check.py      ← optional: code Claude can run
+    └── check.py      ← ঐচ্ছিক: Claude চালাতে পারে এমন code
 ```
 
-## 2. Built-in skills you already have
+## ২. আপনার কাছে আগে থেকেই থাকা built-in skill
 
-Anthropic ships skills that power file creation: **Word (docx), Excel (xlsx), PowerPoint (pptx), PDF**. When you ask for a spreadsheet, Claude loads the Excel skill automatically. You can see and toggle skills in **Settings → Capabilities / Skills** (or *Customize → Skills*).
+Anthropic কিছু skill দিয়ে দেয় যা file তৈরির কাজ চালায়: **Word (docx), Excel (xlsx), PowerPoint (pptx), PDF**। আপনি spreadsheet চাইলে Claude স্বয়ংক্রিয়ভাবে Excel skill load করে। **Settings → Capabilities / Skills** (বা *Customize → Skills*)-এ skill দেখতে ও চালু/বন্ধ করতে পারবেন।
 
-## 3. Skills vs Projects vs Prompts
+## ৩. Skills বনাম Projects বনাম Prompts
 
 | | Prompt | Project | Skill |
 |---|---|---|---|
-| Lives in | One message | One workspace | Your account (any chat), Claude Code, API |
-| Best for | One-off request | A subject with files | A repeatable **how-to** |
-| Can include code/templates | No | Files only | Yes, scripts and templates |
-| Loaded | Always (you typed it) | Always in that project | Only when relevant |
+| কোথায় থাকে | একটা message-এ | একটা workspace-এ | আপনার account-এ (যেকোনো chat), Claude Code, API |
+| কীসের জন্য সেরা | একবারের অনুরোধ | File সহ একটা বিষয় | একটা পুনরাবৃত্ত **how-to** |
+| Code/template রাখা যায় | না | শুধু file | হ্যাঁ, script আর template |
+| কখন load হয় | সবসময় (আপনি লিখেছেন) | ওই project-এ সবসময় | শুধু প্রাসঙ্গিক হলে |
 
-## 4. Anatomy of SKILL.md
+## ৪. SKILL.md-এর গঠন
 
 ```markdown
 ---
@@ -67,51 +67,53 @@ description: Turns raw meeting notes or transcripts into a standard summary with
 See `example-output.md` in this folder for a perfect example.
 ```
 
-**The frontmatter (between the `---` lines)**
+💡 Skill-এর ভেতরের instruction বাংলায়ও লিখতে পারেন। তবে `description` ইংরেজি আর বাংলা দুই ভাষার keyword মিশিয়ে লিখলে ভালো, কারণ ব্যবহারকারী যেকোনো ভাষায় অনুরোধ করতে পারেন (যেমন "summarize meeting / মিটিং-এর সারাংশ")।
 
-| Field | Required | Rule |
+**Frontmatter (`---` লাইন দুটোর মাঝের অংশ)**
+
+| Field | বাধ্যতামূলক? | নিয়ম |
 |---|---|---|
-| `name` | Yes | lowercase, hyphens, max 64 characters; should match the folder name |
-| `description` | Yes | max 1,024 characters. **The most important line:** say *what it does* and *when to use it*. Claude decides to load the skill based on this. |
-| `dependencies` | Optional | e.g. `python>=3.8, pandas>=1.5` |
+| `name` | হ্যাঁ | ছোট হাতের অক্ষর, hyphen, সর্বোচ্চ ৬৪ অক্ষর; folder-এর নামের সাথে মিল থাকা উচিত |
+| `description` | হ্যাঁ | সর্বোচ্চ ১,০২৪ অক্ষর। **সবচেয়ে গুরুত্বপূর্ণ লাইন:** বলুন এটা *কী করে* আর *কখন ব্যবহার করতে হবে*। Claude এর ভিত্তিতেই skill load করার সিদ্ধান্ত নেয়। |
+| `dependencies` | ঐচ্ছিক | যেমন `python>=3.8, pandas>=1.5` |
 
-💡 **Writing a good description:** include the words users will actually say ("summarize a meeting", "transcript", "minutes"). A vague description = a skill that never triggers.
+💡 **ভালো description লেখা:** ব্যবহারকারী আসলে যে শব্দগুলো বলবেন সেগুলো রাখুন ("summarize a meeting", "transcript", "minutes")। অস্পষ্ট description = এমন skill যা কখনো চালু হয় না।
 
-## 5. Create and upload a skill in claude.ai (step by step)
+## ৫. claude.ai-তে skill তৈরি ও upload (ধাপে ধাপে)
 
-1. Make sure **Code execution and file creation** is ON (Settings → Capabilities).
-2. On your computer create a folder named exactly like the skill: `meeting-notes-summary/`.
-3. Inside, create `SKILL.md` with the content above (any text editor: Notepad, VS Code, gedit).
-4. (Optional) add `example-output.md`.
-5. **Zip the folder** so the folder itself is inside the zip:
-   - 🪟 Windows: right-click the folder → *Send to → Compressed (zipped) folder* (or *Compress to ZIP file* on Windows 11).
+1. **Code execution and file creation** চালু আছে কিনা নিশ্চিত করুন (Settings → Capabilities)।
+2. কম্পিউটারে skill-এর নামের সাথে হুবহু মিলিয়ে একটা folder বানান: `meeting-notes-summary/`।
+3. ভেতরে উপরের content দিয়ে `SKILL.md` তৈরি করুন (যেকোনো text editor: Notepad, VS Code, gedit)।
+4. (ঐচ্ছিক) `example-output.md` যোগ করুন।
+5. **Folder-টা zip করুন** যাতে folder নিজেই zip-এর ভেতরে থাকে:
+   - 🪟 Windows: folder-এ right-click → *Send to → Compressed (zipped) folder* (Windows 11-এ *Compress to ZIP file*)।
    - 🐧 Linux: `zip -r meeting-notes-summary.zip meeting-notes-summary/`
    ```
    ✅ meeting-notes-summary.zip
         └── meeting-notes-summary/
               └── SKILL.md
    ❌ meeting-notes-summary.zip
-        └── SKILL.md            (files directly at the root: wrong)
+        └── SKILL.md            (file সরাসরি root-এ: ভুল)
    ```
-6. Go to **Settings → Capabilities → Skills** (or claude.ai *Customize → Skills*) → **Add / Upload skill** → choose the zip.
-7. Make sure the skill is **enabled** (toggle on).
-8. Test: start a new chat, paste some messy meeting notes and say "summarize this meeting". Watch for Claude mentioning it's using the skill.
+6. **Settings → Capabilities → Skills** (বা claude.ai *Customize → Skills*)-এ যান → **Add / Upload skill** → zip বাছুন।
+7. Skill **চালু** আছে কিনা নিশ্চিত করুন (toggle on)।
+8. পরীক্ষা: নতুন chat শুরু করুন, এলোমেলো কিছু meeting note paste করে বলুন "summarize this meeting"। Claude skill ব্যবহার করছে বলে উল্লেখ করে কিনা খেয়াল করুন।
 
-💡 **Shortcut:** ask Claude to build it for you: *"Help me create a skill that does X. Interview me, then give me the SKILL.md and package it as a zip."* There is also a built-in **skill-creator** skill that guides you.
+💡 **Shortcut:** Claude-কে দিয়েই বানিয়ে নিন: *"Help me create a skill that does X. Interview me, then give me the SKILL.md and package it as a zip."* একটা built-in **skill-creator** skill-ও আছে যা ধাপে ধাপে দেখায়।
 
-## 6. Skills in Claude Code (on your computer)
+## ৬. Claude Code-এ Skills (আপনার কম্পিউটারে)
 
-Claude Code reads skills from folders on disk, no zip needed:
+Claude Code disk-এর folder থেকে skill পড়ে, zip লাগে না:
 
-| Location | Scope |
+| অবস্থান | পরিধি |
 |---|---|
-| `~/.claude/skills/<name>/SKILL.md` | Personal: all your projects |
-| `<your-repo>/.claude/skills/<name>/SKILL.md` | Project: shared with your team via git |
+| `~/.claude/skills/<name>/SKILL.md` | ব্যক্তিগত: আপনার সব project |
+| `<your-repo>/.claude/skills/<name>/SKILL.md` | Project: git দিয়ে team-এর সাথে share হয় |
 
 🐧 Linux / macOS:
 ```bash
 mkdir -p ~/.claude/skills/meeting-notes-summary
-nano ~/.claude/skills/meeting-notes-summary/SKILL.md     # paste content, save
+nano ~/.claude/skills/meeting-notes-summary/SKILL.md     # content paste করে save করুন
 ```
 
 🪟 Windows (PowerShell):
@@ -120,11 +122,11 @@ New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills\meeting-not
 notepad "$env:USERPROFILE\.claude\skills\meeting-notes-summary\SKILL.md"
 ```
 
-Start `claude` and either describe the task (Claude loads the skill automatically) or call it directly as a slash command: `/meeting-notes-summary`.
+`claude` চালু করুন, তারপর কাজটা বর্ণনা করুন (Claude নিজেই skill load করবে) অথবা slash command হিসেবে সরাসরি ডাকুন: `/meeting-notes-summary`।
 
-## 7. A skill with a script (intermediate)
+## ৭. Script সহ একটা skill (মধ্যম স্তর)
 
-Skills can include code that Claude runs, which is great for exact, repeatable steps.
+Skill-এ এমন code রাখা যায় যা Claude চালায়; নিখুঁত, পুনরাবৃত্ত ধাপের জন্য দারুণ।
 
 ```
 csv-quality-check/
@@ -170,39 +172,39 @@ print(json.dumps({"rows": len(rows), "empty_by_column": empty,
                   "duplicate_rows": dupes, "invalid_emails": bad_emails[:50]}, indent=2))
 ```
 
-## 8. Best practices (from experience)
+## ৮. সেরা অভ্যাস (অভিজ্ঞতা থেকে)
 
-1. **One skill = one job.** "Write release notes" is good; "do all my writing" is not.
-2. **Description first.** Spend the most time on it. Test with 5 different phrasings.
-3. **Keep SKILL.md short** (ideally under ~500 lines); move details into reference files and tell Claude when to read them.
-4. **Give examples** of perfect output.
-5. **Prefer scripts for exact steps** (calculations, validations, file conversions).
-6. **Version your skills in git** (a `skills/` folder in a repo) so you can track changes and share with your team.
-7. **Security:** only install skills from sources you trust. A skill can contain code and instructions; read it before installing.
-8. **Iterate:** after a few uses, ask Claude *"What in this skill was unclear or slowed you down?"* and improve it.
+1. **এক skill = এক কাজ।** "Release notes লেখো" ভালো; "আমার সব লেখালেখি করো" নয়।
+2. **আগে description।** এতেই সবচেয়ে বেশি সময় দিন। ৫ রকম ভাষায় অনুরোধ করে পরীক্ষা করুন।
+3. **SKILL.md ছোট রাখুন** (আদর্শভাবে ~৫০০ লাইনের কম); বিস্তারিত reference file-এ সরান আর Claude-কে বলে দিন কখন পড়তে হবে।
+4. **নিখুঁত output-এর উদাহরণ দিন।**
+5. **নিখুঁত ধাপের জন্য script ব্যবহার করুন** (হিসাব, যাচাই, file রূপান্তর)।
+6. **Skill গুলো git-এ version করুন** (repo-তে একটা `skills/` folder), যাতে পরিবর্তন ট্র্যাক আর team-এর সাথে share করা যায়।
+7. **নিরাপত্তা:** শুধু বিশ্বস্ত উৎসের skill install করুন। Skill-এ code আর instruction থাকতে পারে; install করার আগে পড়ে নিন।
+8. **ধাপে ধাপে উন্নত করুন:** কয়েকবার ব্যবহারের পর জিজ্ঞেস করুন *"এই skill-এর কোন অংশ অস্পষ্ট ছিল বা তোমাকে ধীর করেছে?"* আর উন্নত করুন।
 
-## 9. Sharing skills with a team
+## ৯. Team-এর সাথে skill share করা
 
-- **Team/Enterprise:** admins can provision skills for the whole organization.
-- **Claude Code:** commit `.claude/skills/` to your repo, or distribute skills in a **plugin** (Module 11).
-- **API:** upload skills via the Skills API and attach them to requests (Module 14).
+- **Team/Enterprise:** admin পুরো প্রতিষ্ঠানের জন্য skill provision করতে পারেন।
+- **Claude Code:** `.claude/skills/` আপনার repo-তে commit করুন, বা **plugin**-এ skill বিতরণ করুন (Module 11)।
+- **API:** Skills API দিয়ে skill upload করে request-এ যুক্ত করুন (Module 14)।
 
 ---
 
 ## 🛠 Hands-on
 
-1. Ask Claude to interview you and design a skill for a task you repeat weekly.
-2. Build the folder, write `SKILL.md`, zip it correctly and upload it to claude.ai.
-3. Test it with 3 different phrasings. If it doesn't trigger, improve the description.
-4. Install the same skill in Claude Code (after Module 10) under `~/.claude/skills/` and run it with `/skill-name`.
-5. Add a small script to a skill (copy the CSV checker) and test it on a real CSV.
+1. প্রতি সপ্তাহে করেন এমন একটা কাজের জন্য Claude-কে দিয়ে interview নিয়ে একটা skill design করান।
+2. Folder বানান, `SKILL.md` লিখুন, ঠিকভাবে zip করে claude.ai-তে upload করুন।
+3. ৩ রকম ভাষায় (একটা বাংলায়) অনুরোধ করে পরীক্ষা করুন। চালু না হলে description উন্নত করুন।
+4. একই skill Claude Code-এ (Module 10-এর পর) `~/.claude/skills/`-এর নিচে install করে `/skill-name` দিয়ে চালান।
+5. একটা skill-এ ছোট একটা script যোগ করুন (CSV checker-টা copy করুন) আর একটা আসল CSV-তে পরীক্ষা করুন।
 
 ## ✅ Checkpoint
 
-- [ ] I can explain progressive disclosure in one sentence.
-- [ ] I can write valid frontmatter with a strong description.
-- [ ] I uploaded a working skill to claude.ai.
-- [ ] I know where personal and project skills live for Claude Code.
-- [ ] I know when to use a skill instead of a project.
+- [ ] এক বাক্যে progressive disclosure ব্যাখ্যা করতে পারি।
+- [ ] শক্তিশালী description সহ সঠিক frontmatter লিখতে পারি।
+- [ ] claude.ai-তে একটা কাজের skill upload করেছি।
+- [ ] Claude Code-এর জন্য ব্যক্তিগত আর project skill কোথায় থাকে জানি।
+- [ ] কখন project-এর বদলে skill ব্যবহার করতে হয় জানি।
 
-**Next:** [Module 08: Desktop and mobile apps in depth](08-desktop-and-mobile.md)
+**পরবর্তী:** [Module 08: Desktop আর mobile app বিস্তারিত](08-desktop-and-mobile.md)
