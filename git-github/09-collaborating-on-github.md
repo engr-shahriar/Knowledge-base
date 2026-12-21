@@ -1,122 +1,122 @@
-# Module 09: Collaborating on GitHub (Pull Requests, Forks, Issues, Reviews)
+# Module 09: GitHub-এ একসাথে কাজ (Pull Request, Fork, Issue, Review)
 
-[⬅ Previous: Branching & Merging](08-branching-and-merging.md) | [Course home](README.md) | [Next: Undoing Things Safely ➡](10-undoing-changes.md)
+[⬅ পূর্ববর্তী: Branching ও Merging](08-branching-and-merging.md) | [Course home](README.md) | [পরবর্তী: নিরাপদে Undo করা ➡](10-undoing-changes.md)
 
-**Level:** Intermediate · **Time:** 1.5 hours · **Hands-on:** yes
+**Level:** Intermediate · **সময়:** ১.৫ ঘণ্টা · **Hands-on:** হ্যাঁ
 
 ---
 
-## 9.1 The tour of a GitHub repository page
+## 9.1 একটি GitHub repository page ঘুরে দেখা
 
-| Tab | What's there |
+| Tab | সেখানে যা আছে |
 |---|---|
-| **Code** | Files, branches, the README, the green **Code** button (clone URLs) |
-| **Issues** | Bug reports, feature requests, to-do items |
-| **Pull requests** | Proposed changes waiting for review and merge |
-| **Actions** | CI/CD workflow runs (Module 14) |
-| **Projects** | Kanban boards and tables for planning |
-| **Wiki** | Optional long-form docs |
-| **Security** | Dependabot alerts, secret scanning, code scanning |
-| **Insights** | Contributors, traffic, commit activity |
-| **Settings** | (Admins) collaborators, branches, rules, secrets, webhooks |
+| **Code** | File, branch, README, সবুজ **Code** button (clone URL) |
+| **Issues** | Bug report, feature request, করণীয় কাজ |
+| **Pull requests** | Review ও merge-এর অপেক্ষায় থাকা প্রস্তাবিত পরিবর্তন |
+| **Actions** | CI/CD workflow run (Module 14) |
+| **Projects** | পরিকল্পনার জন্য Kanban board ও table |
+| **Wiki** | ঐচ্ছিক বিস্তারিত documentation |
+| **Security** | Dependabot alert, secret scanning, code scanning |
+| **Insights** | Contributor, traffic, commit activity |
+| **Settings** | (Admin) collaborator, branch, rule, secret, webhook |
 
-💡 Press **`.`** (full stop) on any repo page to open it in **github.dev**, a VS Code editor in your browser. Press **`t`** to search files.
+💡 যেকোনো repo page-এ **`.`** (দাঁড়ি/full stop) চাপলে এটি **github.dev**-এ খোলে, browser-এ একটি VS Code editor। File খুঁজতে **`t`** চাপুন।
 
 ---
 
-## 9.2 Two ways to collaborate
+## 9.2 একসাথে কাজের দুটি উপায়
 
-| Model | Who | How |
+| Model | কারা | কীভাবে |
 |---|---|---|
-| **Shared repository** | Teams and companies | Everyone is a collaborator, pushes **branches** to the same repo, opens PRs |
-| **Fork & pull** | Open source, outsiders | You can't push to their repo, so you **fork** (copy) it to your account, push there, then open a PR back |
+| **Shared repository** | Team ও company | সবাই collaborator, একই repo-তে **branch** push করে, PR খোলে |
+| **Fork & pull** | Open source, বাইরের মানুষ | তাদের repo-তে push করতে পারেন না, তাই নিজের account-এ **fork** (copy) করেন, সেখানে push করেন, তারপর PR খোলেন |
 
-### Add collaborators (shared model)
+### Collaborator যোগ করা (shared model)
 
-Repo → **Settings → Collaborators** (personal repos) or **Collaborators and teams** (organisation repos) → **Add people**. They get an email invitation.
+Repo → **Settings → Collaborators** (personal repo) বা **Collaborators and teams** (organisation repo) → **Add people**। তারা একটি email invitation পাবে।
 
 ---
 
-## 9.3 Pull Requests (PRs): the heart of GitHub
+## 9.3 Pull Request (PR): GitHub-এর হৃদয়
 
-A **pull request** says: *"I've made changes on branch X. Please review them and merge them into main."* It shows the diff, lets people comment line by line, runs automated checks, and records the discussion forever.
+একটি **pull request** বলে: *"আমি branch X-এ পরিবর্তন করেছি। অনুগ্রহ করে review করে main-এ merge করুন।"* এটি diff দেখায়, মানুষকে লাইন ধরে comment করতে দেয়, automated check চালায়, এবং আলোচনাটি চিরকাল রেকর্ড রাখে।
 
-### Full PR workflow (shared repo)
+### পূর্ণ PR workflow (shared repo)
 
 ```bash
-# 1. Start fresh
+# 1. নতুন করে শুরু
 git switch main
 git pull
 
 # 2. Branch
 git switch -c feature/add-contact-page
 
-# 3. Work and commit
+# 3. কাজ ও commit
 echo "Contact: hello@example.com" > contact.md
 git add contact.md
 git commit -m "Add contact page"
 
-# 4. Push the branch
+# 4. Branch push
 git push -u origin feature/add-contact-page
 ```
 
-Git prints a link: `Create a pull request for 'feature/add-contact-page' on GitHub by visiting: https://github.com/...`
+Git একটি link দেখায়: `Create a pull request for 'feature/add-contact-page' on GitHub by visiting: https://github.com/...`
 
 ```bash
-# 5a. Open the PR from the terminal
+# 5a. Terminal থেকে PR খুলুন
 gh pr create --title "Add contact page" --body "Adds a contact page with support email." --base main
 
-# 5b. ...or open the link / click the yellow "Compare & pull request" banner on GitHub
+# 5b. ...অথবা link খুলুন / GitHub-এ হলুদ "Compare & pull request" banner-এ click করুন
 ```
 
-### Writing a good PR
+### একটি ভালো PR লেখা
 
-- **Title:** what it does, like a commit summary.
-- **Description:** *why* it's needed, *what* changed, *how to test*, screenshots for UI changes.
-- **Link issues:** write `Closes #12` or `Fixes #12` and the issue closes automatically when the PR merges.
-- **Keep it small.** Under ~400 changed lines gets real review. 3,000 lines gets "LGTM" without reading.
-- Use **Draft PR** (`gh pr create --draft`) to share early work that isn't ready.
+- **Title:** কী করে, commit summary-র মতো।
+- **Description:** *কেন* দরকার, *কী* বদলেছে, *কীভাবে test* করবেন, UI পরিবর্তনের screenshot।
+- **Issue link করুন:** `Closes #12` বা `Fixes #12` লিখলে PR merge হলে issue স্বয়ংক্রিয়ভাবে বন্ধ হয়।
+- **ছোট রাখুন।** ~৪০০ লাইনের কম পরিবর্তনে আসল review হয়। ৩,০০০ লাইনে না পড়েই "LGTM" আসে।
+- এখনো তৈরি নয় এমন কাজ আগেভাগে share করতে **Draft PR** (`gh pr create --draft`) ব্যবহার করুন।
 
-### Reviewing a PR
+### একটি PR review করা
 
-On the PR → **Files changed** tab:
+PR → **Files changed** tab-এ:
 
-- Click the **+** next to a line to comment.
-- Use **"Add a suggestion"** (±icon) to propose an exact code change the author can apply with one click.
-- Finish with **Review changes** → **Comment**, **Approve** or **Request changes**.
+- কোনো লাইনের পাশে **+** click করে comment করুন।
+- **"Add a suggestion"** (± icon) দিয়ে নির্দিষ্ট code পরিবর্তন প্রস্তাব করুন যা author এক click-এ apply করতে পারেন।
+- শেষে **Review changes** → **Comment**, **Approve** বা **Request changes**।
 
-From the CLI:
+CLI থেকে:
 
 ```bash
-gh pr list                     # open PRs
-gh pr checkout 42              # check out PR #42 locally to test it
+gh pr list                     # খোলা PR
+gh pr checkout 42              # test করতে PR #42 local-এ checkout
 gh pr diff 42
 gh pr review 42 --approve
 gh pr review 42 --request-changes --body "Please add tests"
 ```
 
-### Updating a PR after feedback
+### Feedback-এর পর PR update করা
 
-Just commit and push to the **same branch**. The PR updates automatically:
+শুধু **একই branch-এ** commit করে push করুন। PR স্বয়ংক্রিয়ভাবে update হয়:
 
 ```bash
 git commit -am "Address review: validate email format"
 git push
 ```
 
-### Merging a PR: the three buttons
+### একটি PR merge করা: তিনটি button
 
-| Button | Result | When to use |
+| Button | ফলাফল | কখন ব্যবহার |
 |---|---|---|
-| **Create a merge commit** | All commits + a merge commit | You want full history of every commit |
-| **Squash and merge** | All PR commits become **one** commit on main | Most popular; keeps main clean |
-| **Rebase and merge** | PR commits replayed onto main, no merge commit | Linear history with individual commits |
+| **Create a merge commit** | সব commit + একটি merge commit | প্রতিটি commit-এর পূর্ণ history চাইলে |
+| **Squash and merge** | PR-এর সব commit main-এ **একটি** commit হয় | সবচেয়ে জনপ্রিয়; main পরিষ্কার রাখে |
+| **Rebase and merge** | PR commit গুলো main-এর উপর বসানো, merge commit ছাড়া | আলাদা commit সহ সরলরেখার history |
 
 ```bash
 gh pr merge 42 --squash --delete-branch
 ```
 
-After merging, clean up locally:
+Merge-এর পর local-এ গুছিয়ে নিন:
 
 ```bash
 git switch main
@@ -126,56 +126,56 @@ git branch -d feature/add-contact-page
 
 ---
 
-## 9.4 Fork & Pull workflow (contributing to someone else's project)
+## 9.4 Fork & Pull workflow (অন্যের project-এ contribute করা)
 
 ```bash
-# 1. Fork on GitHub (Fork button, top right) or:
+# 1. GitHub-এ Fork করুন (উপরে ডানে Fork button) অথবা:
 gh repo fork <owner>/<repo> --clone
 cd <repo>
 
-# If you forked on the website, clone YOUR fork:
+# Website-এ fork করে থাকলে, আপনার fork clone করুন:
 git clone git@github.com:<you>/<repo>.git
 cd <repo>
 
-# 2. Add the original as "upstream"
+# 2. মূলটি "upstream" হিসেবে যোগ করুন
 git remote add upstream https://github.com/<owner>/<repo>.git
 git remote -v
-#   origin    → your fork (you can push)
-#   upstream  → original (read-only for you)
+#   origin    → আপনার fork (push করতে পারেন)
+#   upstream  → মূল (আপনার জন্য read-only)
 
-# 3. Branch, work, commit, push to YOUR fork
+# 3. Branch, কাজ, commit, আপনার fork-এ push
 git switch -c fix/typo-in-docs
 # ...edit...
 git commit -am "Fix typo in installation docs"
 git push -u origin fix/typo-in-docs
 
-# 4. Open PR from your fork's branch to upstream main
+# 4. আপনার fork-এর branch থেকে upstream main-এ PR খুলুন
 gh pr create --repo <owner>/<repo>
 ```
 
-### Keep your fork up to date
+### আপনার fork up to date রাখা
 
 ```bash
 git switch main
 git fetch upstream
-git rebase upstream/main        # or: git merge upstream/main
+git rebase upstream/main        # অথবা: git merge upstream/main
 git push origin main
 ```
 
-Or click **Sync fork** on your fork's GitHub page, or `gh repo sync`.
+অথবা আপনার fork-এর GitHub page-এ **Sync fork** click করুন, বা `gh repo sync`।
 
-💡 Before contributing to open source, read the project's `CONTRIBUTING.md` and `CODE_OF_CONDUCT.md`. Look for issues labelled **good first issue**.
+💡 Open source-এ contribute করার আগে project-এর `CONTRIBUTING.md` ও `CODE_OF_CONDUCT.md` পড়ুন। **good first issue** label দেওয়া issue খুঁজুন।
 
 ---
 
-## 9.5 Issues
+## 9.5 Issue
 
-Issues track bugs, ideas and tasks.
+Issue দিয়ে bug, idea ও task track করা হয়।
 
-- Use **labels** (`bug`, `enhancement`, `documentation`), **assignees**, and **milestones**.
-- Reference issues anywhere with `#123`; reference commits by hash; mention people with `@username`.
-- Closing keywords in a PR description or commit message: `close`, `closes`, `closed`, `fix`, `fixes`, `fixed`, `resolve`, `resolves`, `resolved` + `#number`.
-- **Issue templates** (`.github/ISSUE_TEMPLATE/`) give reporters a form to fill in.
+- **Label** (`bug`, `enhancement`, `documentation`), **assignee** ও **milestone** ব্যবহার করুন।
+- যেকোনো জায়গায় `#123` দিয়ে issue উল্লেখ করুন; hash দিয়ে commit উল্লেখ করুন; `@username` দিয়ে মানুষকে mention করুন।
+- PR description বা commit message-এ বন্ধ করার keyword: `close`, `closes`, `closed`, `fix`, `fixes`, `fixed`, `resolve`, `resolves`, `resolved` + `#number`।
+- **Issue template** (`.github/ISSUE_TEMPLATE/`) reporter-দের পূরণ করার জন্য একটি form দেয়।
 
 ```bash
 gh issue create --title "Login button broken on mobile" --label bug
@@ -185,24 +185,24 @@ gh issue close 12
 
 ---
 
-## 9.6 Protecting the main branch (team settings)
+## 9.6 Main branch রক্ষা করা (team setting)
 
-Stop anyone (including you at 2 a.m.) from pushing broken code straight to `main`:
+যে কাউকে (রাত ২টার আপনাকেও) সরাসরি `main`-এ ভাঙা code push করা থেকে আটকান:
 
-Repo → **Settings → Rules → Rulesets → New branch ruleset** (or the older **Settings → Branches → Branch protection rules**). Target `main` and enable:
+Repo → **Settings → Rules → Rulesets → New branch ruleset** (বা পুরনো **Settings → Branches → Branch protection rules**)। `main` target করে চালু করুন:
 
-- ✅ **Require a pull request before merging** (with 1+ approvals)
-- ✅ **Require status checks to pass** (your CI tests from Module 14)
+- ✅ **Require a pull request before merging** (১+ approval সহ)
+- ✅ **Require status checks to pass** (Module 14-এর আপনার CI test)
 - ✅ **Require conversation resolution before merging**
 - ✅ **Block force pushes**
 - ✅ **Restrict deletions**
-- Optional: **Require linear history**, **Require signed commits**
+- ঐচ্ছিক: **Require linear history**, **Require signed commits**
 
-💡 On a **free personal account**, rulesets and branch protection are enforced on **public** repos. For **private** repos they need a paid plan (Pro, Team or Enterprise). If you're practising on a private repo, make a public test repo for this step.
+💡 **Free personal account**-এ ruleset ও branch protection **public** repo-তে কার্যকর হয়। **Private** repo-র জন্য paid plan (Pro, Team বা Enterprise) লাগে। Private repo-তে অনুশীলন করলে এই ধাপের জন্য একটি public test repo তৈরি করুন।
 
-### CODEOWNERS: automatic reviewers
+### CODEOWNERS: স্বয়ংক্রিয় reviewer
 
-Create `.github/CODEOWNERS`:
+`.github/CODEOWNERS` তৈরি করুন:
 
 ```
 # Everything: platform team reviews
@@ -215,11 +215,11 @@ Create `.github/CODEOWNERS`:
 /.github/workflows/   @devops-lead
 ```
 
-With "Require review from Code Owners" enabled, PRs touching those paths need their approval.
+"Require review from Code Owners" চালু থাকলে ওই path-এ হাত দেওয়া PR-এ তাদের approval লাগবে।
 
 ### PR template
 
-`.github/pull_request_template.md` pre-fills every new PR:
+`.github/pull_request_template.md` প্রতিটি নতুন PR আগে থেকে পূরণ করে দেয়:
 
 ```markdown
 ## What
@@ -232,38 +232,38 @@ With "Require review from Code Owners" enabled, PRs touching those paths need th
 
 ---
 
-## 9.7 Other GitHub features worth knowing
+## 9.7 জানার মতো অন্যান্য GitHub feature
 
-| Feature | Use |
+| Feature | ব্যবহার |
 |---|---|
-| **Releases** | Package a tagged version with notes and downloadable files (`gh release create v1.0.0`) |
-| **GitHub Pages** | Free static website hosting from a repo (Settings → Pages) |
-| **Discussions** | Forum-style Q&A for a project |
-| **Projects** | Kanban/table planning linked to issues and PRs |
-| **Dependabot** | Automatic PRs to update vulnerable dependencies (Settings → Code security) |
-| **Codespaces** | A full cloud dev environment in the browser |
-| **Templates** | Mark a repo as a template so others can start new repos from it |
-| **Organizations** | Shared accounts for companies/teams with fine-grained permissions |
+| **Releases** | Note ও download-যোগ্য file সহ একটি tagged version package করা (`gh release create v1.0.0`) |
+| **GitHub Pages** | একটি repo থেকে free static website hosting (Settings → Pages) |
+| **Discussions** | একটি project-এর জন্য forum ধাঁচের প্রশ্নোত্তর |
+| **Projects** | Issue ও PR-এর সাথে যুক্ত Kanban/table পরিকল্পনা |
+| **Dependabot** | ঝুঁকিপূর্ণ dependency update করতে স্বয়ংক্রিয় PR (Settings → Code security) |
+| **Codespaces** | Browser-এ একটি পূর্ণ cloud dev environment |
+| **Templates** | একটি repo-কে template চিহ্নিত করলে অন্যরা সেখান থেকে নতুন repo শুরু করতে পারে |
+| **Organizations** | Company/team-এর জন্য সূক্ষ্ম permission সহ shared account |
 
 ---
 
-## ✅ Checkpoint: You can now…
+## ✅ Checkpoint: এখন আপনি পারবেন…
 
-- [ ] Open, review, update and merge a pull request (web and `gh`)
-- [ ] Choose between merge, squash and rebase merges
-- [ ] Fork a project, keep it in sync with `upstream`, and contribute back
-- [ ] Use issues with labels and closing keywords
-- [ ] Protect `main` with rules and set up CODEOWNERS
+- [ ] একটি pull request খুলতে, review, update ও merge করতে (web ও `gh`)
+- [ ] Merge, squash ও rebase merge-এর মধ্যে বেছে নিতে
+- [ ] একটি project fork করে `upstream`-এর সাথে sync রাখতে এবং contribute করতে
+- [ ] Label ও closing keyword সহ issue ব্যবহার করতে
+- [ ] Rule দিয়ে `main` রক্ষা করতে এবং CODEOWNERS set up করতে
 
 ## 🧪 Practice
 
-1. In your `git-practice` repo, create an issue "Add contact page".
-2. Branch, commit, push, and open a PR whose description says `Closes #1`.
-3. Review your own PR: leave a comment and a suggestion. Apply the suggestion.
-4. Squash-merge it and watch the issue close automatically.
-5. Add a branch ruleset requiring a PR for `main`, then try `git push` directly to main and see it rejected.
-6. Fork any public repo (e.g. a "first-contributions" practice repo), add `upstream`, and sync it.
+1. আপনার `git-practice` repo-তে "Add contact page" নামে একটি issue তৈরি করুন।
+2. Branch, commit, push করে এমন একটি PR খুলুন যার description-এ লেখা `Closes #1`।
+3. নিজের PR review করুন: একটি comment ও একটি suggestion দিন। Suggestion-টি apply করুন।
+4. Squash-merge করে দেখুন issue স্বয়ংক্রিয়ভাবে বন্ধ হয়।
+5. `main`-এর জন্য PR বাধ্যতামূলক করে একটি branch ruleset যোগ করুন, তারপর সরাসরি main-এ `git push` চেষ্টা করে দেখুন তা reject হয়।
+6. যেকোনো public repo fork করুন (যেমন একটি "first-contributions" practice repo), `upstream` যোগ করে sync করুন।
 
 ---
 
-[⬅ Previous: Branching & Merging](08-branching-and-merging.md) | [Course home](README.md) | [Next: Undoing Things Safely ➡](10-undoing-changes.md)
+[⬅ পূর্ববর্তী: Branching ও Merging](08-branching-and-merging.md) | [Course home](README.md) | [পরবর্তী: নিরাপদে Undo করা ➡](10-undoing-changes.md)

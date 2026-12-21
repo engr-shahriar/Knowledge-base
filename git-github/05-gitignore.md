@@ -1,32 +1,32 @@
-# Module 05: Ignoring Files with .gitignore
+# Module 05: .gitignore দিয়ে File Ignore করা
 
-[⬅ Previous: Your First Repository](04-your-first-repository.md) | [Course home](README.md) | [Next: GitHub Account & Authentication ➡](06-github-account-and-authentication.md)
+[⬅ পূর্ববর্তী: আপনার প্রথম Repository](04-your-first-repository.md) | [Course home](README.md) | [পরবর্তী: GitHub Account ও Authentication ➡](06-github-account-and-authentication.md)
 
-**Level:** Beginner · **Time:** 45 minutes · **Hands-on:** yes
+**Level:** Beginner · **সময়:** ৪৫ মিনিট · **Hands-on:** হ্যাঁ
 
 ---
 
-## 5.1 Why ignore files?
+## 5.1 File ignore করতে হয় কেন?
 
-Some files should **never** go into Git:
+কিছু file **কখনোই** Git-এ যাওয়া উচিত নয়:
 
-| Type | Examples | Why not |
+| ধরন | উদাহরণ | কেন নয় |
 |---|---|---|
-| **Secrets** | `.env`, `*.pem`, `id_rsa`, `credentials.json` | Anyone who sees the repo gets your passwords and keys |
-| **Dependencies** | `node_modules/`, `venv/`, `vendor/` | Huge, and can be re-downloaded with one command |
-| **Build output** | `dist/`, `build/`, `target/`, `*.class`, `*.exe` | Generated from the source; changes every build |
-| **Logs & temp files** | `*.log`, `*.tmp`, `*.swp` | Noise |
-| **OS junk** | `.DS_Store` (macOS), `Thumbs.db`, `desktop.ini` (Windows) | Nothing to do with your project |
-| **Editor settings** | `.idea/`, `*.code-workspace` | Personal preference |
-| **Big binaries** | `*.iso`, `*.zip`, videos, datasets | Bloat the repo forever (use Git LFS, Module 13) |
+| **Secret** | `.env`, `*.pem`, `id_rsa`, `credentials.json` | Repo দেখতে পাওয়া যে কেউ আপনার password ও key পেয়ে যাবে |
+| **Dependency** | `node_modules/`, `venv/`, `vendor/` | বিশাল, এবং একটি command দিয়েই আবার download করা যায় |
+| **Build output** | `dist/`, `build/`, `target/`, `*.class`, `*.exe` | Source থেকে তৈরি হয়; প্রতিটি build-এ বদলায় |
+| **Log ও temp file** | `*.log`, `*.tmp`, `*.swp` | অপ্রয়োজনীয় আবর্জনা |
+| **OS-এর আবর্জনা** | `.DS_Store` (macOS), `Thumbs.db`, `desktop.ini` (Windows) | আপনার project-এর সাথে সম্পর্কহীন |
+| **Editor setting** | `.idea/`, `*.code-workspace` | ব্যক্তিগত পছন্দ |
+| **বড় binary** | `*.iso`, `*.zip`, video, dataset | Repo-কে চিরকালের জন্য ভারী করে (Git LFS ব্যবহার করুন, Module 13) |
 
-A file called **`.gitignore`** in your repo tells Git: "pretend these files don't exist".
+আপনার repo-তে **`.gitignore`** নামের একটি file Git-কে বলে: "এই file গুলো যেন নেই এমন ভান করো"।
 
 ---
 
-## 5.2 Create your first .gitignore
+## 5.2 আপনার প্রথম .gitignore তৈরি
 
-In your practice repo:
+আপনার practice repo-তে:
 
 ```bash
 cd git-practice
@@ -36,7 +36,7 @@ mkdir -p node_modules && echo "x" > node_modules/lib.js
 git status
 ```
 
-Git shows all three as untracked. Now create `.gitignore`:
+Git তিনটিকেই untracked দেখায়। এবার `.gitignore` তৈরি করুন:
 
 ```bash
 # Linux/macOS/Git Bash
@@ -52,13 +52,13 @@ node_modules/
 EOF
 ```
 
-On Windows without Git Bash, just create the file in Notepad or VS Code. ⚠️ Notepad may save it as `.gitignore.txt`; in the Save dialog choose **"All files"** as the type.
+Git Bash ছাড়া Windows-এ, file-টি Notepad বা VS Code-এ তৈরি করুন। ⚠️ Notepad এটিকে `.gitignore.txt` নামে save করতে পারে; Save dialog-এ type হিসেবে **"All files"** বেছে নিন।
 
 ```bash
 git status
 ```
 
-Now only `.gitignore` itself shows up. Commit it (yes, `.gitignore` itself **should** be committed so the whole team shares it):
+এখন শুধু `.gitignore` নিজেই দেখা যাচ্ছে। এটি commit করুন (হ্যাঁ, `.gitignore` নিজেই commit করা **উচিত**, যাতে পুরো team এটি share করে):
 
 ```bash
 git add .gitignore
@@ -67,54 +67,54 @@ git commit -m "Add .gitignore"
 
 ---
 
-## 5.3 Pattern rules (the complete guide)
+## 5.3 Pattern-এর নিয়ম (সম্পূর্ণ গাইড)
 
-| Pattern | Matches | Example matches |
+| Pattern | যা match করে | Match-এর উদাহরণ |
 |---|---|---|
-| `secret.txt` | A file or folder with that name **anywhere** | `secret.txt`, `config/secret.txt` |
-| `/secret.txt` | Only at the **root** of the repo (leading `/`) | `secret.txt` but **not** `config/secret.txt` |
-| `logs/` | A **folder** named logs anywhere (trailing `/`) and everything inside | `logs/a.log`, `src/logs/b.log` |
-| `*.log` | Any file ending in `.log` | `app.log`, `x/y/debug.log` |
-| `debug?.log` | `?` = exactly one character | `debug1.log`, `debugA.log` |
-| `*.[oa]` | `[ ]` = one of these characters | `main.o`, `lib.a` |
-| `build/**/*.js` | `**` = any number of folders | `build/a.js`, `build/x/y/z.js` |
-| `**/temp` | `temp` in any folder | `temp`, `a/b/temp` |
-| `!important.log` | `!` = **exception**, don't ignore this one | keeps `important.log` even though `*.log` is ignored |
-| `# comment` | Lines starting with `#` are comments | |
-| `\#file` | Escape a leading `#` or `!` with `\` | a file literally named `#file` |
+| `secret.txt` | ওই নামের একটি file বা folder, **যেকোনো জায়গায়** | `secret.txt`, `config/secret.txt` |
+| `/secret.txt` | শুধু repo-র **root**-এ (শুরুতে `/`) | `secret.txt` কিন্তু `config/secret.txt` **নয়** |
+| `logs/` | যেকোনো জায়গার `logs` নামের **folder** (শেষে `/`) ও তার ভেতরের সবকিছু | `logs/a.log`, `src/logs/b.log` |
+| `*.log` | `.log` দিয়ে শেষ হওয়া যেকোনো file | `app.log`, `x/y/debug.log` |
+| `debug?.log` | `?` = ঠিক একটি অক্ষর | `debug1.log`, `debugA.log` |
+| `*.[oa]` | `[ ]` = এর মধ্যে যেকোনো একটি অক্ষর | `main.o`, `lib.a` |
+| `build/**/*.js` | `**` = যেকোনো সংখ্যক folder | `build/a.js`, `build/x/y/z.js` |
+| `**/temp` | যেকোনো folder-এ `temp` | `temp`, `a/b/temp` |
+| `!important.log` | `!` = **ব্যতিক্রম**, এটিকে ignore করো না | `*.log` ignore হলেও `important.log` রাখে |
+| `# comment` | `#` দিয়ে শুরু লাইন হলো comment | |
+| `\#file` | শুরুর `#` বা `!`-কে `\` দিয়ে escape করুন | আক্ষরিকভাবে `#file` নামের একটি file |
 
-### The exception gotcha
+### ব্যতিক্রমের ফাঁদ
 
 ```gitignore
-# ❌ Does NOT work: you can't re-include a file inside an ignored FOLDER
+# ❌ কাজ করে না: ignore করা FOLDER-এর ভেতরের file আবার যোগ করা যায় না
 logs/
 !logs/keep.log
 
-# ✅ Works: ignore the folder's CONTENTS, then make an exception
+# ✅ কাজ করে: folder-এর CONTENTS ignore করুন, তারপর ব্যতিক্রম দিন
 logs/*
 !logs/keep.log
 ```
 
-### Keeping an empty folder
+### একটি খালি folder রাখা
 
-Git doesn't track empty folders. The convention is to put a placeholder file inside:
+Git খালি folder track করে না। প্রচলিত নিয়ম হলো ভেতরে একটি placeholder file রাখা:
 
 ```gitignore
 uploads/*
 !uploads/.gitkeep
 ```
 
-Then `touch uploads/.gitkeep` and commit it.
+তারপর `touch uploads/.gitkeep` চালিয়ে commit করুন।
 
 ---
 
-## 5.4 Ready-made templates (don't write from scratch)
+## 5.4 তৈরি template (শূন্য থেকে লিখবেন না)
 
-- GitHub's official collection: **https://github.com/github/gitignore** (Python, Node, Java, Go, Terraform, Unity, VisualStudio, …)
-- When you create a repo on GitHub, the **"Add .gitignore"** dropdown uses those templates.
-- **https://www.toptal.com/developers/gitignore** combines several, e.g. `windows,linux,macos,python,vscode`.
+- GitHub-এর official সংগ্রহ: **https://github.com/github/gitignore** (Python, Node, Java, Go, Terraform, Unity, VisualStudio, …)
+- GitHub-এ repo তৈরির সময় **"Add .gitignore"** dropdown এই template গুলোই ব্যবহার করে।
+- **https://www.toptal.com/developers/gitignore** কয়েকটি একসাথে মেলায়, যেমন `windows,linux,macos,python,vscode`।
 
-### Example: a good starting .gitignore for a DevOps / infrastructure repo
+### উদাহরণ: একটি DevOps / infrastructure repo-র জন্য ভালো শুরুর .gitignore
 
 ```gitignore
 # ---- Secrets (never commit) ----
@@ -164,11 +164,13 @@ desktop.ini
 !.vscode/extensions.json
 ```
 
+💡 লক্ষ্য করুন: `.gitignore`-এ একই লাইনে comment দেওয়া যায় না; `#` অবশ্যই লাইনের শুরুতে থাকতে হবে।
+
 ---
 
-## 5.5 Global .gitignore (for YOUR machine's junk)
+## 5.5 Global .gitignore (আপনার মেশিনের আবর্জনার জন্য)
 
-OS and editor files (`.DS_Store`, `Thumbs.db`, `.idea/`) are about **your** computer, not the project. Instead of adding them to every repo, set them once globally:
+OS ও editor-এর file (`.DS_Store`, `Thumbs.db`, `.idea/`) **আপনার** কম্পিউটারের ব্যাপার, project-এর নয়। প্রতিটি repo-তে যোগ না করে একবার global ভাবে set করুন:
 
 ```bash
 # Linux / macOS / Git Bash
@@ -180,7 +182,7 @@ git config --global core.excludesFile ~/.gitignore_global
 git config --global core.excludesFile "$env:USERPROFILE\.gitignore_global"
 ```
 
-Then create that file with contents like:
+তারপর ওই file-টি এমন content দিয়ে তৈরি করুন:
 
 ```gitignore
 .DS_Store
@@ -190,42 +192,42 @@ desktop.ini
 .idea/
 ```
 
-💡 If you don't set `core.excludesFile`, Git already reads `~/.config/git/ignore` automatically (Linux/macOS).
+💡 `core.excludesFile` set না করলেও Git স্বয়ংক্রিয়ভাবে `~/.config/git/ignore` পড়ে (Linux/macOS)।
 
-### Local-only ignores (not shared, not global)
+### শুধু local ignore (share হয় না, global-ও নয়)
 
-`.git/info/exclude` works exactly like `.gitignore` but is never committed. Use it for personal scratch files in one specific repo.
+`.git/info/exclude` ঠিক `.gitignore`-এর মতো কাজ করে কিন্তু কখনো commit হয় না। একটি নির্দিষ্ট repo-তে নিজের scratch file-এর জন্য এটি ব্যবহার করুন।
 
-**Summary of where ignore rules come from:**
+**Ignore rule কোথা থেকে আসে তার সারাংশ:**
 
-| File | Shared with team? | Scope |
+| File | Team-এর সাথে share হয়? | পরিধি |
 |---|---|---|
-| `.gitignore` (any folder in the repo) | ✅ Yes (committed) | That repo |
-| `.git/info/exclude` | ❌ No | That repo, only you |
-| Global excludes file | ❌ No | All repos on your machine |
+| `.gitignore` (repo-র যেকোনো folder-এ) | ✅ হ্যাঁ (commit করা) | ওই repo |
+| `.git/info/exclude` | ❌ না | ওই repo, শুধু আপনি |
+| Global excludes file | ❌ না | আপনার মেশিনের সব repo |
 
 ---
 
-## 5.6 "I already committed it!" Stop tracking a file
+## 5.6 "আমি তো আগেই commit করে ফেলেছি!" একটি file-এর tracking বন্ধ করা
 
-`.gitignore` only affects **untracked** files. If a file is already committed, adding it to `.gitignore` does nothing. You must untrack it:
+`.gitignore` শুধু **untracked** file-কে প্রভাবিত করে। কোনো file আগেই commit হয়ে থাকলে `.gitignore`-এ যোগ করলে কিছুই হয় না। আপনাকে এটি untrack করতে হবে:
 
 ```bash
-# 1. Add the pattern to .gitignore
+# 1. Pattern-টি .gitignore-এ যোগ করুন
 echo "config.local.json" >> .gitignore
 
-# 2. Remove it from Git's tracking but keep it on disk
+# 2. Git-এর tracking থেকে সরান কিন্তু disk-এ রাখুন
 git rm --cached config.local.json
 
-# For a whole folder:
+# পুরো একটি folder-এর জন্য:
 git rm -r --cached node_modules/
 
-# 3. Commit
+# 3. Commit করুন
 git add .gitignore
 git commit -m "Stop tracking config.local.json"
 ```
 
-### Re-apply .gitignore to everything (cleanup after big .gitignore changes)
+### সবকিছুতে .gitignore আবার প্রয়োগ (বড় .gitignore পরিবর্তনের পর পরিষ্কার করা)
 
 ```bash
 git rm -r --cached .
@@ -233,11 +235,11 @@ git add .
 git commit -m "Apply .gitignore rules to already tracked files"
 ```
 
-⚠️ **If you committed a password or key**, untracking it is **not enough**: it's still in the history, and if you pushed, assume it's compromised. **Rotate (change) the secret immediately**, then see [Module 15](15-workflows-and-best-practices.md#155-i-pushed-a-secret-what-now) for cleaning history.
+⚠️ **যদি কোনো password বা key commit করে থাকেন**, শুধু untrack করা **যথেষ্ট নয়**: এটি এখনো history-তে আছে, আর push করে থাকলে ধরে নিন এটি ফাঁস হয়ে গেছে। **সাথে সাথে secret-টি rotate (বদল) করুন**, তারপর history পরিষ্কার করতে [Module 15](15-workflows-and-best-practices.md)-এর অংশ 15.5 দেখুন।
 
 ---
 
-## 5.7 Debugging: "Why is this file ignored (or not)?"
+## 5.7 Debugging: "এই file কেন ignore হচ্ছে (বা হচ্ছে না)?"
 
 ```bash
 git check-ignore -v app.log
@@ -247,15 +249,15 @@ git check-ignore -v app.log
 .gitignore:5:*.log    app.log
 ```
 
-This says: file `.gitignore`, line 5, pattern `*.log` is ignoring `app.log`. No output = not ignored.
+এর মানে: `.gitignore` file-এর ৫ নম্বর লাইনে `*.log` pattern `app.log`-কে ignore করছে। কোনো output না আসা = ignore হচ্ছে না।
 
 ```bash
-git status --ignored        # list all ignored files
-git ls-files                # list all TRACKED files
-git ls-files -ci --exclude-standard   # tracked files that SHOULD be ignored (cleanup candidates)
+git status --ignored        # সব ignore হওয়া file-এর তালিকা
+git ls-files                # সব TRACK করা file-এর তালিকা
+git ls-files -ci --exclude-standard   # যে tracked file গুলো ignore হওয়া উচিত (পরিষ্কারের প্রার্থী)
 ```
 
-### Force-add an ignored file (rarely needed)
+### একটি ignore করা file জোর করে add করা (কদাচিৎ দরকার হয়)
 
 ```bash
 git add -f special.log
@@ -263,23 +265,23 @@ git add -f special.log
 
 ---
 
-## 5.8 Clean up untracked/ignored files
+## 5.8 Untracked/ignore করা file পরিষ্কার করা
 
 ```bash
-git clean -n        # DRY RUN: show what would be deleted
-git clean -f        # delete untracked files
-git clean -fd       # ... and untracked folders
-git clean -fdx      # ... and IGNORED files too (e.g. fresh build)
+git clean -n        # DRY RUN: কী delete হবে দেখায়
+git clean -f        # untracked file delete করে
+git clean -fd       # ... এবং untracked folder-ও
+git clean -fdx      # ... এবং IGNORE করা file-ও (যেমন নতুন করে build-এর জন্য)
 git clean -i        # interactive mode
 ```
 
-⚠️ `git clean` permanently deletes files. **Always run `-n` first.**
+⚠️ `git clean` স্থায়ীভাবে file delete করে। **সবসময় আগে `-n` চালান।**
 
 ---
 
-## 5.9 Bonus: .gitattributes for line endings
+## 5.9 Bonus: line ending-এর জন্য .gitattributes
 
-A `.gitattributes` file in the repo root makes line endings consistent for everyone, regardless of their personal `core.autocrlf` setting:
+Repo-র root-এ একটি `.gitattributes` file সবার জন্য line ending একরকম রাখে, যার যার ব্যক্তিগত `core.autocrlf` setting যাই হোক:
 
 ```gitattributes
 # Let Git normalise all text files to LF in the repository
@@ -298,7 +300,9 @@ A `.gitattributes` file in the repo root makes line endings consistent for every
 *.zip binary
 ```
 
-After adding it to an existing repo, normalise once:
+(সব text file repository-তে LF হবে; shell script সবসময় LF, নইলে Linux-এ ভাঙে; Windows script-এ CRLF লাগে; binary file-এ হাত দেওয়া হবে না।)
+
+একটি বিদ্যমান repo-তে যোগ করার পর একবার normalise করুন:
 
 ```bash
 git add --renormalize .
@@ -307,23 +311,23 @@ git commit -m "Normalise line endings"
 
 ---
 
-## ✅ Checkpoint: You can now…
+## ✅ Checkpoint: এখন আপনি পারবেন…
 
-- [ ] Explain what should never be committed and why
-- [ ] Write `.gitignore` patterns including `*`, `**`, `/`, trailing `/` and `!`
-- [ ] Set up a global ignore file on Windows and Linux
-- [ ] Untrack an already-committed file with `git rm --cached`
-- [ ] Debug ignore rules with `git check-ignore -v`
-- [ ] Safely clean untracked files with `git clean -n` then `-f`
+- [ ] কী কখনো commit করা উচিত নয় এবং কেন তা ব্যাখ্যা করতে
+- [ ] `*`, `**`, `/`, শেষের `/` ও `!` সহ `.gitignore` pattern লিখতে
+- [ ] Windows ও Linux-এ একটি global ignore file set করতে
+- [ ] `git rm --cached` দিয়ে আগেই commit করা file untrack করতে
+- [ ] `git check-ignore -v` দিয়ে ignore rule debug করতে
+- [ ] `git clean -n` তারপর `-f` দিয়ে নিরাপদে untracked file পরিষ্কার করতে
 
 ## 🧪 Practice
 
-1. In `git-practice`, create `build/output.bin`, `debug.log`, `important.log` and `.env`.
-2. Write a `.gitignore` that ignores `build/`, all `.log` files **except** `important.log`, and `.env`. Verify with `git status`.
-3. Run `git check-ignore -v debug.log`.
-4. Commit a file `local.cfg`, then untrack it properly and ignore it.
-5. Set up a global ignore file with `.DS_Store` and `Thumbs.db`.
+1. `git-practice`-এ `build/output.bin`, `debug.log`, `important.log` ও `.env` তৈরি করুন।
+2. এমন একটি `.gitignore` লিখুন যা `build/`, `important.log` **ছাড়া** সব `.log` file, এবং `.env` ignore করে। `git status` দিয়ে যাচাই করুন।
+3. `git check-ignore -v debug.log` চালান।
+4. `local.cfg` নামের একটি file commit করুন, তারপর সঠিকভাবে untrack করে ignore করুন।
+5. `.DS_Store` ও `Thumbs.db` দিয়ে একটি global ignore file set করুন।
 
 ---
 
-[⬅ Previous: Your First Repository](04-your-first-repository.md) | [Course home](README.md) | [Next: GitHub Account & Authentication ➡](06-github-account-and-authentication.md)
+[⬅ পূর্ববর্তী: আপনার প্রথম Repository](04-your-first-repository.md) | [Course home](README.md) | [পরবর্তী: GitHub Account ও Authentication ➡](06-github-account-and-authentication.md)

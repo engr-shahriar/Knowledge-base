@@ -1,111 +1,111 @@
-# Module 06: GitHub Account & Authentication (SSH, HTTPS Tokens, gh CLI)
+# Module 06: GitHub Account ও Authentication (SSH, HTTPS Token, gh CLI)
 
-[⬅ Previous: .gitignore](05-gitignore.md) | [Course home](README.md) | [Next: Remotes: Push, Pull & Clone ➡](07-remotes-push-pull-clone.md)
+[⬅ পূর্ববর্তী: .gitignore](05-gitignore.md) | [Course home](README.md) | [পরবর্তী: Remote: Push, Pull ও Clone ➡](07-remotes-push-pull-clone.md)
 
-**Level:** Intermediate · **Time:** 1 hour · **Hands-on:** yes
-
----
-
-## 6.1 Create a GitHub account
-
-1. Go to **https://github.com/signup**.
-2. Use an email you'll keep long-term. Choose a professional username (it appears in URLs like `github.com/<username>`).
-3. Verify your email.
-4. **Turn on two-factor authentication (2FA):** Settings → Password and authentication → Two-factor authentication. GitHub requires 2FA for anyone who contributes code. Use an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password) or a passkey/security key. **Save the recovery codes somewhere safe.**
-5. Optional: set a profile picture and name. Recruiters do look at GitHub profiles.
-
-### Free plan is enough
-
-GitHub Free gives you unlimited public **and private** repositories, GitHub Actions minutes, Gists, and collaboration. Paid plans add things like advanced security and more Actions minutes.
+**Level:** Intermediate · **সময়:** ১ ঘণ্টা · **Hands-on:** হ্যাঁ
 
 ---
 
-## 6.2 Why authentication is needed
+## 6.1 একটি GitHub account তৈরি
 
-Reading a **public** repo needs no login. But to **push** (upload) or to read **private** repos, GitHub must know it's you.
+1. **https://github.com/signup**-এ যান।
+2. দীর্ঘমেয়াদে রাখবেন এমন একটি email ব্যবহার করুন। একটি professional username বেছে নিন (এটি `github.com/<username>`-এর মতো URL-এ দেখা যায়)।
+3. আপনার email verify করুন।
+4. **Two-factor authentication (2FA) চালু করুন:** Settings → Password and authentication → Two-factor authentication। Code contribute করা যে কারো জন্য GitHub 2FA বাধ্যতামূলক করে। একটি authenticator app (Google Authenticator, Microsoft Authenticator, 1Password) বা passkey/security key ব্যবহার করুন। **Recovery code গুলো নিরাপদ জায়গায় রাখুন।**
+5. ঐচ্ছিক: profile picture ও নাম দিন। Recruiter-রা সত্যিই GitHub profile দেখেন।
 
-⚠️ GitHub **does not accept your account password** for Git operations. You must use one of:
+### Free plan-ই যথেষ্ট
 
-| Method | URL looks like | Best for |
+GitHub Free-তে আপনি সীমাহীন public **এবং private** repository, GitHub Actions minute, Gist ও collaboration পাবেন। Paid plan-এ advanced security ও বেশি Actions minute-এর মতো জিনিস যোগ হয়।
+
+---
+
+## 6.2 Authentication কেন দরকার
+
+একটি **public** repo পড়তে login লাগে না। কিন্তু **push** (upload) করতে বা **private** repo পড়তে GitHub-কে জানতে হবে যে এটা আপনি।
+
+⚠️ Git-এর কাজে GitHub আপনার **account password গ্রহণ করে না**। আপনাকে এগুলোর একটি ব্যবহার করতে হবে:
+
+| পদ্ধতি | URL দেখতে যেমন | কার জন্য সেরা |
 |---|---|---|
-| **HTTPS + Git Credential Manager** (browser login) | `https://github.com/user/repo.git` | Windows/macOS beginners: easiest |
-| **HTTPS + Personal Access Token (PAT)** | `https://github.com/user/repo.git` | Servers, CI scripts, restricted networks |
-| **SSH key** | `git@github.com:user/repo.git` | Linux, servers, power users: no prompts ever |
-| **GitHub CLI (`gh auth login`)** | either | Everyone: sets up HTTPS or SSH for you |
+| **HTTPS + Git Credential Manager** (browser login) | `https://github.com/user/repo.git` | Windows/macOS beginner: সবচেয়ে সহজ |
+| **HTTPS + Personal Access Token (PAT)** | `https://github.com/user/repo.git` | Server, CI script, সীমাবদ্ধ network |
+| **SSH key** | `git@github.com:user/repo.git` | Linux, server, power user: কখনো prompt আসে না |
+| **GitHub CLI (`gh auth login`)** | যেকোনোটি | সবার জন্য: আপনার হয়ে HTTPS বা SSH set up করে |
 
-Pick **one** to start. As a DevOps engineer, you'll eventually use all of them.
+শুরু করতে **একটি** বেছে নিন। DevOps engineer হিসেবে শেষ পর্যন্ত সবগুলোই ব্যবহার করবেন।
 
 ---
 
-## 6.3 Method A: HTTPS with Git Credential Manager (easiest on Windows)
+## 6.3 পদ্ধতি A: Git Credential Manager সহ HTTPS (Windows-এ সবচেয়ে সহজ)
 
-Git for Windows ships with **Git Credential Manager (GCM)**. The first time you push to GitHub over HTTPS:
+Git for Windows-এর সাথে **Git Credential Manager (GCM)** আসে। প্রথমবার HTTPS দিয়ে GitHub-এ push করলে:
 
-1. A window pops up: **"Sign in with your browser"**.
-2. You log into GitHub in the browser and click **Authorize**.
-3. GCM saves a token securely in **Windows Credential Manager**. You won't be asked again.
+1. একটি window আসে: **"Sign in with your browser"**।
+2. Browser-এ GitHub-এ log in করে **Authorize** click করেন।
+3. GCM একটি token নিরাপদে **Windows Credential Manager**-এ save করে। আর জিজ্ঞেস করা হবে না।
 
-Check it's configured:
+Configure হয়েছে কিনা দেখুন:
 
 ```bash
 git config --global credential.helper
-# should print: manager   (older installs: manager-core)
+# দেখানো উচিত: manager   (পুরনো install-এ: manager-core)
 ```
 
-**macOS:** Git from Homebrew/Xcode uses the **osxkeychain** helper. Or install GCM: `brew install --cask git-credential-manager`.
+**macOS:** Homebrew/Xcode-এর Git **osxkeychain** helper ব্যবহার করে। অথবা GCM install করুন: `brew install --cask git-credential-manager`।
 
-**Linux:** You can install GCM too (https://github.com/git-ecosystem/git-credential-manager), but most Linux users choose **SSH** or **`gh auth login`** instead.
+**Linux:** GCM-ও install করা যায় (https://github.com/git-ecosystem/git-credential-manager), তবে বেশিরভাগ Linux user এর বদলে **SSH** বা **`gh auth login`** বেছে নেন।
 
 ---
 
-## 6.4 Method B: Personal Access Token (PAT)
+## 6.4 পদ্ধতি B: Personal Access Token (PAT)
 
-A PAT is a long random password that you create on GitHub, with limited permissions and an expiry date.
+PAT হলো GitHub-এ আপনার তৈরি করা একটি লম্বা random password, যার permission সীমিত এবং একটি মেয়াদ থাকে।
 
-### Create one
+### তৈরি করুন
 
-1. GitHub → your avatar → **Settings** → **Developer settings** → **Personal access tokens**.
-2. Choose **Fine-grained tokens** (recommended: you choose exact repos and permissions) → **Generate new token**.
-3. Name it (e.g. "laptop-git"), set **Expiration** (e.g. 90 days).
-4. **Repository access:** "Only select repositories" or "All repositories".
-5. **Permissions → Repository permissions → Contents: Read and write** (needed to push). Add **Workflows: Read and write** if you'll edit GitHub Actions files.
-6. Click **Generate token** and **copy it now**. You'll never see it again.
+1. GitHub → আপনার avatar → **Settings** → **Developer settings** → **Personal access tokens**।
+2. **Fine-grained tokens** বেছে নিন (সুপারিশকৃত: আপনি নির্দিষ্ট repo ও permission বাছাই করেন) → **Generate new token**।
+3. এর নাম দিন (যেমন "laptop-git"), **Expiration** set করুন (যেমন ৯০ দিন)।
+4. **Repository access:** "Only select repositories" বা "All repositories"।
+5. **Permissions → Repository permissions → Contents: Read and write** (push করতে লাগে)। GitHub Actions file edit করলে **Workflows: Read and write**-ও যোগ করুন।
+6. **Generate token** click করে **এখনই copy করুন**। আর কখনো দেখতে পাবেন না।
 
-**Classic tokens** still exist (Settings → Developer settings → Tokens (classic)); for those tick the `repo` scope (and `workflow` if needed). Use them only when a tool doesn't support fine-grained tokens.
+**Classic token** এখনো আছে (Settings → Developer settings → Tokens (classic)); সেগুলোর জন্য `repo` scope tick দিন (দরকার হলে `workflow`-ও)। কোনো tool fine-grained token support না করলে তবেই এটি ব্যবহার করুন।
 
-### Use it
+### ব্যবহার করুন
 
-When Git asks for a password over HTTPS, **paste the token instead of your password**:
+HTTPS-এ Git password চাইলে **password-এর বদলে token paste করুন**:
 
 ```
 Username for 'https://github.com': your-username
 Password for 'https://your-username@github.com': <paste token>
 ```
 
-### Make Linux remember it
+### Linux-কে মনে রাখতে বলুন
 
 ```bash
-# Cache in memory for 1 hour (safe)
+# ১ ঘণ্টার জন্য memory-তে cache (নিরাপদ)
 git config --global credential.helper 'cache --timeout=3600'
 
-# OR store on disk in plain text in ~/.git-credentials (convenient, less safe: only on a machine you trust)
+# অথবা ~/.git-credentials-এ plain text হিসেবে disk-এ store (সুবিধাজনক, কম নিরাপদ: শুধু বিশ্বস্ত মেশিনে)
 git config --global credential.helper store
 ```
 
-⚠️ Treat a token like a password. Never commit it, never paste it in chat or tickets. If it leaks: GitHub → Settings → Developer settings → revoke it.
+⚠️ Token-কে password-এর মতোই সামলান। কখনো commit করবেন না, chat বা ticket-এ paste করবেন না। ফাঁস হলে: GitHub → Settings → Developer settings → revoke করুন।
 
 ---
 
-## 6.5 Method C: SSH keys (the DevOps favourite)
+## 6.5 পদ্ধতি C: SSH key (DevOps-এর প্রিয়)
 
-SSH uses a **key pair**:
+SSH একটি **key pair** ব্যবহার করে:
 
-- **Private key** (`id_ed25519`): stays on your computer. Never share it.
-- **Public key** (`id_ed25519.pub`): you give it to GitHub. Safe to share.
+- **Private key** (`id_ed25519`): আপনার কম্পিউটারেই থাকে। কখনো share করবেন না।
+- **Public key** (`id_ed25519.pub`): এটি GitHub-কে দেন। Share করা নিরাপদ।
 
-Analogy: the public key is a padlock you hand to GitHub; only your private key opens it.
+উপমা: public key হলো একটি তালা যা আপনি GitHub-কে দেন; শুধু আপনার private key সেটি খুলতে পারে।
 
-### Step 1: Check for existing keys
+### ধাপ ১: বিদ্যমান key আছে কিনা দেখুন
 
 ```bash
 ls -al ~/.ssh          # Linux/macOS/Git Bash
@@ -114,20 +114,20 @@ ls -al ~/.ssh          # Linux/macOS/Git Bash
 PS> ls $env:USERPROFILE\.ssh
 ```
 
-If you see `id_ed25519` and `id_ed25519.pub`, you already have a key; skip to Step 3.
+`id_ed25519` ও `id_ed25519.pub` দেখলে আপনার key আগে থেকেই আছে; ধাপ ৩-এ চলে যান।
 
-### Step 2: Generate a key (same command on Linux, macOS, Git Bash and PowerShell)
+### ধাপ ২: একটি key তৈরি (Linux, macOS, Git Bash ও PowerShell-এ একই command)
 
 ```bash
 ssh-keygen -t ed25519 -C "you@example.com"
 ```
 
-- Press **Enter** to accept the default location.
-- Enter a **passphrase** (recommended; it protects the key if your laptop is stolen). The agent in step 3 means you won't type it every time.
+- Default location মেনে নিতে **Enter** চাপুন।
+- একটি **passphrase** দিন (সুপারিশকৃত; laptop চুরি হলে key রক্ষা করে)। ধাপ ৩-এর agent থাকায় প্রতিবার এটি টাইপ করতে হবে না।
 
-(Very old systems that don't support ed25519: `ssh-keygen -t rsa -b 4096 -C "you@example.com"`.)
+(খুব পুরনো system যেখানে ed25519 support নেই: `ssh-keygen -t rsa -b 4096 -C "you@example.com"`।)
 
-### Step 3: Add the key to the SSH agent
+### ধাপ ৩: Key-টি SSH agent-এ যোগ করুন
 
 **Linux / macOS / Git Bash:**
 
@@ -136,9 +136,9 @@ eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_ed25519
 ```
 
-On macOS, to store the passphrase in Keychain: `ssh-add --apple-use-keychain ~/.ssh/id_ed25519`.
+macOS-এ passphrase Keychain-এ রাখতে: `ssh-add --apple-use-keychain ~/.ssh/id_ed25519`।
 
-**Windows PowerShell (run as Administrator once):**
+**Windows PowerShell (একবার Administrator হিসেবে চালান):**
 
 ```powershell
 PS> Get-Service ssh-agent | Set-Service -StartupType Automatic
@@ -146,40 +146,40 @@ PS> Start-Service ssh-agent
 PS> ssh-add $env:USERPROFILE\.ssh\id_ed25519
 ```
 
-💡 On Windows, if Git still asks for the passphrase every time, tell Git to use Windows' OpenSSH (the one the agent belongs to):
+💡 Windows-এ Git যদি এরপরও প্রতিবার passphrase চায়, Git-কে Windows-এর OpenSSH (যার সাথে agent যুক্ত) ব্যবহার করতে বলুন:
 ```powershell
 PS> git config --global core.sshCommand "C:/Windows/System32/OpenSSH/ssh.exe"
 ```
 
-### Step 4: Give the public key to GitHub
+### ধাপ ৪: Public key GitHub-কে দিন
 
-Copy the **public** key:
+**Public** key copy করুন:
 
 ```bash
-cat ~/.ssh/id_ed25519.pub                         # Linux/macOS: then copy from the screen
-clip < ~/.ssh/id_ed25519.pub                       # Git Bash on Windows: copies to clipboard
+cat ~/.ssh/id_ed25519.pub                         # Linux/macOS: তারপর screen থেকে copy করুন
+clip < ~/.ssh/id_ed25519.pub                       # Windows-এর Git Bash: clipboard-এ copy করে
 ```
 ```powershell
 PS> Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub | Set-Clipboard
 ```
 
-On GitHub: **Settings → SSH and GPG keys → New SSH key** → Title "My Laptop", Key type "Authentication Key", paste → **Add SSH key**.
+GitHub-এ: **Settings → SSH and GPG keys → New SSH key** → Title "My Laptop", Key type "Authentication Key", paste করুন → **Add SSH key**।
 
-### Step 5: Test
+### ধাপ ৫: Test করুন
 
 ```bash
 ssh -T git@github.com
 ```
 
-First time, type `yes` to trust GitHub's host fingerprint. Success looks like:
+প্রথমবার GitHub-এর host fingerprint বিশ্বাস করতে `yes` টাইপ করুন। সফল হলে দেখাবে:
 
 ```
 Hi your-username! You've successfully authenticated, but GitHub does not provide shell access.
 ```
 
-### Firewall blocks port 22?
+### Firewall port 22 বন্ধ করে রেখেছে?
 
-Many corporate networks block SSH's port 22. GitHub also accepts SSH on port 443. Add this to `~/.ssh/config`:
+অনেক company network SSH-এর port 22 block করে। GitHub port 443-এও SSH গ্রহণ করে। `~/.ssh/config`-এ এটি যোগ করুন:
 
 ```
 Host github.com
@@ -188,7 +188,7 @@ Host github.com
     User git
 ```
 
-### Two GitHub accounts on one machine (work + personal) with SSH
+### একটি মেশিনে দুটি GitHub account (অফিস + ব্যক্তিগত) SSH দিয়ে
 
 ```bash
 ssh-keygen -t ed25519 -C "work@company.com" -f ~/.ssh/id_ed25519_work
@@ -212,41 +212,41 @@ Host github-work
     IdentitiesOnly yes
 ```
 
-Add the work public key to the **work** GitHub account. Then clone work repos using the alias:
+অফিসের public key-টি **অফিসের** GitHub account-এ যোগ করুন। তারপর অফিসের repo alias ব্যবহার করে clone করুন:
 
 ```bash
 git clone git@github-work:company/project.git
 ```
 
-Combine this with the `includeIf` trick from [Module 03](03-first-time-configuration.md#37-different-identities-for-work-and-personal-projects-pro-setup) so the commit email also switches automatically.
+এটিকে [Module 03](03-first-time-configuration.md)-এর `includeIf` কৌশলের (অংশ 3.7) সাথে মেলান, যাতে commit email-ও স্বয়ংক্রিয়ভাবে বদলে যায়।
 
 ---
 
-## 6.6 Method D: GitHub CLI `gh auth login` (does it all for you)
+## 6.6 পদ্ধতি D: GitHub CLI `gh auth login` (আপনার হয়ে সব করে দেয়)
 
 ```bash
 gh auth login
 ```
 
-Answer the prompts:
+Prompt-গুলোর উত্তর দিন:
 
 1. **Where do you use GitHub?** GitHub.com
-2. **Preferred protocol?** HTTPS or SSH
+2. **Preferred protocol?** HTTPS বা SSH
 3. **Authenticate Git with your GitHub credentials?** Yes
-4. **How would you like to authenticate?** Login with a web browser → copy the one-time code, press Enter, paste it in the browser.
+4. **How would you like to authenticate?** Login with a web browser → এককালীন code copy করুন, Enter চাপুন, browser-এ paste করুন।
 
-`gh` then configures Git to use it as a credential helper. Useful commands:
+এরপর `gh` নিজেকে credential helper হিসেবে Git-এ configure করে। কাজের command:
 
 ```bash
-gh auth status          # who am I logged in as?
-gh auth setup-git       # (re)configure git to use gh for credentials
-gh auth switch          # switch between multiple logged-in accounts
+gh auth status          # আমি কে হিসেবে logged in?
+gh auth setup-git       # git-কে credential-এর জন্য gh ব্যবহারে (আবার) configure করা
+gh auth switch          # একাধিক logged-in account-এর মধ্যে বদল
 gh auth logout          # log out
 ```
 
 ---
 
-## 6.7 Which URL does my repo use? Switch between HTTPS and SSH
+## 6.7 আমার repo কোন URL ব্যবহার করছে? HTTPS ও SSH-এর মধ্যে বদল
 
 ```bash
 git remote -v
@@ -257,41 +257,41 @@ origin  https://github.com/user/repo.git (fetch)      ← HTTPS
 origin  git@github.com:user/repo.git (fetch)          ← SSH
 ```
 
-Switch:
+বদলাতে:
 
 ```bash
-git remote set-url origin git@github.com:user/repo.git          # to SSH
-git remote set-url origin https://github.com/user/repo.git      # to HTTPS
+git remote set-url origin git@github.com:user/repo.git          # SSH-এ
+git remote set-url origin https://github.com/user/repo.git      # HTTPS-এ
 ```
 
 ---
 
-## 6.8 Deploy keys and machine access (DevOps note)
+## 6.8 Deploy key ও মেশিনের access (DevOps note)
 
-For servers and CI that need access to **one** repo, don't use your personal key/token:
+Server ও CI-এর যদি **একটি** repo-তে access দরকার হয়, নিজের personal key/token ব্যবহার করবেন না:
 
-- **Deploy key:** an SSH public key added in **Repo → Settings → Deploy keys**. Read-only by default (tick "Allow write access" only if needed). Works for that one repo only.
-- **GitHub App** or **fine-grained PAT on a bot account** for automation across repos.
-- Inside **GitHub Actions**, use the built-in `GITHUB_TOKEN` (Module 14); no key needed.
+- **Deploy key:** **Repo → Settings → Deploy keys**-এ যোগ করা একটি SSH public key। Default-এ read-only (দরকার হলে তবেই "Allow write access" tick দিন)। শুধু ওই একটি repo-তে কাজ করে।
+- একাধিক repo-তে automation-এর জন্য **GitHub App** বা **একটি bot account-এ fine-grained PAT**।
+- **GitHub Actions**-এর ভেতরে built-in `GITHUB_TOKEN` ব্যবহার করুন (Module 14); কোনো key লাগে না।
 
 ---
 
-## ✅ Checkpoint: You can now…
+## ✅ Checkpoint: এখন আপনি পারবেন…
 
-- [ ] Create a GitHub account with 2FA
-- [ ] Explain why passwords don't work for `git push`
-- [ ] Authenticate with HTTPS + Credential Manager, a PAT, SSH, or `gh`
-- [ ] Generate an SSH key, add it to the agent and to GitHub, and test it on Linux and Windows
-- [ ] Switch a repo between HTTPS and SSH URLs
-- [ ] Set up two GitHub accounts on one machine
+- [ ] 2FA সহ একটি GitHub account তৈরি করতে
+- [ ] `git push`-এ password কেন কাজ করে না তা ব্যাখ্যা করতে
+- [ ] HTTPS + Credential Manager, PAT, SSH বা `gh` দিয়ে authenticate করতে
+- [ ] Linux ও Windows-এ SSH key তৈরি করে agent ও GitHub-এ যোগ করে test করতে
+- [ ] একটি repo-কে HTTPS ও SSH URL-এর মধ্যে বদলাতে
+- [ ] একটি মেশিনে দুটি GitHub account set up করতে
 
 ## 🧪 Practice
 
-1. Create your GitHub account and enable 2FA.
-2. Set up **SSH**: generate a key, add it to GitHub, run `ssh -T git@github.com`.
-3. Install `gh` and run `gh auth login`, then `gh auth status`.
-4. Create a fine-grained PAT with 7-day expiry, then revoke it (practice the lifecycle).
+1. আপনার GitHub account তৈরি করে 2FA চালু করুন।
+2. **SSH** set up করুন: key তৈরি করুন, GitHub-এ যোগ করুন, `ssh -T git@github.com` চালান।
+3. `gh` install করে `gh auth login`, তারপর `gh auth status` চালান।
+4. ৭ দিনের মেয়াদ দিয়ে একটি fine-grained PAT তৈরি করে তারপর revoke করুন (পুরো জীবনচক্র অনুশীলন)।
 
 ---
 
-[⬅ Previous: .gitignore](05-gitignore.md) | [Course home](README.md) | [Next: Remotes: Push, Pull & Clone ➡](07-remotes-push-pull-clone.md)
+[⬅ পূর্ববর্তী: .gitignore](05-gitignore.md) | [Course home](README.md) | [পরবর্তী: Remote: Push, Pull ও Clone ➡](07-remotes-push-pull-clone.md)

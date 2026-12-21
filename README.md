@@ -1,33 +1,33 @@
 # Knowledge Base
 
-Beginner-to-expert technical tutorials, written so that someone who knows nothing about a topic can follow them step by step, with both theory and hands-on practice.
+Beginner থেকে expert পর্যন্ত technical tutorial, এমনভাবে লেখা যাতে কোনো বিষয়ে কিছুই না জানা একজন মানুষও theory ও hands-on practice সহ ধাপে ধাপে শিখতে পারেন। Tutorial গুলো বাংলায় লেখা, তবে technical term ও নাম ইংরেজিতেই রাখা হয়েছে।
 
-Each topic lives in its own folder, split into modules. Start with the topic's `README.md` and follow the modules in order.
+প্রতিটি topic নিজস্ব folder-এ থাকে, module-এ ভাগ করা। Topic-এর `README.md` দিয়ে শুরু করে module গুলো ক্রমানুসারে পড়ুন।
 
-## Contents
+## Contents (সূচিপত্র)
 
-### Git, GitHub & Gist: Zero to Expert
+### Git, GitHub ও Gist: শূন্য থেকে Expert
 
-Folder: [`git-github/`](git-github/README.md) · 16 modules · Beginner → Expert
+Folder: [`git-github/`](git-github/README.md) · ১৬টি module · Beginner → Expert
 
 | Level | # | Module |
 |---|---|---|
-| Beginner | 01 | [What Is Version Control?](git-github/01-what-is-version-control.md) |
-| Beginner | 02 | [Installing Git (Windows, Linux, macOS)](git-github/02-installing-git.md) |
-| Beginner | 03 | [First-Time Configuration (global user, add/change/remove)](git-github/03-first-time-configuration.md) |
-| Beginner | 04 | [Your First Repository](git-github/04-your-first-repository.md) |
-| Beginner | 05 | [Ignoring Files with .gitignore](git-github/05-gitignore.md) |
-| Intermediate | 06 | [GitHub Account & Authentication (SSH, tokens, gh)](git-github/06-github-account-and-authentication.md) |
-| Intermediate | 07 | [Remotes: Push, Pull, Fetch & Clone](git-github/07-remotes-push-pull-clone.md) |
-| Intermediate | 08 | [Branching & Merging](git-github/08-branching-and-merging.md) |
-| Intermediate | 09 | [Collaborating on GitHub (PRs, forks, issues)](git-github/09-collaborating-on-github.md) |
-| Intermediate | 10 | [Undoing Things Safely](git-github/10-undoing-changes.md) |
-| Intermediate | 11 | [GitHub Desktop & VS Code](git-github/11-github-desktop-and-vscode.md) |
+| Beginner | 01 | [Version Control কী?](git-github/01-what-is-version-control.md) |
+| Beginner | 02 | [Git Install করা (Windows, Linux, macOS)](git-github/02-installing-git.md) |
+| Beginner | 03 | [প্রথমবারের Configuration (global user add/change/remove)](git-github/03-first-time-configuration.md) |
+| Beginner | 04 | [আপনার প্রথম Repository](git-github/04-your-first-repository.md) |
+| Beginner | 05 | [.gitignore দিয়ে File Ignore করা](git-github/05-gitignore.md) |
+| Intermediate | 06 | [GitHub Account ও Authentication (SSH, token, gh)](git-github/06-github-account-and-authentication.md) |
+| Intermediate | 07 | [Remote: Push, Pull, Fetch ও Clone](git-github/07-remotes-push-pull-clone.md) |
+| Intermediate | 08 | [Branching ও Merging](git-github/08-branching-and-merging.md) |
+| Intermediate | 09 | [GitHub-এ একসাথে কাজ (PR, fork, issue)](git-github/09-collaborating-on-github.md) |
+| Intermediate | 10 | [নিরাপদে Undo করা](git-github/10-undoing-changes.md) |
+| Intermediate | 11 | [GitHub Desktop ও VS Code](git-github/11-github-desktop-and-vscode.md) |
 | Intermediate | 12 | [GitHub Gist](git-github/12-github-gist.md) |
 | Expert | 13 | [Advanced Git](git-github/13-advanced-git.md) |
 | Expert | 14 | [GitHub Actions (CI/CD)](git-github/14-github-actions-cicd.md) |
-| Expert | 15 | [Professional Workflows & Best Practices](git-github/15-workflows-and-best-practices.md) |
-| Expert | 16 | [Troubleshooting & Cheat Sheet](git-github/16-troubleshooting-and-cheatsheet.md) |
+| Expert | 15 | [Professional Workflow ও Best Practice](git-github/15-workflows-and-best-practices.md) |
+| Expert | 16 | [Troubleshooting ও Cheat Sheet](git-github/16-troubleshooting-and-cheatsheet.md) |
 
 ### Claude: Zero to Expert
 

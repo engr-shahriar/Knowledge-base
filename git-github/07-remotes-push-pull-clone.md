@@ -1,14 +1,14 @@
-# Module 07: Remotes: Push, Pull, Fetch & Clone
+# Module 07: Remote: Push, Pull, Fetch ও Clone
 
-[⬅ Previous: GitHub Account & Authentication](06-github-account-and-authentication.md) | [Course home](README.md) | [Next: Branching & Merging ➡](08-branching-and-merging.md)
+[⬅ পূর্ববর্তী: GitHub Account ও Authentication](06-github-account-and-authentication.md) | [Course home](README.md) | [পরবর্তী: Branching ও Merging ➡](08-branching-and-merging.md)
 
-**Level:** Intermediate · **Time:** 1–1.5 hours · **Hands-on:** yes
+**Level:** Intermediate · **সময়:** ১–১.৫ ঘণ্টা · **Hands-on:** হ্যাঁ
 
 ---
 
-## 7.1 What is a remote?
+## 7.1 Remote কী?
 
-A **remote** is another copy of your repository, usually on GitHub. Your local repo keeps a **nickname** and **URL** for it. By convention the main remote is called **`origin`**.
+একটি **remote** হলো আপনার repository-র আরেকটি copy, সাধারণত GitHub-এ। আপনার local repo এর জন্য একটি **ডাকনাম** ও **URL** মনে রাখে। প্রচলিত নিয়মে মূল remote-এর নাম **`origin`**।
 
 ```
  Your laptop (local repo)                 GitHub (remote "origin")
@@ -18,114 +18,114 @@ A **remote** is another copy of your repository, usually on GitHub. Your local r
  └──────────────────────┘ git fetch/pull└──────────────────────┘
 ```
 
-Two ways to start:
+শুরু করার দুটি উপায়:
 
-- **Scenario 1:** you already have a local repo → create an empty repo on GitHub → connect and push (7.2).
-- **Scenario 2:** the repo already exists on GitHub → **clone** it (7.4).
+- **পরিস্থিতি ১:** আপনার কাছে আগে থেকেই একটি local repo আছে → GitHub-এ একটি খালি repo তৈরি করুন → যুক্ত করে push করুন (7.2)।
+- **পরিস্থিতি ২:** Repo আগে থেকেই GitHub-এ আছে → এটি **clone** করুন (7.4)।
 
 ---
 
-## 7.2 Scenario 1: Push an existing local repo to GitHub
+## 7.2 পরিস্থিতি ১: একটি বিদ্যমান local repo GitHub-এ push করা
 
-### Step 1: Create an empty repo on GitHub
+### ধাপ ১: GitHub-এ একটি খালি repo তৈরি করুন
 
-**Web:** GitHub → **+** (top right) → **New repository** → name `git-practice` → Public or Private → ⚠️ **do NOT** tick "Add a README", ".gitignore" or "license" (your local repo already has history; adding files here causes a conflict on first push) → **Create repository**.
+**Web:** GitHub → **+** (উপরে ডানে) → **New repository** → নাম `git-practice` → Public বা Private → ⚠️ "Add a README", ".gitignore" বা "license"-এ **tick দেবেন না** (আপনার local repo-তে আগে থেকেই history আছে; এখানে file যোগ করলে প্রথম push-এ conflict হয়) → **Create repository**।
 
-**CLI alternative (one command does it all):**
+**CLI বিকল্প (এক command-এ সব):**
 
 ```bash
 cd git-practice
 gh repo create git-practice --private --source=. --remote=origin --push
 ```
 
-### Step 2: Connect and push (if you used the website)
+### ধাপ ২: যুক্ত করে push করুন (website ব্যবহার করে থাকলে)
 
-GitHub shows you these commands. Run them inside your repo:
+GitHub আপনাকে এই command গুলো দেখায়। আপনার repo-র ভেতরে চালান:
 
 ```bash
 git remote add origin https://github.com/<your-username>/git-practice.git
-#   or SSH:  git remote add origin git@github.com:<your-username>/git-practice.git
+#   অথবা SSH:  git remote add origin git@github.com:<your-username>/git-practice.git
 
-git branch -M main          # make sure your branch is called main
+git branch -M main          # নিশ্চিত করুন branch-এর নাম main
 git push -u origin main
 ```
 
-- `git remote add origin <url>`: save the remote under the name `origin`.
-- `git push -u origin main`: upload branch `main` to `origin`, and `-u` (`--set-upstream`) links your local `main` to `origin/main`. After this, plain `git push` and `git pull` know where to go.
+- `git remote add origin <url>`: remote-টি `origin` নামে save করে।
+- `git push -u origin main`: `main` branch-টি `origin`-এ upload করে, আর `-u` (`--set-upstream`) আপনার local `main`-কে `origin/main`-এর সাথে যুক্ত করে। এরপর শুধু `git push` ও `git pull` জানবে কোথায় যেতে হবে।
 
-Refresh the GitHub page: your files and commits are there. 🎉
+GitHub page refresh করুন: আপনার file ও commit সেখানে। 🎉
 
-### Same thing on Windows PowerShell
+### Windows PowerShell-এও একই
 
-The commands are identical. If you're asked to sign in, the Git Credential Manager browser window appears (Module 06).
+Command হুবহু এক। Sign in করতে বলা হলে Git Credential Manager-এর browser window আসবে (Module 06)।
 
 ---
 
-## 7.3 Daily push
+## 7.3 প্রতিদিনের push
 
 ```bash
-# edit, add, commit as usual…
+# যথারীতি edit, add, commit…
 git add .
 git commit -m "Describe change"
 git push
 ```
 
-### What `git status` tells you about the remote
+### Remote সম্পর্কে `git status` যা বলে
 
 ```
-Your branch is ahead of 'origin/main' by 2 commits.     ← you have commits to push
-Your branch is behind 'origin/main' by 3 commits.       ← others pushed; you should pull
-Your branch and 'origin/main' have diverged…            ← both; pull (rebase) then push
-Your branch is up to date with 'origin/main'.           ← all synced
+Your branch is ahead of 'origin/main' by 2 commits.     ← আপনার push করার মতো commit আছে
+Your branch is behind 'origin/main' by 3 commits.       ← অন্যরা push করেছে; আপনার pull করা উচিত
+Your branch and 'origin/main' have diverged…            ← দুটোই; pull (rebase) করে তারপর push
+Your branch is up to date with 'origin/main'.           ← সব sync করা
 ```
 
-⚠️ `status` only knows what the remote looked like the last time you **fetched**. Run `git fetch` first for fresh information.
+⚠️ `status` শুধু জানে শেষবার **fetch** করার সময় remote কেমন ছিল। টাটকা তথ্যের জন্য আগে `git fetch` চালান।
 
 ---
 
-## 7.4 Scenario 2: Clone an existing repo
+## 7.4 পরিস্থিতি ২: একটি বিদ্যমান repo clone করা
 
 ```bash
 git clone https://github.com/<owner>/<repo>.git
-git clone git@github.com:<owner>/<repo>.git              # via SSH
-git clone https://github.com/<owner>/<repo>.git my-folder   # into a custom folder name
-gh repo clone <owner>/<repo>                               # via GitHub CLI
+git clone git@github.com:<owner>/<repo>.git              # SSH দিয়ে
+git clone https://github.com/<owner>/<repo>.git my-folder   # নিজের দেওয়া folder নামে
+gh repo clone <owner>/<repo>                               # GitHub CLI দিয়ে
 ```
 
-Cloning gives you:
+Clone করলে পাবেন:
 
-- every file, every commit, every branch's history
-- a remote called `origin` already configured
-- local `main` already tracking `origin/main`
+- প্রতিটি file, প্রতিটি commit, প্রতিটি branch-এর history
+- আগে থেকেই configure করা `origin` নামের একটি remote
+- Local `main` আগে থেকেই `origin/main` track করছে
 
-### Clone options for big repos (DevOps tricks)
+### বড় repo-র জন্য clone option (DevOps কৌশল)
 
 ```bash
-git clone --depth 1 <url>                 # shallow: only the latest commit (fast CI builds)
-git clone --branch v2.0 <url>             # a specific branch or tag
-git clone --filter=blob:none <url>        # partial clone: download file contents only when needed
-git clone --recurse-submodules <url>      # also clone submodules (Module 13)
+git clone --depth 1 <url>                 # shallow: শুধু সর্বশেষ commit (দ্রুত CI build)
+git clone --branch v2.0 <url>             # একটি নির্দিষ্ট branch বা tag
+git clone --filter=blob:none <url>        # partial clone: file content শুধু দরকার হলে download
+git clone --recurse-submodules <url>      # submodule-ও clone (Module 13)
 ```
 
 ---
 
-## 7.5 Getting others' changes: fetch vs pull
+## 7.5 অন্যদের পরিবর্তন আনা: fetch vs pull
 
-| Command | What it does | Safe? |
+| Command | কী করে | নিরাপদ? |
 |---|---|---|
-| `git fetch` | Downloads new commits from the remote into `origin/main` etc. **Does not change your files.** | ✅ Always safe |
-| `git pull` | `fetch` **plus** integrate (merge or rebase) into your current branch | Changes your branch |
+| `git fetch` | Remote থেকে নতুন commit `origin/main` ইত্যাদিতে download করে। **আপনার file বদলায় না।** | ✅ সবসময় নিরাপদ |
+| `git pull` | `fetch` **এবং** আপনার current branch-এ integrate (merge বা rebase) | আপনার branch বদলায় |
 
 ```bash
-git fetch                      # update your knowledge of the remote
-git log --oneline main..origin/main   # what's new on the remote that I don't have
-git diff main origin/main      # see the actual changes
-git pull                       # bring them in
+git fetch                      # remote সম্পর্কে আপনার জ্ঞান update করে
+git log --oneline main..origin/main   # remote-এ নতুন কী আছে যা আমার নেই
+git diff main origin/main      # আসল পরিবর্তনগুলো দেখুন
+git pull                       # সেগুলো নিয়ে আসুন
 ```
 
-### Merge vs rebase when pulling
+### Pull করার সময় merge vs rebase
 
-Suppose you and a teammate both committed since your last pull:
+ধরুন শেষ pull-এর পর আপনি ও আপনার সহকর্মী দুজনেই commit করেছেন:
 
 ```
           C ── D        (your local main)
@@ -135,7 +135,7 @@ A ── B ──
           E ── F        (origin/main, your teammate's work)
 ```
 
-**`git pull` with merge** (`pull.rebase false`) creates an extra "merge commit" M:
+**Merge সহ `git pull`** (`pull.rebase false`) একটি বাড়তি "merge commit" M তৈরি করে:
 
 ```
 A ── B ── C ── D ── M
@@ -143,22 +143,22 @@ A ── B ── C ── D ── M
        E ──── F ──
 ```
 
-**`git pull --rebase`** (`pull.rebase true`, recommended in Module 03) replays your commits on top, keeping history a straight line:
+**`git pull --rebase`** (`pull.rebase true`, Module 03-এ সুপারিশকৃত) আপনার commit গুলো উপরে আবার বসিয়ে দেয়, history একটি সরলরেখা থাকে:
 
 ```
 A ── B ── E ── F ── C' ── D'
 ```
 
 ```bash
-git pull --rebase        # one time
-git config --global pull.rebase true   # always (you probably did this in Module 03)
+git pull --rebase        # একবারের জন্য
+git config --global pull.rebase true   # সবসময় (সম্ভবত Module 03-এ করেছেন)
 ```
 
-If a pull reports a conflict, see [Module 08](08-branching-and-merging.md#85-merge-conflicts-dont-panic).
+Pull-এ conflict হলে [Module 08](08-branching-and-merging.md)-এর অংশ 8.5 দেখুন।
 
 ---
 
-## 7.6 Push rejected? (the #1 beginner error)
+## 7.6 Push rejected? (beginner-দের ১ নম্বর error)
 
 ```
 ! [rejected]        main -> main (fetch first)
@@ -166,101 +166,101 @@ error: failed to push some refs to 'github.com:user/repo.git'
 hint: Updates were rejected because the remote contains work that you do not have locally.
 ```
 
-Meaning: someone (maybe you, from another computer or the GitHub website) pushed commits you don't have. Git refuses to throw them away.
+মানে: কেউ (হয়তো আপনিই, অন্য কম্পিউটার বা GitHub website থেকে) এমন commit push করেছে যা আপনার কাছে নেই। Git সেগুলো ফেলে দিতে অস্বীকার করছে।
 
-**Fix:**
+**সমাধান:**
 
 ```bash
 git pull --rebase
 git push
 ```
 
-⚠️ **Never "fix" this with `git push --force`** on a shared branch: it deletes other people's commits from GitHub. If you truly must overwrite your **own** branch (e.g. after rebasing it), use the safer variant:
+⚠️ Shared branch-এ এটি **কখনো `git push --force` দিয়ে "ঠিক" করবেন না**: এটি GitHub থেকে অন্যদের commit মুছে দেয়। যদি সত্যিই **নিজের** branch overwrite করতে হয় (যেমন rebase করার পর), নিরাপদ বিকল্পটি ব্যবহার করুন:
 
 ```bash
 git push --force-with-lease
 ```
 
-It refuses if someone else pushed in the meantime.
+এর মধ্যে অন্য কেউ push করে থাকলে এটি অস্বীকার করে।
 
 ### "refusing to merge unrelated histories"
 
-Happens when you created a README on GitHub **and** have a separate local repo. Fix once:
+এটি হয় যখন আপনি GitHub-এ একটি README তৈরি করেছেন **এবং** আলাদা একটি local repo-ও আছে। একবার ঠিক করুন:
 
 ```bash
 git pull --no-rebase origin main --allow-unrelated-histories
-# resolve any conflicts, commit, then
+# conflict থাকলে সমাধান করুন, commit করুন, তারপর
 git push -u origin main
 ```
 
 ---
 
-## 7.7 Managing remotes
+## 7.7 Remote পরিচালনা
 
 ```bash
-git remote -v                                   # list remotes with URLs
-git remote add upstream https://github.com/original/repo.git   # add another remote
-git remote rename origin github                 # rename
-git remote set-url origin <new-url>             # change URL (e.g. repo renamed, HTTPS→SSH)
+git remote -v                                   # URL সহ remote-এর তালিকা
+git remote add upstream https://github.com/original/repo.git   # আরেকটি remote যোগ
+git remote rename origin github                 # নাম বদল
+git remote set-url origin <new-url>             # URL বদল (যেমন repo-র নাম বদলেছে, HTTPS→SSH)
 git remote remove upstream                      # remove (alias: rm)
-git remote show origin                          # detailed info: branches, tracking
-git remote prune origin                         # delete local refs to branches deleted on remote
+git remote show origin                          # বিস্তারিত তথ্য: branch, tracking
+git remote prune origin                         # remote-এ delete হওয়া branch-এর local ref মুছে দেয়
 ```
 
-### Pushing to two places at once (e.g. GitHub + GitLab backup)
+### একসাথে দুই জায়গায় push (যেমন GitHub + GitLab backup)
 
 ```bash
 git remote set-url --add --push origin https://github.com/user/repo.git
 git remote set-url --add --push origin https://gitlab.com/user/repo.git
-git push      # now goes to both
+git push      # এখন দুটোতেই যায়
 ```
 
 ---
 
-## 7.8 Remote branches and tracking
+## 7.8 Remote branch ও tracking
 
 ```bash
-git branch -r          # remote-tracking branches (origin/main, origin/dev…)
+git branch -r          # remote-tracking branch (origin/main, origin/dev…)
 git branch -a          # local + remote
-git branch -vv         # which remote branch each local branch tracks, and ahead/behind counts
-git switch dev         # if origin/dev exists, Git creates local dev tracking it automatically
-git push -u origin feature-x       # publish a new local branch
-git push origin --delete feature-x # delete a branch on GitHub
+git branch -vv         # প্রতিটি local branch কোন remote branch track করে, এবং ahead/behind সংখ্যা
+git switch dev         # origin/dev থাকলে Git স্বয়ংক্রিয়ভাবে সেটি track করা local dev তৈরি করে
+git push -u origin feature-x       # একটি নতুন local branch publish করা
+git push origin --delete feature-x # GitHub-এ একটি branch delete করা
 ```
 
 ---
 
-## 7.9 The everyday team loop
+## 7.9 প্রতিদিনের team loop
 
 ```bash
 git switch main
-git pull                      # 1. start from the latest code
-git switch -c fix-typo        # 2. make a branch (Module 08)
+git pull                      # 1. সর্বশেষ code থেকে শুরু করুন
+git switch -c fix-typo        # 2. একটি branch তৈরি করুন (Module 08)
 # …edit…
 git add .
 git commit -m "Fix typo in installation guide"   # 3. commit
-git push -u origin fix-typo   # 4. push the branch
-# 5. open a Pull Request on GitHub (Module 09)
+git push -u origin fix-typo   # 4. branch push করুন
+# 5. GitHub-এ একটি Pull Request খুলুন (Module 09)
 ```
 
 ---
 
-## ✅ Checkpoint: You can now…
+## ✅ Checkpoint: এখন আপনি পারবেন…
 
-- [ ] Create a repo on GitHub (web and `gh`) and push an existing local repo to it
-- [ ] Clone a repo over HTTPS and SSH
-- [ ] Explain the difference between `fetch` and `pull`, and merge vs rebase pulls
-- [ ] Fix a rejected push safely
-- [ ] Add, rename, change and remove remotes
+- [ ] GitHub-এ একটি repo তৈরি করে (web ও `gh`) একটি বিদ্যমান local repo push করতে
+- [ ] HTTPS ও SSH দিয়ে একটি repo clone করতে
+- [ ] `fetch` ও `pull`-এর পার্থক্য এবং merge vs rebase pull ব্যাখ্যা করতে
+- [ ] একটি rejected push নিরাপদে ঠিক করতে
+- [ ] Remote যোগ, নাম বদল, পরিবর্তন ও remove করতে
 
 ## 🧪 Practice
 
-1. Push your `git-practice` repo to a new private GitHub repo.
-2. On GitHub's website, edit `README.md` and commit there. Locally run `git fetch`, `git status`, then `git pull`.
-3. Make a local commit **and** another web edit, then try `git push` (it's rejected). Fix it with `git pull --rebase` and push.
-4. Clone your repo into a second folder (`git clone <url> practice-copy`). Commit in one, push, pull in the other.
-5. Switch your remote from HTTPS to SSH (or vice versa) and push again.
+1. আপনার `git-practice` repo একটি নতুন private GitHub repo-তে push করুন।
+2. GitHub-এর website-এ `README.md` edit করে সেখানেই commit করুন। Local-এ `git fetch`, `git status`, তারপর `git pull` চালান।
+3. একটি local commit **এবং** আরেকটি web edit করে `git push` চেষ্টা করুন (এটি reject হবে)। `git pull --rebase` দিয়ে ঠিক করে push করুন।
+4. আপনার repo একটি দ্বিতীয় folder-এ clone করুন (`git clone <url> practice-copy`)। একটিতে commit করে push করুন, অন্যটিতে pull করুন।
+5. আপনার remote HTTPS থেকে SSH-এ (বা উল্টো) বদলে আবার push করুন।
 
 ---
 
-[⬅ Previous: GitHub Account & Authentication](06-github-account-and-authentication.md) | [Course home](README.md) | [Next: Branching & Merging ➡](08-branching-and-merging.md)
+[⬅ পূর্ববর্তী: GitHub Account ও Authentication](06-github-account-and-authentication.md) | [Course home](README.md) | [পরবর্তী: Branching ও Merging ➡](08-branching-and-merging.md)

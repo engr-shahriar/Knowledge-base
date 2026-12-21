@@ -1,71 +1,71 @@
-# Git, GitHub & Gist: From Zero to Expert
+# Git, GitHub ও Gist: শূন্য থেকে Expert
 
-> A step-by-step course written by the voice of a senior DevOps engineer who has used Git every working day for 20 years.
-> You do **not** need to know anything about Git, programming or the command line to start. Follow the modules in order, type every command yourself, and by the end you will use Git and GitHub the way professionals do.
+> ২০ বছর ধরে প্রতিদিন Git ব্যবহার করা একজন senior DevOps engineer-এর দৃষ্টিভঙ্গি থেকে লেখা ধাপে ধাপে একটি course।
+> শুরু করার জন্য Git, programming বা command line সম্পর্কে আপনার কিছুই জানার দরকার **নেই**। Module গুলো ক্রমানুসারে পড়ুন, প্রতিটি command নিজে টাইপ করুন, আর শেষে আপনি professional-দের মতোই Git ও GitHub ব্যবহার করতে পারবেন।
 
 ---
 
-## How to use this course
+## এই course কীভাবে ব্যবহার করবেন
 
-1. **Go in order.** Each module builds on the one before it.
-2. **Type, don't copy-paste** (at least the first time). Your fingers learn faster than your eyes.
-3. **Do the "Practice" section** at the end of every module. It takes 10–20 minutes and is where real learning happens.
-4. **Use the checkpoints.** Each module ends with "You can now…". If you can't do those things yet, re-read before moving on.
-5. **Keep the cheat sheet open** ([Module 16](16-troubleshooting-and-cheatsheet.md)) while you work.
+1. **ক্রমানুসারে এগোন।** প্রতিটি module আগেরটার উপর ভিত্তি করে তৈরি।
+2. **Copy-paste না করে টাইপ করুন** (অন্তত প্রথমবার)। চোখের চেয়ে আঙুল দ্রুত শেখে।
+3. **প্রতিটি module-এর শেষে "Practice" অংশটি করুন।** এতে ১০–২০ মিনিট লাগে, আর আসল শেখা এখানেই হয়।
+4. **Checkpoint ব্যবহার করুন।** প্রতিটি module শেষ হয় "এখন আপনি পারবেন…" তালিকা দিয়ে। সেগুলো না পারলে পরের module-এ যাওয়ার আগে আবার পড়ুন।
+5. কাজ করার সময় **cheat sheet খোলা রাখুন** ([Module 16](16-troubleshooting-and-cheatsheet.md))।
 
-### Conventions used in this course
+### এই course-এ ব্যবহৃত চিহ্নগুলো
 
-| You see | It means |
+| আপনি দেখবেন | এর মানে |
 |---|---|
-| `git status` | A command you type in a terminal, then press **Enter** |
-| `$` at the start of a line | The Linux/macOS terminal prompt. **Don't type the `$`.** |
-| `PS>` at the start of a line | The Windows PowerShell prompt. **Don't type `PS>`.** |
-| `<your-name>` | A placeholder. Replace it **including the `< >`** with your own value |
-| 💡 | A tip from experience |
-| ⚠️ | A warning: read before you run the command |
-| 🧪 | A hands-on exercise |
+| `git status` | Terminal-এ টাইপ করে **Enter** চাপার মতো একটি command |
+| লাইনের শুরুতে `$` | Linux/macOS terminal-এর prompt। **`$` টাইপ করবেন না।** |
+| লাইনের শুরুতে `PS>` | Windows PowerShell-এর prompt। **`PS>` টাইপ করবেন না।** |
+| `<your-name>` | একটি placeholder। **`< >` সহ** পুরোটা নিজের মান দিয়ে বদলে দিন |
+| 💡 | অভিজ্ঞতা থেকে পাওয়া একটি টিপস |
+| ⚠️ | সতর্কতা: command চালানোর আগে পড়ুন |
+| 🧪 | হাতে-কলমে অনুশীলন |
 
 ---
 
-## The roadmap
+## Roadmap (শেখার পথ)
 
-### Level 1: Beginner (know nothing → use Git on your own computer)
+### Level 1: Beginner (কিছুই না জানা → নিজের কম্পিউটারে Git ব্যবহার)
 
-| # | Module | What you'll learn |
+| # | Module | যা শিখবেন |
 |---|---|---|
-| 01 | [What Is Version Control?](01-what-is-version-control.md) | Why Git exists, Git vs GitHub vs Gist, the core ideas in plain English |
-| 02 | [Installing Git](02-installing-git.md) | Install on Windows, Linux and macOS; open a terminal; verify it works |
-| 03 | [First-Time Configuration](03-first-time-configuration.md) | Set, view, change and **remove** your global user; config levels; editor; line endings |
-| 04 | [Your First Repository](04-your-first-repository.md) | `init`, `status`, `add`, `commit`, `log`, `diff`: the daily loop |
-| 05 | [Ignoring Files with .gitignore](05-gitignore.md) | Write `.gitignore` rules, global ignores, stop tracking files you committed by mistake |
+| 01 | [Version Control কী?](01-what-is-version-control.md) | Git কেন আছে, Git vs GitHub vs Gist, মূল ধারণাগুলো সহজ ভাষায় |
+| 02 | [Git Install করা](02-installing-git.md) | Windows, Linux ও macOS-এ install; terminal খোলা; কাজ করছে কিনা যাচাই |
+| 03 | [প্রথমবারের Configuration](03-first-time-configuration.md) | Global user set, দেখা, বদলানো ও **remove** করা; config level; editor; line ending |
+| 04 | [আপনার প্রথম Repository](04-your-first-repository.md) | `init`, `status`, `add`, `commit`, `log`, `diff`: প্রতিদিনের loop |
+| 05 | [.gitignore দিয়ে File Ignore করা](05-gitignore.md) | `.gitignore` rule লেখা, global ignore, ভুল করে commit করা file-এর tracking বন্ধ করা |
 
-### Level 2: Intermediate (work with GitHub and other people)
+### Level 2: Intermediate (GitHub ও অন্যদের সাথে কাজ)
 
-| # | Module | What you'll learn |
+| # | Module | যা শিখবেন |
 |---|---|---|
-| 06 | [GitHub Account & Authentication](06-github-account-and-authentication.md) | Create an account, SSH keys and HTTPS tokens on Linux and Windows, `gh` CLI login |
-| 07 | [Remotes: Push, Pull & Clone](07-remotes-push-pull-clone.md) | Connect a local repo to GitHub, push, pull, fetch, clone, manage remotes |
-| 08 | [Branching & Merging](08-branching-and-merging.md) | Branches, merges, merge conflicts and how to resolve them calmly |
-| 09 | [Collaborating on GitHub](09-collaborating-on-github.md) | Pull requests, forks, issues, code review, branch protection |
-| 10 | [Undoing Things Safely](10-undoing-changes.md) | `restore`, `reset`, `revert`, `amend`, `stash`, `reflog`: your safety net |
-| 11 | [GitHub Desktop & VS Code (GUI tools)](11-github-desktop-and-vscode.md) | Do everything with clicks instead of commands |
-| 12 | [GitHub Gist](12-github-gist.md) | Create, edit, clone and share Gists from the web, the CLI and Git |
+| 06 | [GitHub Account ও Authentication](06-github-account-and-authentication.md) | Account খোলা, Linux ও Windows-এ SSH key ও HTTPS token, `gh` CLI login |
+| 07 | [Remote: Push, Pull ও Clone](07-remotes-push-pull-clone.md) | Local repo-কে GitHub-এ যুক্ত করা, push, pull, fetch, clone, remote পরিচালনা |
+| 08 | [Branching ও Merging](08-branching-and-merging.md) | Branch, merge, merge conflict এবং শান্তভাবে সেগুলো সমাধান |
+| 09 | [GitHub-এ একসাথে কাজ](09-collaborating-on-github.md) | Pull request, fork, issue, code review, branch protection |
+| 10 | [নিরাপদে Undo করা](10-undoing-changes.md) | `restore`, `reset`, `revert`, `amend`, `stash`, `reflog`: আপনার safety net |
+| 11 | [GitHub Desktop ও VS Code (GUI tool)](11-github-desktop-and-vscode.md) | Command ছাড়া click করে সব কাজ |
+| 12 | [GitHub Gist](12-github-gist.md) | Web, CLI ও Git থেকে Gist তৈরি, edit, clone ও share |
 
-### Level 3: Expert (DevOps-grade Git)
+### Level 3: Expert (DevOps মানের Git)
 
-| # | Module | What you'll learn |
+| # | Module | যা শিখবেন |
 |---|---|---|
-| 13 | [Advanced Git](13-advanced-git.md) | Interactive rebase, cherry-pick, bisect, tags, worktrees, submodules, hooks, LFS, signed commits |
-| 14 | [GitHub Actions (CI/CD)](14-github-actions-cicd.md) | Automate tests and deployments with workflows, secrets and environments |
-| 15 | [Professional Workflows & Best Practices](15-workflows-and-best-practices.md) | Branching strategies, commit conventions, security, leaked secrets, repo hygiene |
-| 16 | [Troubleshooting & Cheat Sheet](16-troubleshooting-and-cheatsheet.md) | Fix the 25 most common errors; one-page command reference |
+| 13 | [Advanced Git](13-advanced-git.md) | Interactive rebase, cherry-pick, bisect, tag, worktree, submodule, hook, LFS, signed commit |
+| 14 | [GitHub Actions (CI/CD)](14-github-actions-cicd.md) | Workflow, secret ও environment দিয়ে test ও deployment automate করা |
+| 15 | [Professional Workflow ও Best Practice](15-workflows-and-best-practices.md) | Branching strategy, commit convention, security, leak হওয়া secret, repo-র পরিচ্ছন্নতা |
+| 16 | [Troubleshooting ও Cheat Sheet](16-troubleshooting-and-cheatsheet.md) | সবচেয়ে সাধারণ ২৫টি error-এর সমাধান; এক পাতার command reference |
 
 ---
 
-## What you need
+## যা যা লাগবে
 
-- A computer with **Windows 10/11**, **Linux** (Ubuntu, Debian, Fedora, etc.) or **macOS**
-- An internet connection
-- About **20–30 hours** total if you do every exercise (roughly 1–2 hours per module)
+- **Windows 10/11**, **Linux** (Ubuntu, Debian, Fedora ইত্যাদি) বা **macOS** সহ একটি কম্পিউটার
+- Internet সংযোগ
+- সব exercise করলে মোট প্রায় **২০–৩০ ঘণ্টা** (প্রতি module-এ মোটামুটি ১–২ ঘণ্টা)
 
-Ready? Start with **[Module 01: What Is Version Control?](01-what-is-version-control.md)**
+প্রস্তুত? শুরু করুন **[Module 01: Version Control কী?](01-what-is-version-control.md)** দিয়ে

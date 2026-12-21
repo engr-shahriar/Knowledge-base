@@ -1,14 +1,14 @@
-# Module 15: Professional Workflows & Best Practices
+# Module 15: Professional Workflow ও Best Practice
 
-[⬅ Previous: GitHub Actions](14-github-actions-cicd.md) | [Course home](README.md) | [Next: Troubleshooting & Cheat Sheet ➡](16-troubleshooting-and-cheatsheet.md)
+[⬅ পূর্ববর্তী: GitHub Actions](14-github-actions-cicd.md) | [Course home](README.md) | [পরবর্তী: Troubleshooting ও Cheat Sheet ➡](16-troubleshooting-and-cheatsheet.md)
 
-**Level:** Expert · **Time:** 1.5 hours · **Hands-on:** partly
+**Level:** Expert · **সময়:** ১.৫ ঘণ্টা · **Hands-on:** আংশিক
 
 ---
 
-## 15.1 Branching strategies: how teams organise branches
+## 15.1 Branching strategy: team কীভাবে branch সাজায়
 
-### GitHub Flow (simple, most popular for web apps and DevOps)
+### GitHub Flow (সহজ, web app ও DevOps-এ সবচেয়ে জনপ্রিয়)
 
 ```
 main ──●──────●──────────●──────●──▶  (always deployable)
@@ -16,20 +16,20 @@ main ──●──────●──────────●────
          ●──●  feature/a   ●──●  fix/b
 ```
 
-1. `main` is always deployable.
-2. Create a short-lived branch for every change.
-3. Open a PR, get review, CI passes.
-4. Merge to `main` → deploy automatically.
+1. `main` সবসময় deploy করার উপযোগী।
+2. প্রতিটি পরিবর্তনের জন্য একটি স্বল্পস্থায়ী branch তৈরি করুন।
+3. PR খুলুন, review নিন, CI pass করুক।
+4. `main`-এ merge → স্বয়ংক্রিয়ভাবে deploy।
 
-✅ Best for: continuous deployment, small/medium teams, SaaS, infrastructure repos.
+✅ সেরা: continuous deployment, ছোট/মাঝারি team, SaaS, infrastructure repo।
 
-### Trunk-Based Development (high-performing teams)
+### Trunk-Based Development (উচ্চ দক্ষ team)
 
-Everyone commits to `main` ("trunk") via **very** small PRs, merged at least daily. Unfinished features hide behind **feature flags**. Releases are cut from trunk.
+সবাই **খুবই** ছোট PR-এর মাধ্যমে `main` ("trunk")-এ commit করে, অন্তত প্রতিদিন merge হয়। অসম্পূর্ণ feature **feature flag**-এর আড়ালে লুকানো থাকে। Release trunk থেকে কাটা হয়।
 
-✅ Best for: mature teams with strong automated tests. Recommended by DORA research for high delivery performance.
+✅ সেরা: শক্তিশালী automated test সহ পরিপক্ব team। উচ্চ delivery performance-এর জন্য DORA গবেষণা এটি সুপারিশ করে।
 
-### Git Flow (structured, older)
+### Git Flow (কাঠামোবদ্ধ, পুরনো)
 
 ```
 main      ──●───────────────●───────▶  (production releases only, tagged)
@@ -41,24 +41,24 @@ develop   ──●────●──●───●───────●�
 feature        ●──●       ●  hotfix/…
 ```
 
-Long-lived `main` and `develop`, plus `feature/*`, `release/*`, `hotfix/*` branches.
+দীর্ঘস্থায়ী `main` ও `develop`, সাথে `feature/*`, `release/*`, `hotfix/*` branch।
 
-✅ Best for: software with scheduled, versioned releases (mobile apps, installed products, multiple supported versions). ⚠️ Heavyweight for web apps that deploy daily.
+✅ সেরা: নির্ধারিত, version-ভিত্তিক release-এর software (mobile app, install করা product, একাধিক supported version)। ⚠️ প্রতিদিন deploy হওয়া web app-এর জন্য ভারী।
 
-### Which one should you pick?
+### কোনটি বেছে নেবেন?
 
-| Situation | Choose |
+| পরিস্থিতি | বেছে নিন |
 |---|---|
-| Deploy whenever main changes | **GitHub Flow** |
-| Experienced team, strong tests, feature flags | **Trunk-Based** |
-| Versioned releases, support several versions | **Git Flow** (or GitHub Flow + `release/*` branches) |
-| Not sure | **GitHub Flow** |
+| main বদলালেই deploy | **GitHub Flow** |
+| অভিজ্ঞ team, শক্তিশালী test, feature flag | **Trunk-Based** |
+| Version-ভিত্তিক release, কয়েকটি version support | **Git Flow** (অথবা GitHub Flow + `release/*` branch) |
+| নিশ্চিত নন | **GitHub Flow** |
 
 ---
 
-## 15.2 Commit conventions: Conventional Commits
+## 15.2 Commit convention: Conventional Commits
 
-A widely used format that tools can read to generate changelogs and version numbers automatically:
+একটি বহুল ব্যবহৃত format যা tool পড়ে স্বয়ংক্রিয়ভাবে changelog ও version number তৈরি করতে পারে:
 
 ```
 <type>(<optional scope>): <description>
@@ -68,21 +68,21 @@ A widely used format that tools can read to generate changelogs and version numb
 [optional footer, e.g. BREAKING CHANGE: … or Closes #12]
 ```
 
-| Type | Use for |
+| Type | যার জন্য ব্যবহার |
 |---|---|
-| `feat` | A new feature (→ MINOR version) |
-| `fix` | A bug fix (→ PATCH version) |
-| `docs` | Documentation only |
-| `style` | Formatting, no code change |
-| `refactor` | Code change that's neither feature nor fix |
-| `perf` | Performance improvement |
-| `test` | Adding/fixing tests |
-| `build` | Build system, dependencies |
+| `feat` | একটি নতুন feature (→ MINOR version) |
+| `fix` | একটি bug fix (→ PATCH version) |
+| `docs` | শুধু documentation |
+| `style` | Formatting, code-এ কোনো পরিবর্তন নেই |
+| `refactor` | Code পরিবর্তন যা feature-ও নয়, fix-ও নয় |
+| `perf` | Performance উন্নতি |
+| `test` | Test যোগ/ঠিক করা |
+| `build` | Build system, dependency |
 | `ci` | CI configuration |
-| `chore` | Maintenance |
+| `chore` | রক্ষণাবেক্ষণ |
 | `feat!` / `BREAKING CHANGE:` | Breaking change (→ MAJOR version) |
 
-Examples:
+উদাহরণ:
 
 ```
 feat(auth): add login with GitHub
@@ -92,148 +92,148 @@ docs(readme): add Windows installation steps
 feat(api)!: remove deprecated v1 endpoints
 ```
 
-Tools: **commitlint** (enforces the format in a `commit-msg` hook), **release-please** or **semantic-release** (auto-versioning and changelogs).
+Tool: **commitlint** (একটি `commit-msg` hook-এ format বাধ্যতামূলক করে), **release-please** বা **semantic-release** (স্বয়ংক্রিয় versioning ও changelog)।
 
-### Commit hygiene rules
+### Commit পরিচ্ছন্নতার নিয়ম
 
-1. **One logical change per commit.** "Fix bug and reformat 30 files" should be two commits.
-2. **Commit often locally, clean up before PR** (interactive rebase, Module 13).
-3. **Never commit broken code to `main`.**
-4. **Don't commit generated files, dependencies or secrets** (Module 05).
-5. **Write messages for humans in 6 months.**
+1. **প্রতি commit-এ একটি যৌক্তিক পরিবর্তন।** "Bug fix এবং ৩০টি file reformat" দুটি commit হওয়া উচিত।
+2. **Local-এ প্রায়ই commit করুন, PR-এর আগে পরিষ্কার করুন** (interactive rebase, Module 13)।
+3. **কখনো `main`-এ ভাঙা code commit করবেন না।**
+4. **Generated file, dependency বা secret commit করবেন না** (Module 05)।
+5. **৬ মাস পরের মানুষের জন্য message লিখুন।**
 
 ---
 
-## 15.3 Repository hygiene checklist
+## 15.3 Repository পরিচ্ছন্নতার checklist
 
-Every serious repo should have:
+প্রতিটি গুরুত্বপূর্ণ repo-তে থাকা উচিত:
 
-| File | Purpose |
+| File | উদ্দেশ্য |
 |---|---|
-| `README.md` | What it is, how to install, run, test, deploy |
+| `README.md` | এটি কী, কীভাবে install, চালানো, test ও deploy করবেন |
 | `.gitignore` | Module 05 |
-| `.gitattributes` | Line endings, LFS (Modules 05 & 13) |
-| `LICENSE` | Required for open source (MIT, Apache-2.0, GPL…) |
-| `CONTRIBUTING.md` | How to contribute, branch/commit conventions |
-| `CODEOWNERS` | Automatic reviewers (Module 09) |
-| `SECURITY.md` | How to report vulnerabilities |
+| `.gitattributes` | Line ending, LFS (Module 05 ও 13) |
+| `LICENSE` | Open source-এর জন্য বাধ্যতামূলক (MIT, Apache-2.0, GPL…) |
+| `CONTRIBUTING.md` | কীভাবে contribute করবেন, branch/commit convention |
+| `CODEOWNERS` | স্বয়ংক্রিয় reviewer (Module 09) |
+| `SECURITY.md` | কীভাবে vulnerability report করবেন |
 | `.github/pull_request_template.md` | PR checklist |
 | `.github/workflows/` | CI/CD (Module 14) |
-| `.github/dependabot.yml` | Dependency updates |
-| `.pre-commit-config.yaml` | Local checks (Module 13) |
-| `CHANGELOG.md` | What changed in each version |
+| `.github/dependabot.yml` | Dependency update |
+| `.pre-commit-config.yaml` | Local check (Module 13) |
+| `CHANGELOG.md` | প্রতিটি version-এ কী বদলেছে |
 
-Plus repo settings: branch ruleset on `main`, delete branches automatically after merge (**Settings → General → Automatically delete head branches**), secret scanning and push protection on.
-
----
-
-## 15.4 Security best practices
-
-1. **Enable 2FA** on your account (required to contribute on GitHub anyway).
-2. **Use SSH keys with passphrases** or short-lived fine-grained tokens. Never classic tokens with all scopes and no expiry.
-3. **Sign commits** (Module 13).
-4. **Turn on secret scanning + push protection:** GitHub blocks pushes that contain known token formats (AWS keys, GitHub tokens, Slack tokens…). It's free for public repos.
-5. **Run gitleaks** in pre-commit and CI.
-6. **Least privilege:** give collaborators the lowest role they need (Read, Triage, Write, Maintain, Admin).
-7. **Protect `main`** with rulesets.
-8. **Review third-party Actions** and pin them (Module 14).
-9. **Audit access regularly:** remove ex-team members, old deploy keys and unused tokens.
+সাথে repo setting: `main`-এ branch ruleset, merge-এর পর branch স্বয়ংক্রিয়ভাবে delete (**Settings → General → Automatically delete head branches**), secret scanning ও push protection চালু।
 
 ---
 
-## 15.5 "I pushed a secret!" What now?
+## 15.4 Security best practice
 
-Act in this order:
+1. আপনার account-এ **2FA চালু করুন** (GitHub-এ contribute করতে এমনিতেই বাধ্যতামূলক)।
+2. **Passphrase সহ SSH key** বা স্বল্পমেয়াদি fine-grained token ব্যবহার করুন। কখনো সব scope ও মেয়াদহীন classic token নয়।
+3. **Commit sign করুন** (Module 13)।
+4. **Secret scanning + push protection চালু করুন:** GitHub পরিচিত token format (AWS key, GitHub token, Slack token…) থাকা push আটকে দেয়। Public repo-র জন্য free।
+5. Pre-commit ও CI-তে **gitleaks চালান**।
+6. **ন্যূনতম অধিকার:** collaborator-দের যতটুকু দরকার সবচেয়ে কম role দিন (Read, Triage, Write, Maintain, Admin)।
+7. Ruleset দিয়ে **`main` রক্ষা করুন**।
+8. **Third-party Action review করুন** ও pin করুন (Module 14)।
+9. **নিয়মিত access audit করুন:** প্রাক্তন team member, পুরনো deploy key ও অব্যবহৃত token সরান।
 
-1. **Revoke / rotate the secret immediately.** Assume it's been copied: bots scan GitHub for keys within minutes. Deleting the commit does **not** un-leak it.
-2. **Check for misuse:** cloud billing, access logs, audit logs.
-3. **Remove it from history** (so it isn't re-discovered later):
+---
+
+## 15.5 "আমি একটি secret push করে ফেলেছি!" এখন কী?
+
+এই ক্রমে কাজ করুন:
+
+1. **সাথে সাথে secret revoke / rotate করুন।** ধরে নিন এটি copy হয়ে গেছে: bot কয়েক মিনিটের মধ্যেই GitHub-এ key খোঁজে। Commit delete করলে ফাঁস হওয়া **ফেরানো যায় না**।
+2. **অপব্যবহার হয়েছে কিনা দেখুন:** cloud billing, access log, audit log।
+3. **History থেকে সরান** (যাতে পরে আবার খুঁজে না পাওয়া যায়):
    ```bash
    git clone --mirror git@github.com:me/repo.git
    cd repo.git
    git filter-repo --invert-paths --path config/secrets.env
-   # or replace the value everywhere:
+   # অথবা সব জায়গায় মানটি বদলে দিন:
    #   echo 'AKIAXXXXXXXX==>REMOVED' > replacements.txt
    #   git filter-repo --replace-text replacements.txt
    git push --force --mirror
    ```
-4. **Tell collaborators to re-clone** (their copies still contain it).
-5. If the repo is public or has forks, contact **GitHub Support** to purge cached views and PR references.
-6. **Prevent repeats:** add the file to `.gitignore`, add gitleaks/pre-commit, enable push protection, and move to a secrets manager (GitHub secrets, Vault, AWS Secrets Manager, Azure Key Vault).
+4. **Collaborator-দের আবার clone করতে বলুন** (তাদের copy-তে এখনো এটি আছে)।
+5. Repo public হলে বা fork থাকলে, cached view ও PR reference মুছতে **GitHub Support**-এর সাথে যোগাযোগ করুন।
+6. **আবার যাতে না হয়:** file-টি `.gitignore`-এ যোগ করুন, gitleaks/pre-commit যোগ করুন, push protection চালু করুন, এবং একটি secrets manager-এ যান (GitHub secrets, Vault, AWS Secrets Manager, Azure Key Vault)।
 
 ---
 
-## 15.6 Working on servers (DevOps scenarios)
+## 15.6 Server-এ কাজ (DevOps পরিস্থিতি)
 
-### Deploying with Git pull on a Linux server
+### একটি Linux server-এ Git pull দিয়ে deploy
 
 ```bash
-# One-time: generate a key on the server and add it as a read-only Deploy Key (Module 06)
+# একবার: server-এ একটি key তৈরি করে read-only Deploy Key হিসেবে যোগ করুন (Module 06)
 sudo -u deploy ssh-keygen -t ed25519 -C "deploy@web01" -f /home/deploy/.ssh/id_ed25519 -N ""
 sudo -u deploy git clone git@github.com:org/site.git /var/www/site
 
-# Each deploy:
+# প্রতিটি deploy-তে:
 cd /var/www/site
 git fetch --all --tags
-git checkout --force v1.4.2         # deploy a specific tag, not "whatever is on main"
+git checkout --force v1.4.2         # "main-এ যা আছে" নয়, একটি নির্দিষ্ট tag deploy করুন
 ```
 
-💡 Better long-term: let CI build an artifact or container image and deploy that, instead of `git pull` on production servers.
+💡 দীর্ঘমেয়াদে ভালো: production server-এ `git pull` না করে, CI-কে একটি artifact বা container image build করতে দিন এবং সেটি deploy করুন।
 
-### Useful settings for servers and CI
+### Server ও CI-এর জন্য কাজের setting
 
 ```bash
-git config --global --add safe.directory /var/www/site   # fixes "detected dubious ownership" errors
+git config --global --add safe.directory /var/www/site   # "detected dubious ownership" error ঠিক করে
 git config --global core.sshCommand "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes"
-GIT_TERMINAL_PROMPT=0 git pull     # fail instead of waiting for a password prompt
+GIT_TERMINAL_PROMPT=0 git pull     # password prompt-এর অপেক্ষা না করে ব্যর্থ হয়
 ```
 
-### Infrastructure as Code in Git (GitOps)
+### Git-এ Infrastructure as Code (GitOps)
 
-- Keep Terraform/Ansible/Kubernetes manifests in Git, reviewed through PRs like application code.
-- `terraform plan` runs in CI on PRs and is posted as a comment; `apply` runs after merge with approval.
-- GitOps tools (**Argo CD**, **Flux**) watch a Git repo and make the cluster match it. **Rollback = `git revert`.**
+- Terraform/Ansible/Kubernetes manifest Git-এ রাখুন, application code-এর মতোই PR-এর মাধ্যমে review করুন।
+- PR-এ CI-তে `terraform plan` চলে এবং comment হিসেবে post হয়; merge-এর পর approval সহ `apply` চলে।
+- GitOps tool (**Argo CD**, **Flux**) একটি Git repo নজরে রাখে এবং cluster-কে তার সাথে মিলিয়ে নেয়। **Rollback = `git revert`।**
 
 ---
 
 ## 15.7 Monorepo vs polyrepo
 
-| | Monorepo (one repo, many projects) | Polyrepo (one repo per project) |
+| | Monorepo (একটি repo, অনেক project) | Polyrepo (প্রতি project-এ একটি repo) |
 |---|---|---|
-| ✅ | Atomic changes across projects, shared tooling, one place to search | Clear ownership, simple CI, smaller clones |
-| ⚠️ | Needs path-filtered CI, sparse-checkout, CODEOWNERS at scale | Cross-repo changes need many PRs; version drift |
+| ✅ | Project জুড়ে একসাথে পরিবর্তন, shared tooling, খোঁজার এক জায়গা | স্পষ্ট মালিকানা, সহজ CI, ছোট clone |
+| ⚠️ | Path-filtered CI, sparse-checkout, বড় পরিসরে CODEOWNERS লাগে | Repo জুড়ে পরিবর্তনে অনেক PR; version-এর অমিল |
 
-Helpful Git features for big repos: `git clone --filter=blob:none`, `git sparse-checkout`, `git maintenance start`, `git worktree`.
-
----
-
-## 15.8 Habits of a Git expert
-
-- `git status` and `git diff --staged` before every commit.
-- Pull/rebase from `main` daily; keep branches alive for days, not weeks.
-- Small PRs with clear descriptions; review others' PRs promptly.
-- Never force-push shared branches; use `--force-with-lease` on your own.
-- Tag every release; automate changelogs.
-- Know your safety nets: `reflog`, `revert`, `stash`, backups (GitHub is not a backup of last resort; mirror critical repos).
-- Automate checks (pre-commit, CI) so humans review logic, not formatting.
+বড় repo-র জন্য সহায়ক Git feature: `git clone --filter=blob:none`, `git sparse-checkout`, `git maintenance start`, `git worktree`।
 
 ---
 
-## ✅ Checkpoint: You can now…
+## 15.8 একজন Git expert-এর অভ্যাস
 
-- [ ] Compare GitHub Flow, Trunk-Based and Git Flow and pick one for a team
-- [ ] Write Conventional Commit messages
-- [ ] Set up a professional repository with all standard files and settings
-- [ ] Respond correctly to a leaked secret, in the right order
-- [ ] Deploy safely from Git on a server and explain GitOps
+- প্রতিটি commit-এর আগে `git status` ও `git diff --staged`।
+- প্রতিদিন `main` থেকে pull/rebase; branch কয়েক দিন বাঁচিয়ে রাখুন, সপ্তাহ নয়।
+- পরিষ্কার বিবরণ সহ ছোট PR; অন্যদের PR দ্রুত review করুন।
+- Shared branch-এ কখনো force-push নয়; নিজের branch-এ `--force-with-lease`।
+- প্রতিটি release tag করুন; changelog automate করুন।
+- আপনার safety net জানুন: `reflog`, `revert`, `stash`, backup (GitHub শেষ ভরসার backup নয়; গুরুত্বপূর্ণ repo mirror করুন)।
+- Check automate করুন (pre-commit, CI) যাতে মানুষ formatting নয়, logic review করে।
+
+---
+
+## ✅ Checkpoint: এখন আপনি পারবেন…
+
+- [ ] GitHub Flow, Trunk-Based ও Git Flow তুলনা করে একটি team-এর জন্য একটি বেছে নিতে
+- [ ] Conventional Commit message লিখতে
+- [ ] সব standard file ও setting সহ একটি professional repository set up করতে
+- [ ] ফাঁস হওয়া secret-এর ক্ষেত্রে সঠিক ক্রমে সঠিক পদক্ষেপ নিতে
+- [ ] একটি server-এ Git থেকে নিরাপদে deploy করতে এবং GitOps ব্যাখ্যা করতে
 
 ## 🧪 Practice
 
-1. Write the `CONTRIBUTING.md` for your `git-practice` repo describing GitHub Flow and Conventional Commits.
-2. Add `SECURITY.md`, a PR template and CODEOWNERS.
-3. Turn on secret scanning and push protection. Then install gitleaks, put a fake key like `AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY` in a file and run `gitleaks detect` (or `gitleaks git` on newer versions) to see it flagged. Delete the file afterwards.
-4. Rewrite your last 5 commit messages in Conventional Commits format using `git rebase -i` (on a practice branch).
+1. আপনার `git-practice` repo-র জন্য GitHub Flow ও Conventional Commits বর্ণনা করে `CONTRIBUTING.md` লিখুন।
+2. `SECURITY.md`, একটি PR template ও CODEOWNERS যোগ করুন।
+3. Secret scanning ও push protection চালু করুন। তারপর gitleaks install করে একটি file-এ `AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`-এর মতো একটি নকল key রাখুন এবং `gitleaks detect` (নতুন version-এ `gitleaks git`) চালিয়ে দেখুন এটি ধরা পড়ে। পরে file-টি delete করুন।
+4. (একটি practice branch-এ) `git rebase -i` দিয়ে আপনার শেষ ৫টি commit message Conventional Commits format-এ আবার লিখুন।
 
 ---
 
-[⬅ Previous: GitHub Actions](14-github-actions-cicd.md) | [Course home](README.md) | [Next: Troubleshooting & Cheat Sheet ➡](16-troubleshooting-and-cheatsheet.md)
+[⬅ পূর্ববর্তী: GitHub Actions](14-github-actions-cicd.md) | [Course home](README.md) | [পরবর্তী: Troubleshooting ও Cheat Sheet ➡](16-troubleshooting-and-cheatsheet.md)

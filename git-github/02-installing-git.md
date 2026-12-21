@@ -1,79 +1,79 @@
-# Module 02: Installing Git
+# Module 02: Git Install করা
 
-[⬅ Previous: What Is Version Control?](01-what-is-version-control.md) | [Course home](README.md) | [Next: First-Time Configuration ➡](03-first-time-configuration.md)
+[⬅ পূর্ববর্তী: Version Control কী?](01-what-is-version-control.md) | [Course home](README.md) | [পরবর্তী: প্রথমবারের Configuration ➡](03-first-time-configuration.md)
 
-**Level:** Beginner · **Time:** 30–45 minutes · **Hands-on:** yes
+**Level:** Beginner · **সময়:** ৩০–৪৫ মিনিট · **Hands-on:** হ্যাঁ
 
 ---
 
-## 2.1 What is a terminal (and why we use it)?
+## 2.1 Terminal কী (আর আমরা কেন এটি ব্যবহার করি)?
 
-A **terminal** (also called command line, shell, console) is a window where you type commands instead of clicking. Git has graphical tools too (Module 11), but:
+**Terminal** (command line, shell বা console-ও বলা হয়) হলো একটি window যেখানে click না করে command টাইপ করে কাজ করা হয়। Git-এর graphical tool-ও আছে (Module 11), তবে:
 
-- Every Git tutorial, error message and Stack Overflow answer uses commands.
-- Servers (where DevOps engineers spend their time) usually have **no** graphical interface.
-- Commands are faster and can be scripted.
+- প্রতিটি Git tutorial, error message ও Stack Overflow উত্তর command ব্যবহার করে।
+- Server-এ (যেখানে DevOps engineer-রা সময় কাটান) সাধারণত কোনো graphical interface **থাকে না**।
+- Command দ্রুততর এবং script করা যায়।
 
-| OS | Terminal to use in this course |
+| OS | এই course-এ যে terminal ব্যবহার করবেন |
 |---|---|
-| Windows | **Git Bash** (installed with Git) or **PowerShell** / **Windows Terminal** |
-| Linux | **Terminal** (Ctrl+Alt+T on Ubuntu) |
-| macOS | **Terminal** (Cmd+Space, type "Terminal") |
+| Windows | **Git Bash** (Git-এর সাথে install হয়) অথবা **PowerShell** / **Windows Terminal** |
+| Linux | **Terminal** (Ubuntu-তে Ctrl+Alt+T) |
+| macOS | **Terminal** (Cmd+Space চেপে "Terminal" টাইপ করুন) |
 
-💡 On Windows, **Git Bash** gives you Linux-style commands (`ls`, `cat`, `rm`), so every example in this course works the same on all systems. We recommend it for beginners.
+💡 Windows-এ **Git Bash** আপনাকে Linux-এর মতো command (`ls`, `cat`, `rm`) দেয়, ফলে এই course-এর প্রতিটি উদাহরণ সব system-এ একইভাবে কাজ করে। Beginner-দের জন্য আমরা এটিই সুপারিশ করি।
 
-### Five terminal commands you need right now
+### এখনই যে পাঁচটি terminal command লাগবে
 
-| Task | Linux / macOS / Git Bash | Windows PowerShell |
+| কাজ | Linux / macOS / Git Bash | Windows PowerShell |
 |---|---|---|
-| Where am I? | `pwd` | `pwd` (or `Get-Location`) |
-| List files | `ls` (`ls -la` shows hidden files) | `ls` (or `dir`; `dir -Force` shows hidden) |
-| Go into a folder | `cd foldername` | `cd foldername` |
-| Go up one folder | `cd ..` | `cd ..` |
-| Make a folder | `mkdir myfolder` | `mkdir myfolder` |
+| আমি কোথায় আছি? | `pwd` | `pwd` (বা `Get-Location`) |
+| File-এর তালিকা | `ls` (`ls -la` লুকানো file-ও দেখায়) | `ls` (বা `dir`; `dir -Force` লুকানো file দেখায়) |
+| একটি folder-এ ঢোকা | `cd foldername` | `cd foldername` |
+| এক folder উপরে যাওয়া | `cd ..` | `cd ..` |
+| Folder তৈরি | `mkdir myfolder` | `mkdir myfolder` |
 
 ---
 
-## 2.2 Install on Windows
+## 2.2 Windows-এ Install
 
-### Option A: Official installer (recommended for beginners)
+### Option A: Official installer (beginner-দের জন্য সুপারিশকৃত)
 
-1. Go to **https://git-scm.com/downloads/win** and download the 64-bit "Git for Windows Setup".
-2. Run the installer. The defaults are fine for almost everyone. The screens worth knowing about:
-   - **Choosing the default editor:** pick **"Use Visual Studio Code"** if you have it, or **Notepad**. Avoid Vim unless you know it (you'll get stuck in it otherwise!).
-   - **Adjusting the name of the initial branch:** choose **"Override the default branch name"** and type `main`.
-   - **Adjusting your PATH:** keep **"Git from the command line and also from 3rd-party software"**.
-   - **SSH executable:** keep **"Use bundled OpenSSH"**.
-   - **HTTPS transport backend:** keep **"Use the native Windows Secure Channel library"** (works best on company networks).
-   - **Line ending conversions:** keep **"Checkout Windows-style, commit Unix-style line endings"**.
-   - **Credential helper:** keep **"Git Credential Manager"** (this handles GitHub logins for you).
-3. Click **Install**, then **Finish**.
+1. **https://git-scm.com/downloads/win**-এ গিয়ে 64-bit "Git for Windows Setup" download করুন।
+2. Installer চালান। প্রায় সবার জন্য default গুলোই ঠিক আছে। যে screen গুলো জানা দরকার:
+   - **Choosing the default editor:** VS Code থাকলে **"Use Visual Studio Code"** বেছে নিন, নইলে **Notepad**। Vim জানা না থাকলে এড়িয়ে চলুন (নইলে এর ভেতরে আটকে যাবেন!)।
+   - **Adjusting the name of the initial branch:** **"Override the default branch name"** বেছে `main` টাইপ করুন।
+   - **Adjusting your PATH:** **"Git from the command line and also from 3rd-party software"** রাখুন।
+   - **SSH executable:** **"Use bundled OpenSSH"** রাখুন।
+   - **HTTPS transport backend:** **"Use the native Windows Secure Channel library"** রাখুন (company network-এ সবচেয়ে ভালো কাজ করে)।
+   - **Line ending conversions:** **"Checkout Windows-style, commit Unix-style line endings"** রাখুন।
+   - **Credential helper:** **"Git Credential Manager"** রাখুন (এটি আপনার হয়ে GitHub login সামলায়)।
+3. **Install**, তারপর **Finish** click করুন।
 
-### Option B: Command line with winget (Windows 10/11)
+### Option B: winget দিয়ে command line থেকে (Windows 10/11)
 
-Open **PowerShell** and run:
+**PowerShell** খুলে চালান:
 
 ```powershell
 PS> winget install --id Git.Git -e --source winget
 ```
 
-Close and reopen the terminal afterwards so it picks up the new PATH.
+এরপর terminal বন্ধ করে আবার খুলুন যাতে নতুন PATH ধরতে পারে।
 
-### Verify
+### যাচাই করুন
 
-Open **Git Bash** (Start menu → "Git Bash") or PowerShell:
+**Git Bash** (Start menu → "Git Bash") বা PowerShell খুলুন:
 
 ```bash
 git --version
 ```
 
-You should see something like `git version 2.xx.x.windows.1`. Any recent 2.x version is fine.
+`git version 2.xx.x.windows.1`-এর মতো কিছু দেখা উচিত। যেকোনো সাম্প্রতিক 2.x version-ই চলবে।
 
 ---
 
-## 2.3 Install on Linux
+## 2.3 Linux-এ Install
 
-Use your distribution's package manager:
+আপনার distribution-এর package manager ব্যবহার করুন:
 
 ```bash
 # Ubuntu / Debian / Linux Mint
@@ -89,11 +89,11 @@ $ sudo pacman -S git
 # openSUSE
 $ sudo zypper install git
 
-# Alpine (common in Docker containers)
+# Alpine (Docker container-এ প্রচলিত)
 $ apk add git
 ```
 
-💡 **Want the newest Git on Ubuntu?** The default package can lag behind. The official Git maintainers' PPA gives you the latest stable version:
+💡 **Ubuntu-তে সবচেয়ে নতুন Git চান?** Default package পিছিয়ে থাকতে পারে। Git maintainer-দের official PPA সর্বশেষ stable version দেয়:
 
 ```bash
 $ sudo add-apt-repository ppa:git-core/ppa
@@ -101,7 +101,7 @@ $ sudo apt update
 $ sudo apt install -y git
 ```
 
-Verify:
+যাচাই:
 
 ```bash
 $ git --version
@@ -110,62 +110,62 @@ git version 2.xx.x
 
 ---
 
-## 2.4 Install on macOS
+## 2.4 macOS-এ Install
 
-Pick one:
+যেকোনো একটি বেছে নিন:
 
 ```bash
-# Option 1: Apple's command line tools (quickest)
+# Option 1: Apple-এর command line tools (সবচেয়ে দ্রুত)
 $ xcode-select --install
 
-# Option 2: Homebrew (gives you the newest version; recommended for developers)
+# Option 2: Homebrew (সবচেয়ে নতুন version দেয়; developer-দের জন্য সুপারিশকৃত)
 $ brew install git
 ```
 
-Verify with `git --version`.
+`git --version` দিয়ে যাচাই করুন।
 
 ---
 
-## 2.5 Optional but recommended extras
+## 2.5 ঐচ্ছিক কিন্তু সুপারিশকৃত extra
 
-| Tool | What it does | Install |
+| Tool | কী করে | Install |
 |---|---|---|
-| **GitHub CLI (`gh`)** | Log in to GitHub, create repos, PRs and Gists from the terminal | Windows: `winget install --id GitHub.cli` · Ubuntu/Debian: see https://github.com/cli/cli/blob/trunk/docs/install_linux.md · macOS: `brew install gh` |
-| **GitHub Desktop** | A free graphical app for Git and GitHub (Module 11) | https://desktop.github.com (Windows and macOS) |
-| **VS Code** | A free code editor with excellent Git support | https://code.visualstudio.com |
+| **GitHub CLI (`gh`)** | Terminal থেকে GitHub-এ login, repo, PR ও Gist তৈরি | Windows: `winget install --id GitHub.cli` · Ubuntu/Debian: https://github.com/cli/cli/blob/trunk/docs/install_linux.md দেখুন · macOS: `brew install gh` |
+| **GitHub Desktop** | Git ও GitHub-এর জন্য একটি free graphical app (Module 11) | https://desktop.github.com (Windows ও macOS) |
+| **VS Code** | চমৎকার Git support সহ একটি free code editor | https://code.visualstudio.com |
 
-We'll use these later. You can install them now or when you get there.
+এগুলো আমরা পরে ব্যবহার করব। এখনই install করতে পারেন অথবা সেখানে পৌঁছে।
 
 ---
 
-## 2.6 Getting help from Git itself
+## 2.6 Git-এর কাছ থেকেই সাহায্য নেওয়া
 
-Git has built-in documentation for every command:
+Git-এ প্রতিটি command-এর জন্য built-in documentation আছে:
 
 ```bash
-git help              # list common commands
-git help commit       # full manual for "commit" (opens a browser on Windows)
-git commit -h         # short summary of options, right in the terminal
+git help              # প্রচলিত command-এর তালিকা
+git help commit       # "commit"-এর পূর্ণ manual (Windows-এ browser-এ খোলে)
+git commit -h         # option-গুলোর সংক্ষিপ্ত সারাংশ, সরাসরি terminal-এ
 ```
 
-💡 If a command ever opens a screen you can't get out of (a "pager"), press **`q`** to quit. If you're stuck in the **Vim** editor, press **`Esc`**, then type **`:q!`** and press **Enter** (quit without saving) or **`:wq`** (save and quit).
+💡 কোনো command এমন screen খুলে দিলে যেখান থেকে বের হতে পারছেন না (একটি "pager"), **`q`** চেপে বের হন। **Vim** editor-এ আটকে গেলে **`Esc`** চাপুন, তারপর **`:q!`** টাইপ করে **Enter** (save না করে বের হওয়া) অথবা **`:wq`** (save করে বের হওয়া)।
 
 ---
 
-## ✅ Checkpoint: You can now…
+## ✅ Checkpoint: এখন আপনি পারবেন…
 
-- [ ] Open a terminal on your operating system
-- [ ] Move between folders with `cd`, list files with `ls`
-- [ ] Run `git --version` and see a version number
-- [ ] Get help with `git <command> -h`
-- [ ] Escape from a pager (`q`) or Vim (`Esc` then `:q!`)
+- [ ] নিজের operating system-এ terminal খুলতে
+- [ ] `cd` দিয়ে folder-এর মধ্যে চলাফেরা করতে, `ls` দিয়ে file-এর তালিকা দেখতে
+- [ ] `git --version` চালিয়ে একটি version number দেখতে
+- [ ] `git <command> -h` দিয়ে সাহায্য নিতে
+- [ ] Pager (`q`) বা Vim (`Esc` তারপর `:q!`) থেকে বের হতে
 
 ## 🧪 Practice
 
-1. Open your terminal and run `pwd`, then `ls`.
-2. Create a practice folder: `mkdir git-practice` then `cd git-practice`. We will use it in Module 04.
-3. Run `git commit -h` and skim the options. Press `q` if needed.
+1. Terminal খুলে `pwd`, তারপর `ls` চালান।
+2. একটি practice folder তৈরি করুন: `mkdir git-practice` তারপর `cd git-practice`। এটি Module 04-এ ব্যবহার করব।
+3. `git commit -h` চালিয়ে option-গুলো একনজর দেখুন। দরকার হলে `q` চাপুন।
 
 ---
 
-[⬅ Previous: What Is Version Control?](01-what-is-version-control.md) | [Course home](README.md) | [Next: First-Time Configuration ➡](03-first-time-configuration.md)
+[⬅ পূর্ববর্তী: Version Control কী?](01-what-is-version-control.md) | [Course home](README.md) | [পরবর্তী: প্রথমবারের Configuration ➡](03-first-time-configuration.md)

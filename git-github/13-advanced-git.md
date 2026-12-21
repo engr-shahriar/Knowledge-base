@@ -1,23 +1,23 @@
 # Module 13: Advanced Git
 
-[⬅ Previous: GitHub Gist](12-github-gist.md) | [Course home](README.md) | [Next: GitHub Actions (CI/CD) ➡](14-github-actions-cicd.md)
+[⬅ পূর্ববর্তী: GitHub Gist](12-github-gist.md) | [Course home](README.md) | [পরবর্তী: GitHub Actions (CI/CD) ➡](14-github-actions-cicd.md)
 
-**Level:** Expert · **Time:** 3 hours · **Hands-on:** yes
+**Level:** Expert · **সময়:** ৩ ঘণ্টা · **Hands-on:** হ্যাঁ
 
-These are the tools that separate "uses Git" from "is the Git person on the team".
+এই tool গুলোই "Git ব্যবহার করে" আর "team-এর Git বিশেষজ্ঞ"-এর মধ্যে পার্থক্য গড়ে দেয়।
 
 ---
 
-## 13.1 Interactive rebase: rewrite your local history
+## 13.1 Interactive rebase: আপনার local history নতুন করে লেখা
 
-Before opening a PR, you often have messy commits like "wip", "fix", "fix again", "typo". Interactive rebase lets you clean them up.
+PR খোলার আগে প্রায়ই "wip", "fix", "fix again", "typo"-এর মতো এলোমেলো commit থাকে। Interactive rebase দিয়ে সেগুলো পরিষ্কার করা যায়।
 
 ```bash
-git rebase -i HEAD~4        # edit the last 4 commits
-# or: git rebase -i main    # everything on this branch since it left main
+git rebase -i HEAD~4        # শেষ ৪টি commit edit
+# অথবা: git rebase -i main  # main থেকে বেরোনোর পর এই branch-এর সবকিছু
 ```
 
-Your editor opens:
+আপনার editor খোলে:
 
 ```
 pick a1b2c3d Add login form
@@ -26,19 +26,19 @@ pick c3d4e5f fix typo
 pick d4e5f6a Add password validation
 ```
 
-Change the word at the start of each line:
+প্রতিটি লাইনের শুরুর শব্দটি বদলান:
 
-| Command | Does |
+| Command | কাজ |
 |---|---|
-| `pick` (p) | Keep the commit as is |
-| `reword` (r) | Keep it but edit the message |
-| `edit` (e) | Stop here so you can change the commit's content |
-| `squash` (s) | Merge into the previous commit, combine messages |
-| `fixup` (f) | Merge into the previous commit, **discard** this message |
-| `drop` (d) | Delete the commit |
-| (reorder lines) | Reorder commits |
+| `pick` (p) | Commit যেমন আছে রাখুন |
+| `reword` (r) | রাখুন কিন্তু message edit করুন |
+| `edit` (e) | এখানে থামুন যাতে commit-এর content বদলাতে পারেন |
+| `squash` (s) | আগের commit-এর সাথে মেলান, message একত্র করুন |
+| `fixup` (f) | আগের commit-এর সাথে মেলান, এই message **বাদ দিন** |
+| `drop` (d) | Commit মুছে দিন |
+| (লাইনের ক্রম বদল) | Commit-এর ক্রম বদল |
 
-Example:
+উদাহরণ:
 
 ```
 pick a1b2c3d Add login form
@@ -47,78 +47,78 @@ fixup c3d4e5f fix typo
 pick d4e5f6a Add password validation
 ```
 
-Save and close → two clean commits. Then `git push --force-with-lease` if the branch was already pushed (only your own feature branch!).
+Save করে বন্ধ করুন → দুটি পরিষ্কার commit। Branch আগেই push হয়ে থাকলে তারপর `git push --force-with-lease` (শুধু নিজের feature branch-এ!)।
 
 ### Autosquash workflow (pro)
 
 ```bash
-git commit --fixup a1b2c3d          # creates "fixup! Add login form"
-git rebase -i --autosquash main     # automatically places and marks it as fixup
-git config --global rebase.autoSquash true   # make it default
+git commit --fixup a1b2c3d          # "fixup! Add login form" তৈরি করে
+git rebase -i --autosquash main     # স্বয়ংক্রিয়ভাবে জায়গামতো বসিয়ে fixup চিহ্নিত করে
+git config --global rebase.autoSquash true   # default বানান
 ```
 
-If anything goes wrong: `git rebase --abort`, or after the fact, `git reflog`.
+কিছু ভুল হলে: `git rebase --abort`, অথবা পরে `git reflog`।
 
 ---
 
-## 13.2 Cherry-pick: copy specific commits
+## 13.2 Cherry-pick: নির্দিষ্ট commit copy করা
 
-Take one commit from another branch and apply it to the current one, e.g. a bug fix that needs to go into a release branch too:
+অন্য branch থেকে একটি commit নিয়ে current-এ apply করুন, যেমন একটি bug fix যা একটি release branch-এও যেতে হবে:
 
 ```bash
 git switch release/2.3
-git cherry-pick 9f8e7d6               # one commit
-git cherry-pick a1b2c3d..d4e5f6a      # a range (excludes a1b2c3d itself)
-git cherry-pick -x 9f8e7d6            # adds "(cherry picked from commit …)" to the message: good for traceability
-git cherry-pick --abort               # if conflicts get messy
+git cherry-pick 9f8e7d6               # একটি commit
+git cherry-pick a1b2c3d..d4e5f6a      # একটি পরিসর (a1b2c3d নিজে বাদ)
+git cherry-pick -x 9f8e7d6            # message-এ "(cherry picked from commit …)" যোগ করে: traceability-র জন্য ভালো
+git cherry-pick --abort               # conflict জটিল হলে
 ```
 
 ---
 
-## 13.3 Tags and releases
+## 13.3 Tag ও release
 
-**Tags** mark important points, usually versions (`v1.0.0`). Unlike branches, they don't move.
+**Tag** গুরুত্বপূর্ণ বিন্দু চিহ্নিত করে, সাধারণত version (`v1.0.0`)। Branch-এর মতো tag সরে না।
 
 ```bash
-git tag                                   # list
-git tag v1.0.0                            # lightweight tag (just a name)
-git tag -a v1.0.0 -m "First stable release"   # annotated tag (author, date, message): use these for releases
-git tag -a v0.9.0 9f8e7d6 -m "Beta"       # tag an older commit
+git tag                                   # তালিকা
+git tag v1.0.0                            # lightweight tag (শুধু একটি নাম)
+git tag -a v1.0.0 -m "First stable release"   # annotated tag (author, তারিখ, message): release-এর জন্য এটিই ব্যবহার করুন
+git tag -a v0.9.0 9f8e7d6 -m "Beta"       # একটি পুরনো commit tag করা
 git show v1.0.0
 
-git push origin v1.0.0                    # tags are NOT pushed by default!
-git push origin --tags                    # push all tags
-git push --follow-tags                    # push commits + annotated tags that point to them
+git push origin v1.0.0                    # tag default-এ push হয় না!
+git push origin --tags                    # সব tag push
+git push --follow-tags                    # commit + তাদের দিকে নির্দেশ করা annotated tag push
 
-git tag -d v1.0.0                         # delete local
-git push origin --delete v1.0.0           # delete remote
+git tag -d v1.0.0                         # local delete
+git push origin --delete v1.0.0           # remote delete
 ```
 
 **Semantic Versioning (SemVer):** `MAJOR.MINOR.PATCH`
 
-- **MAJOR** (2.0.0): breaking changes
-- **MINOR** (1.4.0): new features, backward compatible
-- **PATCH** (1.4.2): bug fixes
+- **MAJOR** (2.0.0): পুরনো সংস্করণের সাথে বেমানান (breaking) পরিবর্তন
+- **MINOR** (1.4.0): নতুন feature, পুরনোর সাথে মানানসই
+- **PATCH** (1.4.2): bug fix
 
-Create a GitHub Release from a tag: `gh release create v1.0.0 --generate-notes` (auto-writes notes from merged PRs).
+একটি tag থেকে GitHub Release তৈরি: `gh release create v1.0.0 --generate-notes` (merge হওয়া PR থেকে স্বয়ংক্রিয়ভাবে note লেখে)।
 
 ---
 
-## 13.4 git bisect: find the commit that broke things
+## 13.4 git bisect: কোন commit জিনিস ভেঙেছে খুঁজে বের করা
 
-Something worked in `v1.0.0` but is broken now, and there are 300 commits in between. `bisect` does a binary search: about 9 steps instead of 300.
+`v1.0.0`-এ কিছু একটা কাজ করত কিন্তু এখন ভাঙা, আর মাঝে ৩০০টি commit। `bisect` binary search করে: ৩০০ ধাপের বদলে প্রায় ৯ ধাপ।
 
 ```bash
 git bisect start
-git bisect bad                 # current commit is broken
-git bisect good v1.0.0         # this one was fine
-# Git checks out a commit in the middle. Test it, then tell Git:
-git bisect good                # or: git bisect bad
-# ...repeat until Git says: "a1b2c3d is the first bad commit"
-git bisect reset               # go back to where you started
+git bisect bad                 # বর্তমান commit ভাঙা
+git bisect good v1.0.0         # এটি ঠিক ছিল
+# Git মাঝখানের একটি commit checkout করে। Test করে Git-কে বলুন:
+git bisect good                # অথবা: git bisect bad
+# ...Git না বলা পর্যন্ত চালিয়ে যান: "a1b2c3d is the first bad commit"
+git bisect reset               # যেখান থেকে শুরু করেছিলেন সেখানে ফিরুন
 ```
 
-**Automate it** with any script that exits 0 for good and non-zero for bad:
+ভালোর জন্য 0 ও খারাপের জন্য non-zero দিয়ে exit করে এমন যেকোনো script দিয়ে **automate করুন**:
 
 ```bash
 git bisect start HEAD v1.0.0
@@ -127,56 +127,56 @@ git bisect run ./run-tests.sh
 
 ---
 
-## 13.5 Worktrees: several branches checked out at once
+## 13.5 Worktree: একসাথে কয়েকটি branch checkout
 
-Instead of stashing to switch branches, check out another branch in a **separate folder** sharing the same repo:
+Branch বদলাতে stash না করে, একই repo share করা একটি **আলাদা folder**-এ আরেকটি branch checkout করুন:
 
 ```bash
-git worktree add ../myproject-hotfix hotfix/login     # existing branch
-git worktree add -b feature/x ../myproject-x main     # new branch from main
+git worktree add ../myproject-hotfix hotfix/login     # বিদ্যমান branch
+git worktree add -b feature/x ../myproject-x main     # main থেকে নতুন branch
 git worktree list
-cd ../myproject-hotfix   # work, commit, push as normal
+cd ../myproject-hotfix   # স্বাভাবিকভাবে কাজ, commit, push
 git worktree remove ../myproject-hotfix
 ```
 
-Great for reviewing a PR while your own work stays untouched, or running a long build on one branch while coding on another.
+নিজের কাজ অক্ষত রেখে একটি PR review করতে, বা এক branch-এ লম্বা build চলাকালীন আরেকটিতে code করতে দারুণ।
 
 ---
 
-## 13.6 Submodules (and alternatives)
+## 13.6 Submodule (এবং বিকল্প)
 
-A **submodule** embeds another Git repo inside yours at a specific commit (e.g. shared Terraform modules, a theme).
+একটি **submodule** আরেকটি Git repo-কে আপনার repo-র ভেতরে একটি নির্দিষ্ট commit-এ বসায় (যেমন shared Terraform module, একটি theme)।
 
 ```bash
 git submodule add https://github.com/org/shared-lib.git libs/shared-lib
 git commit -m "Add shared-lib submodule"
 
-# Cloning a repo that has submodules:
+# Submodule আছে এমন repo clone করা:
 git clone --recurse-submodules <url>
-# or after a normal clone:
+# অথবা সাধারণ clone-এর পর:
 git submodule update --init --recursive
 
-# Update submodule to its latest remote commit:
+# Submodule-কে তার remote-এর সর্বশেষ commit-এ update:
 git submodule update --remote libs/shared-lib
 git commit -am "Bump shared-lib"
 ```
 
-Submodules are powerful but easy to get wrong (people forget `--recurse-submodules`). Alternatives: **git subtree** (copies the other repo's code in, with history), or a **package manager** (npm, pip, Go modules, Terraform registry), which is usually the better choice.
+Submodule শক্তিশালী কিন্তু সহজেই ভুল হয় (মানুষ `--recurse-submodules` ভুলে যায়)। বিকল্প: **git subtree** (অন্য repo-র code history সহ ভেতরে copy করে), অথবা একটি **package manager** (npm, pip, Go modules, Terraform registry), যা সাধারণত ভালো পছন্দ।
 
 ---
 
-## 13.7 Hooks: run scripts automatically
+## 13.7 Hook: স্বয়ংক্রিয়ভাবে script চালানো
 
-Hooks are scripts in `.git/hooks/` that Git runs at certain moments.
+Hook হলো `.git/hooks/`-এ রাখা script যা Git নির্দিষ্ট মুহূর্তে চালায়।
 
-| Hook | Runs | Typical use |
+| Hook | কখন চলে | সাধারণ ব্যবহার |
 |---|---|---|
-| `pre-commit` | Before a commit is created | Lint, format, block secrets |
-| `commit-msg` | After you write the message | Enforce message format |
-| `pre-push` | Before pushing | Run tests |
-| `post-merge` | After a merge/pull | Reinstall dependencies |
+| `pre-commit` | Commit তৈরির আগে | Lint, format, secret আটকানো |
+| `commit-msg` | Message লেখার পর | Message format বাধ্যতামূলক করা |
+| `pre-push` | Push-এর আগে | Test চালানো |
+| `post-merge` | Merge/pull-এর পর | Dependency আবার install |
 
-Example: block commits containing "AWS_SECRET":
+উদাহরণ: "AWS_SECRET" থাকা commit আটকানো:
 
 ```bash
 cat > .git/hooks/pre-commit << 'EOF'
@@ -189,10 +189,10 @@ EOF
 chmod +x .git/hooks/pre-commit
 ```
 
-`.git/hooks` isn't committed, so to share hooks with the team:
+`.git/hooks` commit হয় না, তাই team-এর সাথে hook share করতে:
 
-- Put hooks in a committed folder and run `git config core.hooksPath .githooks`, or
-- Use the **pre-commit** framework (https://pre-commit.com), the industry standard:
+- Hook একটি commit করা folder-এ রেখে `git config core.hooksPath .githooks` চালান, অথবা
+- **pre-commit** framework (https://pre-commit.com) ব্যবহার করুন, যা industry standard:
 
 ```yaml
 # .pre-commit-config.yaml
@@ -212,40 +212,40 @@ repos:
 
 ```bash
 pip install pre-commit
-pre-commit install          # sets up the git hook
-pre-commit run --all-files  # run on everything once
+pre-commit install          # git hook set up করে
+pre-commit run --all-files  # একবার সবকিছুতে চালান
 ```
 
-Run `pre-commit autoupdate` to bump the `rev:` versions to the newest releases.
+`rev:` version গুলো সর্বশেষ release-এ তুলতে `pre-commit autoupdate` চালান।
 
-Skip hooks in an emergency: `git commit --no-verify` (use sparingly).
+জরুরি অবস্থায় hook এড়াতে: `git commit --no-verify` (খুব কম ব্যবহার করুন)।
 
 ---
 
-## 13.8 Git LFS: large files
+## 13.8 Git LFS: বড় file
 
-Git stores every version of every file forever. Committing 500 MB of videos makes every clone 500 MB+. **Git Large File Storage** stores big files on a separate server and keeps small pointers in Git.
+Git প্রতিটি file-এর প্রতিটি version চিরকাল রাখে। ৫০০ MB video commit করলে প্রতিটি clone ৫০০ MB+ হয়। **Git Large File Storage** বড় file আলাদা server-এ রাখে এবং Git-এ ছোট pointer রাখে।
 
 ```bash
-git lfs install                      # once per machine (included with Git for Windows)
+git lfs install                      # প্রতি মেশিনে একবার (Git for Windows-এর সাথেই আসে)
 git lfs track "*.psd"
 git lfs track "datasets/**"
-git add .gitattributes               # tracking rules live here
+git add .gitattributes               # tracking rule এখানে থাকে
 git add design.psd
 git commit -m "Add design file via LFS"
 git push
-git lfs ls-files                     # see LFS-managed files
+git lfs ls-files                     # LFS-পরিচালিত file দেখুন
 ```
 
-GitHub limits: files over **100 MB** are rejected without LFS; LFS has storage/bandwidth quotas per account.
+GitHub-এর সীমা: LFS ছাড়া **100 MB**-এর বেশি file reject হয়; LFS-এর প্রতি account storage/bandwidth quota আছে।
 
 ---
 
-## 13.9 Signed commits (prove it's really you)
+## 13.9 Signed commit (প্রমাণ করুন এটা সত্যিই আপনি)
 
-Anyone can set `user.email` to your email. **Signing** proves a commit came from you; GitHub shows a **Verified** badge.
+যে কেউ `user.email`-কে আপনার email set করতে পারে। **Signing** প্রমাণ করে commit আপনার কাছ থেকেই এসেছে; GitHub একটি **Verified** badge দেখায়।
 
-The simplest method uses your **SSH key** (Git 2.34+):
+সবচেয়ে সহজ পদ্ধতি আপনার **SSH key** ব্যবহার করে (Git 2.34+):
 
 ```bash
 git config --global gpg.format ssh
@@ -254,93 +254,93 @@ git config --global commit.gpgsign true
 git config --global tag.gpgsign true
 ```
 
-Then on GitHub: **Settings → SSH and GPG keys → New SSH key** → **Key type: Signing Key** → paste the same public key.
+তারপর GitHub-এ: **Settings → SSH and GPG keys → New SSH key** → **Key type: Signing Key** → একই public key paste করুন।
 
-Commit and push; your commits show **Verified**. Check locally with `git log --show-signature` (needs an allowed-signers file for local verification; GitHub verifies regardless).
+Commit করে push করুন; আপনার commit-এ **Verified** দেখাবে। Local-এ `git log --show-signature` দিয়ে যাচাই করুন (local যাচাইয়ের জন্য একটি allowed-signers file লাগে; GitHub তা ছাড়াই যাচাই করে)।
 
-(GPG keys work too: `gpg --full-generate-key`, then `git config --global user.signingkey <KEYID>`; add the GPG public key on GitHub.)
+(GPG key-ও চলে: `gpg --full-generate-key`, তারপর `git config --global user.signingkey <KEYID>`; GitHub-এ GPG public key যোগ করুন।)
 
 ---
 
-## 13.10 Rewriting history at scale: git filter-repo
+## 13.10 বড় পরিসরে history rewrite: git filter-repo
 
-To remove a file from **all** history (huge file, leaked secret) or change author emails across a repo, use **git filter-repo** (the modern replacement for `filter-branch`):
+**সব** history থেকে একটি file মুছতে (বিশাল file, ফাঁস হওয়া secret) বা পুরো repo জুড়ে author email বদলাতে **git filter-repo** ব্যবহার করুন (`filter-branch`-এর আধুনিক বিকল্প):
 
 ```bash
 pip install git-filter-repo
 
-# Remove a file from all history
+# সব history থেকে একটি file মুছুন
 git filter-repo --invert-paths --path secrets.env
 
-# Fix an old email in all commits
+# সব commit-এ একটি পুরনো email ঠিক করুন
 cat > mailmap.txt << 'EOF'
 Correct Name <correct@example.com> <old-wrong@example.com>
 EOF
 git filter-repo --mailmap mailmap.txt
 ```
 
-⚠️ This rewrites **every** commit hash. Coordinate with your team: everyone must re-clone. Then force-push all branches and tags. Run on a **fresh clone** (filter-repo insists on it for safety).
+⚠️ এটি **প্রতিটি** commit hash rewrite করে। Team-এর সাথে সমন্বয় করুন: সবাইকে আবার clone করতে হবে। তারপর সব branch ও tag force-push করুন। একটি **নতুন clone**-এ চালান (নিরাপত্তার জন্য filter-repo এটি বাধ্যতামূলক করে)।
 
 ---
 
-## 13.11 Power-user commands
+## 13.11 Power-user command
 
 ```bash
-git log -S "password"            # "pickaxe": commits that added/removed this text
-git log -G "regex"               # commits whose diff matches a regex
-git log --follow file.txt        # history across renames
-git log main..feature            # commits in feature not in main
-git shortlog -sn                 # commit counts per author
-git grep "TODO"                  # fast search in tracked files
-git grep "TODO" v1.0.0           # ...in an old version
-git diff --word-diff             # word-level differences (great for docs)
-git range-diff main@{1} main     # compare two versions of a rebased branch
-git describe --tags              # e.g. v1.2.0-5-g3a4b5c6 (5 commits after v1.2.0)
-git archive -o release.zip HEAD  # export the files (no .git) as a zip
-git maintenance start            # schedule background optimisation for big repos
-git sparse-checkout set src/api  # only check out part of a huge monorepo
+git log -S "password"            # "pickaxe": যে commit এই text যোগ/মুছেছে
+git log -G "regex"               # যে commit-এর diff একটি regex-এর সাথে মেলে
+git log --follow file.txt        # rename পেরিয়ে history
+git log main..feature            # feature-এ আছে কিন্তু main-এ নেই এমন commit
+git shortlog -sn                 # প্রতি author-এর commit সংখ্যা
+git grep "TODO"                  # tracked file-এ দ্রুত search
+git grep "TODO" v1.0.0           # ...একটি পুরনো version-এ
+git diff --word-diff             # শব্দ-স্তরের পার্থক্য (doc-এর জন্য দারুণ)
+git range-diff main@{1} main     # একটি rebase করা branch-এর দুটি version তুলনা
+git describe --tags              # যেমন v1.2.0-5-g3a4b5c6 (v1.2.0-এর ৫ commit পরে)
+git archive -o release.zip HEAD  # file গুলো (.git ছাড়া) zip হিসেবে export
+git maintenance start            # বড় repo-র জন্য background optimisation schedule
+git sparse-checkout set src/api  # বিশাল monorepo-র শুধু একটি অংশ checkout
 ```
 
-### Git internals in 60 seconds
+### ৬০ সেকেন্ডে Git internals
 
-Everything in `.git/objects` is one of four object types, named by the hash of its content:
+`.git/objects`-এর সবকিছু চার ধরনের object-এর একটি, তার content-এর hash দিয়ে নামকরণ করা:
 
-| Object | Stores |
+| Object | যা রাখে |
 |---|---|
-| **blob** | File contents |
-| **tree** | A folder: names → blobs/trees |
-| **commit** | A tree + parent(s) + author + message |
-| **tag** | An annotated tag pointing at a commit |
+| **blob** | File-এর content |
+| **tree** | একটি folder: নাম → blob/tree |
+| **commit** | একটি tree + parent(গুলো) + author + message |
+| **tag** | একটি commit-এর দিকে নির্দেশ করা annotated tag |
 
 ```bash
-git cat-file -t HEAD           # type: commit
-git cat-file -p HEAD           # the commit's raw content
-git cat-file -p HEAD^{tree}    # the root folder listing
-git rev-parse HEAD             # full hash of HEAD
+git cat-file -t HEAD           # ধরন: commit
+git cat-file -p HEAD           # commit-এর raw content
+git cat-file -p HEAD^{tree}    # root folder-এর তালিকা
+git rev-parse HEAD             # HEAD-এর পূর্ণ hash
 ```
 
-Branches are just files in `.git/refs/heads/` containing a hash. That's why branching is instant.
+Branch হলো `.git/refs/heads/`-এর একটি file মাত্র যাতে একটি hash থাকে। এজন্যই branching তাৎক্ষণিক।
 
 ---
 
-## ✅ Checkpoint: You can now…
+## ✅ Checkpoint: এখন আপনি পারবেন…
 
-- [ ] Clean up a branch with interactive rebase (squash, fixup, reword, drop)
-- [ ] Cherry-pick a fix onto a release branch
-- [ ] Create, push and delete annotated tags; explain SemVer
-- [ ] Find a breaking commit with `bisect` (manual and automated)
-- [ ] Use worktrees, submodules, hooks (pre-commit) and LFS
-- [ ] Sign commits with an SSH key
-- [ ] Remove a file from all history with `filter-repo`
+- [ ] Interactive rebase দিয়ে একটি branch পরিষ্কার করতে (squash, fixup, reword, drop)
+- [ ] একটি release branch-এ একটি fix cherry-pick করতে
+- [ ] Annotated tag তৈরি, push ও delete করতে; SemVer ব্যাখ্যা করতে
+- [ ] `bisect` দিয়ে ভাঙা commit খুঁজতে (হাতে ও automated)
+- [ ] Worktree, submodule, hook (pre-commit) ও LFS ব্যবহার করতে
+- [ ] SSH key দিয়ে commit sign করতে
+- [ ] `filter-repo` দিয়ে সব history থেকে একটি file মুছতে
 
 ## 🧪 Practice
 
-1. Make 5 messy commits on a branch; squash them into 2 clean ones with `rebase -i`.
-2. Create annotated tags `v0.1.0` and `v0.2.0`, push them, and create a GitHub Release with `gh release create`.
-3. Create 20 commits where one introduces the word "BUG" in a file; find it with `git bisect run` and a one-line script: `! grep -q BUG file.txt`.
-4. Set up the pre-commit framework with `detect-private-key` and try to commit a fake private key.
-5. Configure SSH commit signing and get the **Verified** badge on GitHub.
+1. একটি branch-এ ৫টি এলোমেলো commit করে `rebase -i` দিয়ে সেগুলো ২টি পরিষ্কার commit-এ squash করুন।
+2. Annotated tag `v0.1.0` ও `v0.2.0` তৈরি করে push করুন, এবং `gh release create` দিয়ে একটি GitHub Release তৈরি করুন।
+3. ২০টি commit তৈরি করুন যার একটিতে একটি file-এ "BUG" শব্দটি ঢোকে; `git bisect run` এবং এক লাইনের একটি script দিয়ে সেটি খুঁজুন: `! grep -q BUG file.txt`।
+4. `detect-private-key` সহ pre-commit framework set up করে একটি নকল private key commit করার চেষ্টা করুন।
+5. SSH commit signing configure করে GitHub-এ **Verified** badge পান।
 
 ---
 
-[⬅ Previous: GitHub Gist](12-github-gist.md) | [Course home](README.md) | [Next: GitHub Actions (CI/CD) ➡](14-github-actions-cicd.md)
+[⬅ পূর্ববর্তী: GitHub Gist](12-github-gist.md) | [Course home](README.md) | [পরবর্তী: GitHub Actions (CI/CD) ➡](14-github-actions-cicd.md)

@@ -1,116 +1,116 @@
 # Module 12: GitHub Gist
 
-[⬅ Previous: GitHub Desktop & VS Code](11-github-desktop-and-vscode.md) | [Course home](README.md) | [Next: Advanced Git ➡](13-advanced-git.md)
+[⬅ পূর্ববর্তী: GitHub Desktop ও VS Code](11-github-desktop-and-vscode.md) | [Course home](README.md) | [পরবর্তী: Advanced Git ➡](13-advanced-git.md)
 
-**Level:** Intermediate · **Time:** 45 minutes · **Hands-on:** yes
+**Level:** Intermediate · **সময়:** ৪৫ মিনিট · **Hands-on:** হ্যাঁ
 
 ---
 
-## 12.1 What is a Gist?
+## 12.1 Gist কী?
 
-A **Gist** (https://gist.github.com) is a lightweight way to share **one or a few files**: a script, a config snippet, notes, a log excerpt. Think of it as a "pastebin with Git superpowers".
+একটি **Gist** (https://gist.github.com) হলো **এক বা কয়েকটি file** share করার একটি হালকা উপায়: একটি script, একটি config snippet, note, log-এর একটি অংশ। এটিকে "Git-এর ক্ষমতাসম্পন্ন pastebin" হিসেবে ভাবুন।
 
 | | Repository | Gist |
 |---|---|---|
-| Size | Whole projects | Snippets, single scripts |
-| Folders | ✅ Yes | ❌ No (flat list of files) |
-| Issues, PRs, Actions | ✅ Yes | ❌ No (comments only) |
-| Version history | ✅ Yes | ✅ Yes (every edit is a Git commit) |
-| Can be cloned/pushed with Git | ✅ Yes | ✅ Yes |
-| Forkable, starrable | ✅ Yes | ✅ Yes |
+| আকার | পুরো project | Snippet, একক script |
+| Folder | ✅ হ্যাঁ | ❌ না (file-এর একটি সমতল তালিকা) |
+| Issue, PR, Actions | ✅ হ্যাঁ | ❌ না (শুধু comment) |
+| Version history | ✅ হ্যাঁ | ✅ হ্যাঁ (প্রতিটি edit একটি Git commit) |
+| Git দিয়ে clone/push করা যায় | ✅ হ্যাঁ | ✅ হ্যাঁ |
+| Fork, star করা যায় | ✅ হ্যাঁ | ✅ হ্যাঁ |
 
-**Typical DevOps uses:** sharing a bash one-liner with a teammate, a sample `docker-compose.yml`, a Kubernetes manifest for a bug report, personal "dotfiles" snippets, an install script others can `curl`.
+**DevOps-এর সাধারণ ব্যবহার:** সহকর্মীর সাথে একটি bash one-liner share করা, একটি নমুনা `docker-compose.yml`, bug report-এর জন্য একটি Kubernetes manifest, ব্যক্তিগত "dotfiles" snippet, একটি install script যা অন্যরা `curl` করতে পারে।
 
 ### Public vs Secret
 
-| Type | Who can see it | Searchable? |
+| ধরন | কে দেখতে পারে | Search-এ আসে? |
 |---|---|---|
-| **Public** | Everyone | Yes, appears in Discover and search |
-| **Secret** | Anyone **with the link** | No |
+| **Public** | সবাই | হ্যাঁ, Discover ও search-এ দেখা যায় |
+| **Secret** | **Link আছে** এমন যে কেউ | না |
 
-⚠️ **"Secret" is not private.** Anyone who gets the URL can read it. **Never put passwords, tokens or keys in any Gist.** For truly private material use a private repository.
+⚠️ **"Secret" মানে private নয়।** URL পেলে যে কেউ পড়তে পারে। **কোনো Gist-এ কখনো password, token বা key রাখবেন না।** সত্যিকারের private জিনিসের জন্য একটি private repository ব্যবহার করুন।
 
-You can change a secret Gist to public, but **not** a public Gist back to secret (you'd have to delete and recreate it).
-
----
-
-## 12.2 Create a Gist on the website
-
-1. Go to **https://gist.github.com** (logged in).
-2. **Gist description:** e.g. "Backup script for PostgreSQL".
-3. **Filename including extension:** e.g. `pg_backup.sh`. The extension gives syntax highlighting (`.md` renders as formatted Markdown).
-4. Paste the content.
-5. **Add file** if you want more files in the same Gist.
-6. Click the dropdown on the green button: **Create secret gist** or **Create public gist**.
-
-### Edit, delete, and see history
-
-- On the Gist page: **Edit**, **Delete**, **Star**, **Fork**.
-- **Revisions** tab shows every change, with diffs, just like `git log -p`.
-- **Your gists:** click your avatar → **Your gists**, or `https://gist.github.com/<username>`.
+একটি secret Gist-কে public করা যায়, কিন্তু একটি public Gist-কে আবার secret করা **যায় না** (delete করে আবার তৈরি করতে হবে)।
 
 ---
 
-## 12.3 Share and use a Gist
+## 12.2 Website-এ একটি Gist তৈরি
 
-Each Gist has a URL like `https://gist.github.com/<username>/<gist-id>`.
+1. **https://gist.github.com**-এ যান (logged in অবস্থায়)।
+2. **Gist description:** যেমন "Backup script for PostgreSQL"।
+3. **Filename including extension:** যেমন `pg_backup.sh`। Extension থেকে syntax highlighting হয় (`.md` সাজানো Markdown হিসেবে দেখায়)।
+4. Content paste করুন।
+5. একই Gist-এ আরও file চাইলে **Add file**।
+6. সবুজ button-এর dropdown-এ click করুন: **Create secret gist** বা **Create public gist**।
 
-| Want | How |
+### Edit, delete ও history দেখা
+
+- Gist page-এ: **Edit**, **Delete**, **Star**, **Fork**।
+- **Revisions** tab প্রতিটি পরিবর্তন diff সহ দেখায়, ঠিক `git log -p`-এর মতো।
+- **আপনার gist:** avatar-এ click → **Your gists**, অথবা `https://gist.github.com/<username>`।
+
+---
+
+## 12.3 একটি Gist share ও ব্যবহার করা
+
+প্রতিটি Gist-এর একটি URL থাকে, যেমন `https://gist.github.com/<username>/<gist-id>`।
+
+| চাইলে | কীভাবে |
 |---|---|
-| Link to it | Copy the page URL |
-| Embed in a website/blog | **Embed** dropdown → copy the `<script src="https://gist.github.com/<user>/<id>.js"></script>` tag |
-| Raw file (for `curl`/`wget`) | Click **Raw** on a file. The URL looks like `https://gist.githubusercontent.com/<user>/<id>/raw/<file>` |
-| Download all | **Download ZIP** |
+| Link দিতে | Page-এর URL copy করুন |
+| একটি website/blog-এ embed | **Embed** dropdown → `<script src="https://gist.github.com/<user>/<id>.js"></script>` tag copy করুন |
+| Raw file (`curl`/`wget`-এর জন্য) | একটি file-এ **Raw** click করুন। URL দেখতে `https://gist.githubusercontent.com/<user>/<id>/raw/<file>`-এর মতো |
+| সব download | **Download ZIP** |
 
 ```bash
-# Download a script from a gist
+# একটি gist থেকে script download
 curl -fsSL https://gist.githubusercontent.com/<user>/<id>/raw/pg_backup.sh -o pg_backup.sh
 ```
 
-⚠️ Running `curl … | bash` from a Gist means running whatever is in it **now**. For anything important, pin to a specific revision (the Raw URL of a revision includes the commit hash) and read the script before running it.
+⚠️ একটি Gist থেকে `curl … | bash` চালানো মানে **এই মুহূর্তে** এতে যা আছে তা চালানো। গুরুত্বপূর্ণ কিছুর জন্য একটি নির্দিষ্ট revision-এ pin করুন (একটি revision-এর Raw URL-এ commit hash থাকে) এবং চালানোর আগে script পড়ে নিন।
 
 ---
 
-## 12.4 Gists from the command line (GitHub CLI)
+## 12.4 Command line থেকে Gist (GitHub CLI)
 
-You logged in with `gh auth login` in Module 06. Now:
+আপনি Module 06-এ `gh auth login` দিয়ে log in করেছেন। এখন:
 
 ```bash
-# Create
-gh gist create backup.sh                                 # secret by default
-gh gist create backup.sh --public -d "Postgres backup"   # public, with description
-gh gist create a.yml b.yml -d "Compose example"          # several files
-echo "hello" | gh gist create -f note.txt                # from stdin (pipe), naming the file
-gh gist create backup.sh --web                           # create then open in browser
+# তৈরি
+gh gist create backup.sh                                 # default-এ secret
+gh gist create backup.sh --public -d "Postgres backup"   # public, বিবরণ সহ
+gh gist create a.yml b.yml -d "Compose example"          # কয়েকটি file
+echo "hello" | gh gist create -f note.txt                # stdin (pipe) থেকে, file-এর নাম দিয়ে
+gh gist create backup.sh --web                           # তৈরি করে browser-এ খোলা
 
-# List & view
-gh gist list                       # your gists (ID, description, files, visibility)
+# তালিকা ও দেখা
+gh gist list                       # আপনার gist (ID, বিবরণ, file, visibility)
 gh gist list --public
-gh gist view <id>                  # print contents
-gh gist view <id> --raw -f backup.sh   # one file, raw
-gh gist view <id> --web            # open in browser
+gh gist view <id>                  # content দেখায়
+gh gist view <id> --raw -f backup.sh   # একটি file, raw
+gh gist view <id> --web            # browser-এ খোলা
 
 # Edit
-gh gist edit <id>                  # opens your editor
-gh gist edit <id> -a newfile.txt   # add a file
+gh gist edit <id>                  # আপনার editor খোলে
+gh gist edit <id> -a newfile.txt   # একটি file যোগ
 gh gist edit <id> -d "New description"
 
-# Clone & delete
+# Clone ও delete
 gh gist clone <id>
 gh gist delete <id>
 ```
 
-**Windows PowerShell:** the same `gh` commands work identically.
+**Windows PowerShell:** একই `gh` command হুবহু কাজ করে।
 
 ---
 
-## 12.5 Gists are Git repositories
+## 12.5 Gist আসলে Git repository
 
-Every Gist is a real Git repo. You can clone it, commit and push:
+প্রতিটি Gist একটি আসল Git repo। আপনি এটি clone, commit ও push করতে পারেন:
 
 ```bash
 git clone https://gist.github.com/<gist-id>.git my-gist
-#   or SSH:  git clone git@gist.github.com:<gist-id>.git my-gist
+#   অথবা SSH:  git clone git@gist.github.com:<gist-id>.git my-gist
 cd my-gist
 
 echo "# extra line" >> backup.sh
@@ -119,15 +119,15 @@ git commit -m "Add comment"
 git push
 ```
 
-Refresh the Gist page: the change and a new revision appear. The same authentication as GitHub applies (Credential Manager, token or SSH key from Module 06).
+Gist page refresh করুন: পরিবর্তন ও একটি নতুন revision দেখা যাবে। GitHub-এর মতোই authentication প্রযোজ্য (Module 06-এর Credential Manager, token বা SSH key)।
 
-Limitations: no subfolders (pushing a folder is rejected), and branches other than the default aren't shown on the website.
+সীমাবদ্ধতা: কোনো subfolder নেই (folder push করলে reject হয়), আর default ছাড়া অন্য branch website-এ দেখা যায় না।
 
 ---
 
-## 12.6 Gist via the REST API (automation)
+## 12.6 REST API দিয়ে Gist (automation)
 
-For scripts and CI, you can create Gists with the API using a token that has the **gist** scope (classic PAT) or **Gists: write** account permission (fine-grained PAT):
+Script ও CI-এর জন্য, **gist** scope-সহ token (classic PAT) বা **Gists: write** account permission-সহ token (fine-grained PAT) দিয়ে API ব্যবহার করে Gist তৈরি করা যায়:
 
 ```bash
 curl -X POST https://api.github.com/gists \
@@ -136,35 +136,35 @@ curl -X POST https://api.github.com/gists \
   -d '{"description":"Build log","public":false,"files":{"build.log":{"content":"Build OK"}}}'
 ```
 
-In CI, `gh gist create build.log` does the same thing with less typing (set the `GH_TOKEN` environment variable to the token).
+CI-তে `gh gist create build.log` কম টাইপ করে একই কাজ করে (`GH_TOKEN` environment variable-এ token set করুন)।
 
 ---
 
-## 12.7 Good Gist habits
+## 12.7 Gist-এর ভালো অভ্যাস
 
-- Write a clear **description** and good **filenames** (they're how you find things later).
-- Put a short `README.md` as a file in multi-file Gists to explain usage.
-- Star useful Gists by others; they appear under **Starred**.
-- Treat every Gist as potentially public. Run `git log -p` before sharing a link to make sure no secret slipped into an old revision.
-- If you accidentally put a secret in a Gist: **rotate the secret first**, then delete the Gist (editing it isn't enough, because old revisions remain).
+- একটি পরিষ্কার **description** ও ভালো **filename** লিখুন (পরে খুঁজে পেতে এগুলোই কাজে লাগে)।
+- একাধিক file-এর Gist-এ ব্যবহার বোঝাতে একটি ছোট `README.md` file রাখুন।
+- অন্যদের কাজের Gist star করুন; সেগুলো **Starred**-এর অধীনে দেখা যায়।
+- প্রতিটি Gist-কে সম্ভাব্য public হিসেবে ধরুন। Link share করার আগে `git log -p` চালিয়ে নিশ্চিত হোন কোনো পুরনো revision-এ কোনো secret ঢুকে যায়নি।
+- ভুল করে কোনো Gist-এ secret রেখে ফেললে: **আগে secret rotate করুন**, তারপর Gist delete করুন (শুধু edit করা যথেষ্ট নয়, কারণ পুরনো revision থেকে যায়)।
 
 ---
 
-## ✅ Checkpoint: You can now…
+## ✅ Checkpoint: এখন আপনি পারবেন…
 
-- [ ] Explain Gist vs repository, and public vs secret Gists
-- [ ] Create, edit, embed and delete a Gist on the web
-- [ ] Manage Gists with `gh gist`
-- [ ] Clone a Gist and push changes with Git
+- [ ] Gist vs repository এবং public vs secret Gist ব্যাখ্যা করতে
+- [ ] Web-এ একটি Gist তৈরি, edit, embed ও delete করতে
+- [ ] `gh gist` দিয়ে Gist পরিচালনা করতে
+- [ ] একটি Gist clone করে Git দিয়ে পরিবর্তন push করতে
 
 ## 🧪 Practice
 
-1. Create a secret Gist on the web with two files: `README.md` and `hello.sh`.
-2. Look at its **Revisions** after editing it twice.
-3. Create a public Gist from the terminal with `gh gist create`, then list it with `gh gist list`.
-4. Clone a Gist with Git, add a line, push, and confirm the new revision on the website.
-5. Fetch one file with `curl` using its Raw URL.
+1. Web-এ দুটি file দিয়ে একটি secret Gist তৈরি করুন: `README.md` ও `hello.sh`।
+2. দুবার edit করার পর এর **Revisions** দেখুন।
+3. Terminal থেকে `gh gist create` দিয়ে একটি public Gist তৈরি করে `gh gist list` দিয়ে দেখুন।
+4. Git দিয়ে একটি Gist clone করে একটি লাইন যোগ করে push করুন, এবং website-এ নতুন revision নিশ্চিত করুন।
+5. Raw URL ব্যবহার করে `curl` দিয়ে একটি file আনুন।
 
 ---
 
-[⬅ Previous: GitHub Desktop & VS Code](11-github-desktop-and-vscode.md) | [Course home](README.md) | [Next: Advanced Git ➡](13-advanced-git.md)
+[⬅ পূর্ববর্তী: GitHub Desktop ও VS Code](11-github-desktop-and-vscode.md) | [Course home](README.md) | [পরবর্তী: Advanced Git ➡](13-advanced-git.md)
