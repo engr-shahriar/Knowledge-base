@@ -61,3 +61,37 @@ Claude-এর সবকিছু: token আর সাশ্রয়ের ক�
 | Expert | 16 | [Expert Playbook আর Cheat Sheet](claude/16-expert-playbook.md) |
 | বাস্তব প্রয়োগ | 17 | [Claude-কে দৈনন্দিন কাজের Assistant বানানো](claude/17-daily-work-assistant.md) |
 | বাস্তব প্রয়োগ | 18 | [YouTube ও Social Media-র জন্য Content তৈরি](claude/18-content-creation-youtube.md) |
+
+### Linux Administrator: শূন্য থেকে Expert
+
+Folder: [`linux/`](linux/README.md) · ২৫টি module · Beginner → Expert
+
+Linux administration-এর সবকিছু, প্রতিটি command-এর অংশ ও option উদাহরণসহ, Red Hat ও Debian/Ubuntu পরিবারের পার্থক্য পাশাপাশি: vim, grep, sed, awk, storage ও LVM, network config (netplan, NetworkManager, sysconfig), iptables ও আধুনিক firewall, SELinux, troubleshooting আর আধুনিক tool।
+
+| Level | # | Module |
+|---|---|---|
+| Beginner | 01 | [Linux পরিচিতি ও Lab তৈরি](linux/01-introduction-and-lab-setup.md) |
+| Beginner | 02 | [Shell, Command-এর গঠন ও Filesystem](linux/02-shell-and-filesystem.md) |
+| Beginner | 03 | [File, Link, find ও Archive](linux/03-files-links-find-archives.md) |
+| Beginner | 04 | [Text দেখা, Redirection, Pipe ও nano](linux/04-text-viewing-pipes-nano.md) |
+| Beginner | 05 | [Vim in Depth](linux/05-vim-in-depth.md) |
+| Beginner | 06 | [grep ও Regular Expression](linux/06-grep-and-regex.md) |
+| Beginner | 07 | [sed, awk ও Text Processing](linux/07-sed-awk-text-processing.md) |
+| Intermediate | 08 | [User, Group ও sudo](linux/08-users-groups-sudo.md) |
+| Intermediate | 09 | [Permission, Ownership ও ACL](linux/09-permissions-acl.md) |
+| Intermediate | 10 | [Package Management: apt বনাম dnf](linux/10-package-management.md) |
+| Intermediate | 11 | [Process, systemd, journalctl ও Scheduling](linux/11-processes-systemd-scheduling.md) |
+| Intermediate | 12 | [Boot, GRUB, Kernel ও Rescue](linux/12-boot-grub-kernel-rescue.md) |
+| Advanced | 13 | [Storage Basics](linux/13-storage-basics.md) |
+| Advanced | 14 | [LVM, RAID, Encryption ও Network Storage](linux/14-lvm-raid-network-storage.md) |
+| Advanced | 15 | [Networking Fundamentals ও Tool](linux/15-networking-fundamentals.md) |
+| Advanced | 16 | [Network Configuration (netplan, nmcli, sysconfig, ifupdown)](linux/16-network-configuration.md) |
+| Expert | 17 | [iptables in Depth](linux/17-iptables-in-depth.md) |
+| Expert | 18 | [Modern Firewall: nftables, firewalld ও ufw](linux/18-nftables-firewalld-ufw.md) |
+| Expert | 19 | [SSH, Remote Admin ও Backup](linux/19-ssh-remote-backup.md) |
+| Expert | 20 | [Security Hardening (SELinux, AppArmor, fail2ban, auditd)](linux/20-security-hardening.md) |
+| Expert | 21 | [Log ও Performance Monitoring](linux/21-logs-and-monitoring.md) |
+| Expert | 22 | [Troubleshooting Playbook](linux/22-troubleshooting-playbook.md) |
+| Expert | 23 | [Bash Scripting for Admins](linux/23-bash-scripting-for-admins.md) |
+| Expert | 24 | [Modern Admin Toolbox](linux/24-modern-admin-toolbox.md) |
+| Expert | 25 | [Expert Path ও RHEL বনাম Debian Master Cheat Sheet](linux/25-expert-path-and-cheatsheet.md) |
