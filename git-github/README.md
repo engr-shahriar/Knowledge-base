@@ -60,6 +60,17 @@
 | 15 | [Professional Workflow ও Best Practice](15-workflows-and-best-practices.md) | Branching strategy, commit convention, security, leak হওয়া secret, repo-র পরিচ্ছন্নতা |
 | 16 | [Troubleshooting ও Cheat Sheet](16-troubleshooting-and-cheatsheet.md) | সবচেয়ে সাধারণ ২৫টি error-এর সমাধান; এক পাতার command reference |
 
+### Level 4: GitHub-এর প্রতিটি Feature বিস্তারিত
+
+| # | Module | যা শিখবেন |
+|---|---|---|
+| 17 | [GitHub Repository Tour](17-github-repository-tour.md) | প্রতিটি tab (Code, Issues, PR, Agents, Actions, Projects, Wiki, Security, Insights, Settings) কী ও কীভাবে ব্যবহার; Code tab বিস্তারিত |
+| 18 | [Issues ও Projects](18-issues-and-projects.md) | Issue-এর পূর্ণ জীবনচক্র, label, milestone, template; GitHub Projects board, field, iteration, automation |
+| 19 | [Wiki, Discussions ও Pages](19-wiki-discussions-pages.md) | Wiki page ও wiki repo, community forum, GitHub Pages দিয়ে free website ও custom domain |
+| 20 | [Packages ও Releases](20-packages-and-releases.md) | Package কী, GitHub Packages (ghcr.io, npm), token, release notes ও asset সহ Release |
+| 21 | [Copilot ও Agents](21-copilot-and-agents.md) | Copilot-এর সব রূপ, AI agent কীভাবে কাজ করে, issue assign করে PR পাওয়া, agent customization |
+| 22 | [Security, Insights ও Codespaces](22-security-insights-codespaces.md) | Dependabot, secret scanning, CodeQL, SECURITY.md; Insights-এর পরিসংখ্যান; cloud-এ Codespaces ও devcontainer |
+
 ---
 
 ## যা যা লাগবে

@@ -1,6 +1,6 @@
 # Module 16: Troubleshooting ও Cheat Sheet
 
-[⬅ পূর্ববর্তী: Professional Workflow](15-workflows-and-best-practices.md) | [Course home](README.md)
+[⬅ পূর্ববর্তী: Professional Workflow](15-workflows-and-best-practices.md) | [Course home](README.md) | [পরবর্তী: GitHub Repository Tour ➡](17-github-repository-tour.md)
 
 **Level:** সব level · কাজ করার সময় এই page খোলা রাখুন।
 
@@ -234,6 +234,8 @@ gh secret set <NAME>
 
 🎓 **অভিনন্দন!** প্রতিটি practice exercise করে থাকলে আপনি এখন বেশিরভাগ কর্মরত developer-এর চেয়ে বেশি Git জানেন। প্রতিদিন এটি ব্যবহার করতে থাকুন, আর দরকার হলেই এই cheat sheet-এ ফিরে আসুন।
 
+এরপর **Level 4**-এ GitHub-এর প্রতিটি feature বিস্তারিত দেখুন: [Module 17: GitHub Repository Tour](17-github-repository-tour.md) থেকে শুরু করুন।
+
 ---
 
-[⬅ পূর্ববর্তী: Professional Workflow](15-workflows-and-best-practices.md) | [Course home](README.md)
+[⬅ পূর্ববর্তী: Professional Workflow](15-workflows-and-best-practices.md) | [Course home](README.md) | [পরবর্তী: GitHub Repository Tour ➡](17-github-repository-tour.md)

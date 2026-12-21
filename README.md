@@ -8,7 +8,7 @@ Beginner থেকে expert পর্যন্ত technical tutorial, এমন
 
 ### Git, GitHub ও Gist: শূন্য থেকে Expert
 
-Folder: [`git-github/`](git-github/README.md) · ১৬টি module · Beginner → Expert
+Folder: [`git-github/`](git-github/README.md) · ২২টি module · Beginner → Expert → GitHub-এর প্রতিটি feature
 
 | Level | # | Module |
 |---|---|---|
@@ -28,6 +28,12 @@ Folder: [`git-github/`](git-github/README.md) · ১৬টি module · Beginner
 | Expert | 14 | [GitHub Actions (CI/CD)](git-github/14-github-actions-cicd.md) |
 | Expert | 15 | [Professional Workflow ও Best Practice](git-github/15-workflows-and-best-practices.md) |
 | Expert | 16 | [Troubleshooting ও Cheat Sheet](git-github/16-troubleshooting-and-cheatsheet.md) |
+| GitHub features | 17 | [GitHub Repository Tour (প্রতিটি tab)](git-github/17-github-repository-tour.md) |
+| GitHub features | 18 | [Issues ও Projects](git-github/18-issues-and-projects.md) |
+| GitHub features | 19 | [Wiki, Discussions ও Pages](git-github/19-wiki-discussions-pages.md) |
+| GitHub features | 20 | [Packages ও Releases](git-github/20-packages-and-releases.md) |
+| GitHub features | 21 | [Copilot ও Agents](git-github/21-copilot-and-agents.md) |
+| GitHub features | 22 | [Security, Insights ও Codespaces](git-github/22-security-insights-codespaces.md) |
 
 ### Claude: Zero to Expert
 
