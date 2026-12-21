@@ -1,0 +1,30 @@
+# Knowledge Base
+
+Beginner-to-expert technical tutorials, written so that someone who knows nothing about a topic can follow them step by step, with both theory and hands-on practice.
+
+Each topic lives in its own folder, split into modules. Start with the topic's `README.md` and follow the modules in order.
+
+## Contents
+
+### Git, GitHub & Gist: Zero to Expert
+
+Folder: [`git-github/`](git-github/README.md) · 16 modules · Beginner → Expert
+
+| Level | # | Module |
+|---|---|---|
+| Beginner | 01 | [What Is Version Control?](git-github/01-what-is-version-control.md) |
+| Beginner | 02 | [Installing Git (Windows, Linux, macOS)](git-github/02-installing-git.md) |
+| Beginner | 03 | [First-Time Configuration (global user, add/change/remove)](git-github/03-first-time-configuration.md) |
+| Beginner | 04 | [Your First Repository](git-github/04-your-first-repository.md) |
+| Beginner | 05 | [Ignoring Files with .gitignore](git-github/05-gitignore.md) |
+| Intermediate | 06 | [GitHub Account & Authentication (SSH, tokens, gh)](git-github/06-github-account-and-authentication.md) |
+| Intermediate | 07 | [Remotes: Push, Pull, Fetch & Clone](git-github/07-remotes-push-pull-clone.md) |
+| Intermediate | 08 | [Branching & Merging](git-github/08-branching-and-merging.md) |
+| Intermediate | 09 | [Collaborating on GitHub (PRs, forks, issues)](git-github/09-collaborating-on-github.md) |
+| Intermediate | 10 | [Undoing Things Safely](git-github/10-undoing-changes.md) |
+| Intermediate | 11 | [GitHub Desktop & VS Code](git-github/11-github-desktop-and-vscode.md) |
+| Intermediate | 12 | [GitHub Gist](git-github/12-github-gist.md) |
+| Expert | 13 | [Advanced Git](git-github/13-advanced-git.md) |
+| Expert | 14 | [GitHub Actions (CI/CD)](git-github/14-github-actions-cicd.md) |
+| Expert | 15 | [Professional Workflows & Best Practices](git-github/15-workflows-and-best-practices.md) |
+| Expert | 16 | [Troubleshooting & Cheat Sheet](git-github/16-troubleshooting-and-cheatsheet.md) |
