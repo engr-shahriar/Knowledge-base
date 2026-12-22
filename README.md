@@ -130,3 +130,51 @@ Linux administration-এর সবকিছু, প্রতিটি command-�
 | Expert | 23 | [Bash Scripting for Admins](linux/23-bash-scripting-for-admins.md) |
 | Expert | 24 | [Modern Admin Toolbox](linux/24-modern-admin-toolbox.md) |
 | Expert | 25 | [Expert Path ও RHEL বনাম Debian Master Cheat Sheet](linux/25-expert-path-and-cheatsheet.md) |
+
+### Asterisk Administrator: শূন্য থেকে Expert
+
+Folder: [`asterisk/`](asterisk/README.md) · ৩৯টি module · Beginner → Expert
+
+Asterisk PBX-এর সবকিছু সহজ ভাষায়, প্রতিটি command ও option উদাহরণসহ: SIP/RTP, PJSIP ও chan_sip, dialplan, queue, recording ও retention, AstDB, external DB, CDR/CEL, AGI, AMI, ARI, AI voice, ACL ও fail2ban, SIPS/TLS, SRTP, WebRTC, logging ও remote log, SIP debugging, sngrep, Wireshark, SIPp, Homer, Grafana, FreePBX, Kamailio, troubleshooting playbook আর cheatsheet।
+
+| Level | # | Module |
+|---|---|---|
+| Beginner | 01 | [Telephony, VoIP ও Asterisk পরিচিতি](asterisk/01-telephony-and-asterisk-basics.md) |
+| Beginner | 02 | [Lab তৈরি ও Asterisk Installation](asterisk/02-lab-and-installation.md) |
+| Beginner | 03 | [Asterisk CLI, Config File ও Module](asterisk/03-cli-config-and-modules.md) |
+| Beginner | 04 | [SIP ও RTP: শূন্য থেকে গভীরে](asterisk/04-sip-and-rtp-fundamentals.md) |
+| Beginner | 05 | [PJSIP: প্রথম Extension ও প্রথম Call](asterisk/05-pjsip-and-first-call.md) |
+| Beginner | 06 | [Dialplan: Asterisk-এর মগজ](asterisk/06-dialplan-basics.md) |
+| Beginner | 07 | [Dialplan Advanced: Function, শর্ত, Gosub ও Hangup Handler](asterisk/07-dialplan-advanced.md) |
+| Intermediate | 08 | [PJSIP in Depth: Trunk, Registration, Identify, Wizard](asterisk/08-pjsip-in-depth.md) |
+| Intermediate | 09 | [chan_sip ও PJSIP-এ Migration](asterisk/09-chan-sip-and-migration.md) |
+| Intermediate | 10 | [NAT, Codec ও Audio Quality](asterisk/10-nat-codec-and-audio-quality.md) |
+| Intermediate | 11 | [IVR, Voicemail, Transfer, Parking ও Conference](asterisk/11-ivr-voicemail-features-confbridge.md) |
+| Intermediate | 12 | [Queue ও Call Center](asterisk/12-queue-and-call-center.md) |
+| Intermediate | 13 | [Call Recording: নামকরণ, Rotation, Retention](asterisk/13-call-recording-rotation-retention.md) |
+| Advanced | 14 | [AstDB: Asterisk-এর নিজের ছোট Database](asterisk/14-astdb.md) |
+| Advanced | 15 | [External Database: ODBC, func_odbc, Realtime](asterisk/15-external-database-odbc-realtime.md) |
+| Advanced | 16 | [CDR ও CEL: Call-এর হিসাব ও ঘটনাপঞ্জি](asterisk/16-cdr-and-cel.md) |
+| Advanced | 17 | [AGI ও FastAGI: Dialplan থেকে নিজের Program](asterisk/17-agi-and-fastagi.md) |
+| Advanced | 18 | [AMI: Asterisk Manager Interface](asterisk/18-ami.md) |
+| Advanced | 19 | [ARI: নিজের Telephony Application](asterisk/19-ari.md) |
+| Advanced | 20 | [AI Voice ও Media Streaming: WebSocket, AudioSocket, External Media](asterisk/20-ai-voice-and-media-streaming.md) |
+| Expert | 21 | [Security ও ACL in Depth](asterisk/21-security-and-acl.md) |
+| Expert | 22 | [Tool: Firewall ও fail2ban](asterisk/22-firewall-and-fail2ban.md) |
+| Expert | 23 | [SIP over TLS ও SIPS](asterisk/23-tls-and-sips.md) |
+| Expert | 24 | [SRTP: কণ্ঠ Encryption](asterisk/24-srtp.md) |
+| Expert | 25 | [WebRTC: Browser থেকে Call (SIP over WebSocket)](asterisk/25-webrtc-and-wss.md) |
+| Expert | 26 | [Logging গভীরভাবে: logger.conf, Rotation, Retention](asterisk/26-logging-in-depth.md) |
+| Expert | 27 | [Remote Logging: rsyslog (TLS) ও Grafana Loki](asterisk/27-remote-logging.md) |
+| Expert | 28 | [SIP Debugging গভীরভাবে](asterisk/28-sip-debugging-in-depth.md) |
+| Expert | 29 | [Tool: sngrep (প্রতিদিনের সেরা বন্ধু)](asterisk/29-sngrep.md) |
+| Expert | 30 | [Tool: tcpdump, Wireshark, tshark](asterisk/30-tcpdump-wireshark-tshark.md) |
+| Expert | 31 | [Tool: SIPp দিয়ে Test ও Load Testing](asterisk/31-sipp-load-testing.md) |
+| Expert | 32 | [Tool: Homer 11 ও HEP (SIP-এর CCTV recording)](asterisk/32-homer-and-hep.md) |
+| Expert | 33 | [Tool: Prometheus + Grafana Monitoring](asterisk/33-prometheus-grafana-monitoring.md) |
+| Expert | 34 | [Tool: FreePBX (Asterisk-এর Web GUI)](asterisk/34-freepbx.md) |
+| Expert | 35 | [Tool: Kamailio, rtpengine ও High Availability](asterisk/35-kamailio-rtpengine-ha.md) |
+| Expert | 36 | [Docker, Ansible, Backup ও Upgrade](asterisk/36-docker-ansible-backup-upgrade.md) |
+| Expert | 37 | [Troubleshooting Playbook: সমস্যা → ধাপে ধাপে সমাধান](asterisk/37-troubleshooting-playbook.md) |
+| Expert | 38 | [Cheatsheet: এক জায়গায় সব](asterisk/38-cheatsheet.md) |
+| Expert | 39 | [Expert হওয়ার পথ: Capstone, Interview, Roadmap](asterisk/39-expert-path.md) |
