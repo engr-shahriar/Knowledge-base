@@ -62,6 +62,41 @@ Claude-এর সবকিছু: token আর সাশ্রয়ের ক�
 | বাস্তব প্রয়োগ | 17 | [Claude-কে দৈনন্দিন কাজের Assistant বানানো](claude/17-daily-work-assistant.md) |
 | বাস্তব প্রয়োগ | 18 | [YouTube ও Social Media-র জন্য Content তৈরি](claude/18-content-creation-youtube.md) |
 
+### DevOps: শূন্য থেকে Expert
+
+Folder: [`devops/`](devops/README.md) · ২৬টি module · ভিত্তি → Container ও CI/CD → Cloud ও IaC → Kubernetes → Observability ও Security → Expert
+
+Linux, Bash, networking, Python, Nginx, Docker, GitHub Actions, Jenkins, GitLab CI, AWS, Terraform, Ansible, Kubernetes, Helm, Kustomize, Argo CD, Prometheus, Grafana, Loki, OpenTelemetry, DevSecOps, SRE ও platform engineering, সাথে একটি capstone project ও career roadmap।
+
+| Level | # | Module |
+|---|---|---|
+| ভিত্তি | 01 | [DevOps কী?](devops/01-what-is-devops.md) |
+| ভিত্তি | 02 | [Linux-এর মূল কথা](devops/02-linux-basics.md) |
+| ভিত্তি | 03 | [Linux Administration (user, permission, systemd, SSH)](devops/03-linux-administration.md) |
+| ভিত্তি | 04 | [Bash Scripting](devops/04-bash-scripting.md) |
+| ভিত্তি | 05 | [DevOps-এর জন্য Networking](devops/05-networking-for-devops.md) |
+| ভিত্তি | 06 | [DevOps-এর জন্য Git](devops/06-git-for-devops.md) |
+| ভিত্তি | 07 | [DevOps-এর জন্য Python](devops/07-python-for-devops.md) |
+| Container ও CI/CD | 08 | [Nginx, Web Server ও Reverse Proxy](devops/08-nginx-web-servers.md) |
+| Container ও CI/CD | 09 | [Docker Basics](devops/09-docker-basics.md) |
+| Container ও CI/CD | 10 | [Dockerfile, Image ও Docker Compose](devops/10-docker-advanced-compose.md) |
+| Container ও CI/CD | 11 | [CI/CD ও GitHub Actions](devops/11-cicd-github-actions.md) |
+| Container ও CI/CD | 12 | [Jenkins ও GitLab CI/CD](devops/12-jenkins-gitlab-ci.md) |
+| Cloud ও IaC | 13 | [Cloud ও AWS Fundamentals](devops/13-cloud-aws-fundamentals.md) |
+| Cloud ও IaC | 14 | [Terraform](devops/14-terraform.md) |
+| Cloud ও IaC | 15 | [Ansible](devops/15-ansible.md) |
+| Kubernetes ও GitOps | 16 | [Kubernetes Basics](devops/16-kubernetes-basics.md) |
+| Kubernetes ও GitOps | 17 | [Kubernetes Advanced (Gateway API, HPA, RBAC)](devops/17-kubernetes-advanced.md) |
+| Kubernetes ও GitOps | 18 | [Helm ও Kustomize](devops/18-helm-kustomize.md) |
+| Kubernetes ও GitOps | 19 | [GitOps ও Argo CD](devops/19-gitops-argocd.md) |
+| Observability ও Security | 20 | [Monitoring: Prometheus ও Grafana](devops/20-monitoring-prometheus-grafana.md) |
+| Observability ও Security | 21 | [Logging, Tracing ও OpenTelemetry](devops/21-logging-tracing-opentelemetry.md) |
+| Observability ও Security | 22 | [DevSecOps](devops/22-devsecops.md) |
+| Observability ও Security | 23 | [SRE Practices](devops/23-sre-practices.md) |
+| Expert | 24 | [Platform Engineering ও আধুনিক প্রবণতা](devops/24-platform-engineering-and-trends.md) |
+| Expert | 25 | [Capstone Project](devops/25-capstone-project.md) |
+| Expert | 26 | [Career Roadmap, Interview ও Cheat Sheet](devops/26-career-roadmap-cheatsheet.md) |
+
 ### Linux Administrator: শূন্য থেকে Expert
 
 Folder: [`linux/`](linux/README.md) · ২৫টি module · Beginner → Expert
